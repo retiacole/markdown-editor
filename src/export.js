@@ -15,8 +15,8 @@
 
   printDocument.classList.add('export-document');
 
-  function documentName() {
-    const name = fileName.value.trim()
+  function documentName(value = fileName.value) {
+    const name = value.trim()
       .replace(/\.(?:md|markdown|mdown|mkd|mkdn|mdwn|txt|html?|pdf)$/i, '')
       .replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_')
       .replace(/^[. ]+|[. ]+$/g, '');
@@ -56,7 +56,7 @@
     return supportedLanguages.has(editor.exportLanguage) ? editor.exportLanguage : 'auto';
   }
 
-  function contentLanguage(fragment) {
+  function contentLanguage(fragment, sourceName = fileName.value) {
     const preferred = selectedLanguage();
     if (preferred !== 'auto') return preferred;
 
@@ -80,8 +80,8 @@
     if (hasHangul) return 'ko';
     if (hasHan) {
       // Han can represent several languages. A filename with kana or Hangul provides a hint.
-      if (japaneseKana.test(fileName.value)) return 'ja';
-      if (hangul.test(fileName.value)) return 'ko';
+      if (japaneseKana.test(sourceName)) return 'ja';
+      if (hangul.test(sourceName)) return 'ko';
       return 'ja';
     }
     return hasLatinWords && !hasOtherLetters ? 'en' : '';
@@ -93,17 +93,17 @@
     document.head.append(element);
   }
 
-  function standaloneHtml(name, text) {
+  function standaloneDocument(title, text, sourceName) {
     const output = document.implementation.createHTMLDocument();
     const fragment = documentContent(text);
-    output.documentElement.lang = contentLanguage(fragment);
+    output.documentElement.lang = contentLanguage(fragment, sourceName);
     output.head.replaceChildren();
     addMeta(output, { charset: 'utf-8' });
     addMeta(output, { 'http-equiv': 'Content-Security-Policy',
       content: "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" });
     addMeta(output, { name: 'viewport', content: 'width=device-width, initial-scale=1' });
     addMeta(output, { name: 'referrer', content: 'no-referrer' });
-    output.title = name;
+    output.title = title;
     const style = output.createElement('style');
     style.textContent = exportStyle;
     output.head.append(style);
@@ -113,6 +113,10 @@
     main.className = 'export-document';
     main.append(fragment);
     output.body.append(main);
+    return output;
+  }
+
+  function serializeDocument(output) {
     return '<!doctype html>\n' + output.documentElement.outerHTML + '\n';
   }
 
@@ -121,7 +125,7 @@
     const title = documentName();
     const name = title + '.html';
     try {
-      const contents = standaloneHtml(title, source.value);
+      const contents = serializeDocument(standaloneDocument(title, source.value));
       const url = URL.createObjectURL(new Blob([contents], { type: 'text/html;charset=utf-8' }));
       const link = document.createElement('a');
       link.href = url;
@@ -195,4 +199,5 @@
   });
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', finishPrint);
+  window.markdownExport = { documentName, standaloneDocument, serializeDocument };
 })();

@@ -1,0 +1,49 @@
+  <dialog class="editor-dialog lan-dialog" id="lan-dialog" aria-labelledby="lan-title" aria-describedby="lan-warning lan-description">
+    <div class="dialog-header">
+      <h1 id="lan-title" data-en="LAN collaboration">LANで共同編集</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="共同編集画面を閉じる" data-en-aria-label="Close collaboration dialog"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </form>
+    </div>
+    <p class="lan-warning" id="lan-warning" data-en="Collaboration between separate devices is likely to fail.">別々の端末での共同編集は、正常に機能しない可能性が高いです。</p>
+    <p class="dialog-description" id="lan-description" data-en="Between devices on the same LAN, open this HTML on both devices and exchange the invitation and reply codes by email.">別々の端末で編集するには、同じLAN内の両方の端末でこのHTMLを開き、招待コードと応答コードをメールで交換します。</p>
+
+    <p id="lan-status" class="lan-status" role="status" aria-live="polite" data-state="idle"></p>
+    <p id="lan-file" class="lan-file" hidden><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><span id="lan-file-name"></span></p>
+    <p id="lan-error" class="lan-error" role="alert" hidden></p>
+
+    <div id="lan-start" class="lan-roles" role="group" aria-label="招待方法" data-en-aria-label="Invitation options">
+      <button type="button" id="lan-create" class="tool-button primary-button" autofocus><span data-en="Create invitation code">招待コードを作成</span></button>
+      <button type="button" id="lan-join" class="tool-button"><span data-en="Use invitation code">招待コードを入力</span></button>
+      <div id="lan-local-option" class="lan-local-option">
+        <button type="button" id="lan-open-local" class="tool-button" aria-describedby="lan-local-help"><span data-en="Try in two tabs">同じブラウザの2画面で試す</span></button>
+        <p id="lan-local-help" class="lan-help" data-en="Opens a second tab in this browser and connects automatically.">このブラウザで2枚目を開いて、自動で接続します。</p>
+      </div>
+    </div>
+
+    <div id="lan-output" class="lan-field" hidden>
+      <div class="lan-field-heading">
+        <label id="lan-outgoing-label" for="lan-outgoing"></label>
+        <button type="button" id="lan-copy" class="tool-button" data-en="Copy for email">メール用にコピー</button>
+      </div>
+      <textarea id="lan-outgoing" rows="3" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="lan-outgoing-help"></textarea>
+      <p class="lan-help" id="lan-outgoing-help"></p>
+      <button type="button" id="lan-refresh-reply" class="tool-button" data-en="Create a new reply code" hidden>応答コードを作り直す</button>
+      <p class="lan-help" id="lan-copy-feedback" role="status" hidden></p>
+    </div>
+
+    <div id="lan-input" class="lan-field" hidden>
+      <label id="lan-incoming-label" for="lan-incoming"></label>
+      <textarea id="lan-incoming" rows="3" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="lan-field-actions">
+        <button type="button" id="lan-apply" class="tool-button primary-button"></button>
+      </div>
+    </div>
+
+    <div id="lan-footer" class="dialog-actions lan-footer" hidden>
+      <button type="button" id="lan-reset" class="tool-button"></button>
+      <form method="dialog" id="lan-return" hidden>
+        <button type="submit" id="lan-done" class="tool-button primary-button" data-en="Return to editing">編集に戻る</button>
+      </form>
+    </div>
+  </dialog>

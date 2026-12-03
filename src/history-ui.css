@@ -1,0 +1,63 @@
+.history-dialog {
+  inline-size: min(540px, calc(100% - 24px));
+}
+.history-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.history-dialog .dialog-header h1 {
+  margin: 0;
+  color: #233c2d;
+  font-size: 20px;
+  font-weight: 725;
+}
+.history-field:not([hidden]) {
+  display: grid;
+  gap: 5px;
+  margin-block: 12px 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.history-field input, .history-field select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--target-size);
+  padding: 7px 9px;
+  border: 1px solid #cad5ca;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 400;
+}
+.history-field input[type="file"] { font-size: 13px; }
+.history-field .history-digest { font-family: var(--mono); }
+.history-hint, .history-status {
+  margin-block: 5px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.history-result, .history-status[data-state="error"] {
+  padding: 10px 12px;
+  border: 1px solid #d7dfd3;
+  border-radius: 7px;
+  background: #f3f7f1;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.history-status[data-state="error"], .history-result:is([data-outcome="mismatch"], [data-outcome="invalid-file"], [data-outcome="error"]) {
+  border-color: #e4c8b7;
+  background: #fff6ee;
+  color: #752e20;
+}
+.history-result { margin-block-start: 14px; }
+.history-result p { margin-block: 2px 0; }
+.history-result dl:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  margin-block: 8px 0;
+}
+.history-result dd { margin: 0; font-weight: 650; text-align: end; }

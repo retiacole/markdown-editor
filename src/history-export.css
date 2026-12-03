@@ -1,0 +1,143 @@
+.history-proof {
+  box-sizing: border-box;
+  max-inline-size: 816px;
+  margin: clamp(10px, 4vw, 48px) auto;
+  color: #25302a;
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.history-proof-panel {
+  padding: clamp(24px, 6vw, 56px);
+  border: 1px solid #dedfd6;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 4px 24px #25302a12;
+}
+
+.history-proof-link {
+  padding-inline: clamp(12px, 3vw, 24px);
+  margin-block-end: calc(-1 * clamp(0px, 2vw, 24px));
+  font-size: .92rem;
+  text-align: end;
+}
+
+.history-proof a {
+  color: #225a44;
+  text-underline-offset: .16em;
+}
+
+.history-proof :focus-visible {
+  outline: 2px solid #487b5e;
+  outline-offset: 3px;
+}
+
+.history-proof :is(h2, h3) {
+  color: #294c38;
+  line-height: 1.4;
+}
+
+.history-proof h2 { margin: 0 0 .6em; }
+.history-proof h3 { margin: 1.2em 0 .4em; }
+.history-proof p { margin: 0 0 .6em; }
+
+.history-proof summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.history-proof-versions {
+  padding: .65em .8em;
+  border: 1px solid #dce2d9;
+  border-radius: 5px;
+  background: #f5f7f2;
+}
+
+.history-proof-revisions {
+  padding-inline-start: 1.6em;
+  margin-block: .55em 0;
+}
+
+.history-proof-revisions li + li { margin-block-start: .45em; }
+.history-proof-revisions summary { font-weight: 500; }
+
+.history-proof pre {
+  overflow: auto;
+  max-block-size: 22em;
+  padding: .65em;
+  border: 1px solid #dce2d9;
+  border-radius: 4px;
+  margin-block: .4em .6em;
+  background: #fffefa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.history-proof :is(code, #history-self-expected, #history-self-fingerprint) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.history-proof :is(.history-proof-controls, .history-proof-digest) {
+  display: grid;
+  gap: .4em;
+  min-inline-size: 0;
+}
+
+.history-proof [hidden] { display: none; }
+.history-proof label { font-weight: 650; }
+
+.history-proof :is(input, button) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+.history-proof input[type="file"] {
+  inline-size: 100%;
+  margin-block-end: .5em;
+}
+
+.history-proof input[type="text"] {
+  inline-size: 100%;
+  padding: .35em .55em;
+  color: #25302a;
+  background: #fffefa;
+  border: 1px solid #aab5a9;
+  border-radius: 4px;
+}
+
+.history-proof button {
+  justify-self: start;
+  padding: .45em .85em;
+  border: 1px solid #294c38;
+  border-radius: 5px;
+  background: #294c38;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.history-proof button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.history-proof-status:not(:empty) {
+  padding: .6em .85em;
+  margin-block: .8em;
+  border-inline-start: 3px solid #7e9381;
+  background: #f2f5ef;
+}
+
+.history-proof-status[data-state="invalid"] {
+  background: #fbefea;
+  border-color: #9a503e;
+}
+
+.history-proof-status p:last-child { margin-block-end: 0; }
+
+@media screen and (max-width: 850px) {
+  .history-proof { margin-inline: clamp(8px, 3vw, 24px); }
+}

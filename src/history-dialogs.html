@@ -1,0 +1,60 @@
+  <dialog class="editor-dialog history-dialog" id="history-export-dialog" aria-labelledby="history-export-title">
+    <div class="dialog-header">
+      <h1 id="history-export-title" data-en="Export HTML with history">履歴付きHTMLの書き出し</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="閉じる" data-en-aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </form>
+    </div>
+    <p class="dialog-description" data-en="The exported HTML contains the full text of the revisions retained by the editor, including text you later removed.">書き出したHTMLには、あとから削除した箇所も含め、エディタに残っている各版の本文が入ります。</p>
+    <p class="history-status" id="history-export-status" role="status" data-state="preparing"></p>
+    <section id="history-export-details" hidden>
+      <label class="history-field">
+        <span data-en="Original file fingerprint (SHA-256)">元ファイルの照合値（SHA-256）</span>
+        <input id="history-export-fingerprint" class="history-digest" type="text" readonly dir="ltr" aria-describedby="history-fingerprint-hint">
+      </label>
+      <p class="history-hint" id="history-fingerprint-hint" data-en="Keep this value separately from the HTML. You can use it later to check whether the entire file still matches the original.">この値をHTMLと別に保管すると、あとでファイル全体が元の内容と一致するか確かめられます。</p>
+      <div class="dialog-actions">
+        <button type="button" class="tool-button" id="history-copy-fingerprint" data-en="Copy fingerprint">照合値をコピー</button>
+        <button type="button" class="tool-button primary-button" id="history-download" data-en="Save HTML">HTMLを保存</button>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog class="editor-dialog history-dialog" id="history-verify-dialog" aria-labelledby="history-verify-title">
+    <div class="dialog-header">
+      <h1 id="history-verify-title" data-en="Verify HTML with history">履歴付きHTMLの検証</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="閉じる" data-en-aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </form>
+    </div>
+    <p class="dialog-description" data-en="Choose an exported HTML file to check its contents and revision history. Verification takes place in this browser.">書き出したHTMLを選ぶと、このブラウザ内でファイルの中身と変更履歴を検証できます。</p>
+    <form id="history-verify-form">
+      <label class="history-field">
+        <span data-en="HTML file to verify">検証するHTMLファイル</span>
+        <input id="history-verify-file" type="file" accept=".html,.htm,text/html" required autofocus>
+      </label>
+      <label class="history-field" id="history-verify-known-field" hidden>
+        <span data-en="Fingerprints saved in this browser">このブラウザに保存した照合値</span>
+        <select id="history-verify-known">
+          <option value="" data-en="Choose an original file">元ファイルを選択</option>
+        </select>
+      </label>
+      <label class="history-field">
+        <span data-en="Original file fingerprint (optional)">元ファイルの照合値（任意）</span>
+        <input id="history-verify-reference" class="history-digest" type="text" placeholder="SHA-256（64桁の16進数）" data-en-placeholder="SHA-256 (64 hex digits)" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" class="tool-button primary-button" id="history-verify-run" data-en="Verify file">検証する</button>
+      </div>
+    </form>
+    <p id="history-verify-announcement" class="sr-only" role="status"></p>
+    <div id="history-verify-result" class="history-result" hidden>
+      <strong id="history-verify-summary"></strong>
+      <p id="history-verify-explanation"></p>
+      <dl id="history-verify-checks" hidden>
+        <dt data-en="File checksum">ファイルのチェックサム</dt><dd id="history-verify-integrity"></dd>
+        <dt data-en="Revision chain">変更履歴のハッシュ連鎖</dt><dd id="history-verify-chain"></dd>
+        <dt data-en="Original fingerprint">元ファイルとの照合</dt><dd id="history-verify-original"></dd>
+      </dl>
+    </div>
+  </dialog>

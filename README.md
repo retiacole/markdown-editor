@@ -13,6 +13,11 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ライブプレビュー、検索・置換、目次、スクロール同期、下書き履歴、表エディタ、Markdownリファレンスを利用できます。上書き保存は、ブラウザがファイルへの書き込みを許可している場合に使えます。ダウンロードによる保存もできます。
 
+### 共同編集と履歴検証
+
+- **共同編集 → 同じブラウザの2画面で試す** を選ぶと、2枚目のタブが開き、変更が両方に反映されます。別々の端末でのLAN共同編集は正常に機能しない可能性が高いです。
+- **書き出し → 履歴付きHTML** では、現在の本文と保存されている各版を1つのHTMLにまとめます。**履歴付きHTMLを検証** で本文と履歴の整合性を確認できます。書き出し時のSHA-256照合値を別に保存しておくと、元のファイルとも照合できます。
+
 ## Getting started
 
 1. Open [index.html](index.html) on GitHub and choose **Download raw file**.
@@ -21,6 +26,11 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 4. Use **Export** to download HTML or save a PDF through your browser’s print dialog. Set **Document language** to specify the language of either export.
 
 The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. Downloading a Markdown copy also works.
+
+### Collaboration and history verification
+
+- **Collaborate → Try in two tabs** opens a second tab in the same browser and syncs edits between them. LAN collaboration between separate devices is likely to fail.
+- **Export → HTML with history** saves the current document and its retained revisions in one HTML file. **Verify history export** checks the integrity of the document and its history. Keep the SHA-256 fingerprint from export separately to check whether a file matches the original.
 
 ## ビルド / Build
 

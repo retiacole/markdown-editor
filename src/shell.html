@@ -9,6 +9,8 @@
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>__STYLES__</style>
   <style id="export-style">__EXPORT_STYLES__</style>
+__LAN_STYLE_ELEMENT__
+__HISTORY_STYLE_ELEMENTS__
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -100,6 +102,7 @@
         </button>
       </div>
       <div class="document-tools" role="group" aria-label="リファレンスと書き出し" data-en-aria-label="Reference and export">
+__LAN_BUTTON__
         <button type="button" class="document-tool" id="reference-button" aria-haspopup="dialog" aria-controls="reference-dialog" title="Markdownリファレンス" data-en-title="Markdown reference">
           <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span class="document-tool-label" data-en="Reference">リファレンス</span>
         </button>
@@ -122,6 +125,7 @@
             </div>
             <button type="button" id="export-html"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg><span data-en="Export HTML">HTMLを書き出す</span></button>
             <button type="button" id="export-pdf"><svg class="icon" aria-hidden="true"><use href="#icon-print"></use></svg><span><span data-en="Save as PDF">PDFとして保存</span><small data-en="Use the browser print dialog">ブラウザの印刷画面から保存</small></span></button>
+__HISTORY_ACTIONS__
           </div>
         </details>
       </div>
@@ -246,6 +250,8 @@ __SEARCH_PANEL__
   </dialog>
 __TABLE_DIALOG__
 __REFERENCE_DIALOG__
+__LAN_DIALOG__
+__HISTORY_DIALOGS__
   <template id="sample-en" data-filename="First notes.md"><pre>
 # Getting started with Markdown
 
@@ -270,10 +276,13 @@ The preview updates as you type.
   <noscript><p class="noscript" data-en="Enable JavaScript in your browser to use the editor.">エディタを使うには、ブラウザの JavaScript を有効にしてください。</p></noscript>
   <script>__I18N__</script>
   <script>__MARKDOWN__</script>
+__LAN_LOCAL_SCRIPT__
   <script>__EDITOR__</script>
   <script>__NAVIGATION__</script>
   <script>__EDIT_TOOLS__</script>
   <script>__REFERENCE__</script>
   <script>__EXPORT__</script>
+__LAN_SCRIPT_ELEMENTS__
+__HISTORY_SCRIPT_ELEMENTS__
 </body>
 </html>
