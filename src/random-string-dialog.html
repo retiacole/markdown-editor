@@ -1,0 +1,35 @@
+  <dialog id="random-string-dialog" class="editor-dialog random-string-dialog" aria-labelledby="random-string-title">
+    <div class="dialog-header">
+      <h2 id="random-string-title" data-en="Generate a random string">ランダム文字列生成</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="文字列生成を閉じる" data-en-aria-label="Close string generator"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+    </div>
+    <div class="random-string-options">
+      <label class="random-string-field" for="random-string-type">
+        <span data-en="Character types">文字の種類</span>
+        <select id="random-string-type" autofocus>
+          <option value="lower" data-en="Digits + lowercase">数字＋小文字</option>
+          <option value="mixed" data-en="Digits + mixed case">数字＋大文字小文字</option>
+          <option value="symbols" data-en="Digits + mixed case + symbols">数字＋大文字小文字＋記号</option>
+        </select>
+      </label>
+      <label class="random-string-field" for="random-string-length">
+        <span data-en="Length">長さ</span>
+        <select id="random-string-length">
+          <option value="8">8</option>
+          <option value="12">12</option>
+          <option value="16" selected>16</option>
+          <option value="20">20</option>
+          <option value="32">32</option>
+        </select>
+      </label>
+    </div>
+    <label class="random-string-field" for="random-string-result">
+      <span data-en="Generated string">生成結果</span>
+      <textarea id="random-string-result" rows="2" dir="ltr" readonly autocomplete="off" spellcheck="false"></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button class="tool-button" type="button" id="random-string-regenerate" data-en="Regenerate">再生成</button>
+      <button class="tool-button primary-button" type="button" id="random-string-copy" command="--copy" commandfor="random-string-result" disabled data-en="Copy">コピー</button>
+    </div>
+    <p class="random-string-status" id="random-string-status" role="status" aria-atomic="true"></p>
+  </dialog>

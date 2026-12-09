@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vmqcpOffH9SrfXLldMWjAh3wrO8emenKbN2ggBNz19A=' 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-TUCAigmmsCqqzrihH7l3D78hlCwNqlX8v7SAW61L0qM=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-NA1PxavBql0dxvZVfhbcSexMp4Yt8o/eisGyba68JqM=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-JwJVFkh130MgPVQS6xtHit89VrGWdXN+PM+D+enDNs0=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-ms5AU5CmmTOXeXy8TK4BlnaTLjU4mat6YrY+C4bAWXk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vmqcpOffH9SrfXLldMWjAh3wrO8emenKbN2ggBNz19A=' 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-TUCAigmmsCqqzrihH7l3D78hlCwNqlX8v7SAW61L0qM=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-NA1PxavBql0dxvZVfhbcSexMp4Yt8o/eisGyba68JqM=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-JwJVFkh130MgPVQS6xtHit89VrGWdXN+PM+D+enDNs0=' 'sha256-lhMcaR2MBzlmooc1m0lqFPYt++nwbec7Z2e9oDsD5+s=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-ms5AU5CmmTOXeXy8TK4BlnaTLjU4mat6YrY+C4bAWXk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light">
   <script>
 (() => {
@@ -230,8 +230,9 @@ button:disabled { cursor: default; }
 }
 
 .release-notes-button:hover { background: var(--green-wash); }
-#color-theme-toggle { flex: none; margin-inline-start: auto; border-color: var(--border); }
-#color-theme-toggle:hover { background: var(--green-wash); color: var(--green); }
+.header-controls { display: flex; align-items: center; flex: none; gap: 5px; margin-inline-start: auto; }
+.header-controls .action { border-color: var(--border); }
+.header-controls .action:hover { background: var(--green-wash); color: var(--green); }
 .theme-option { display: none; align-items: center; gap: 5px; }
 [data-color-theme="light"] .theme-light,
 [data-color-theme="dark"] .theme-dark { display: inline-flex; }
@@ -1168,6 +1169,31 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
   margin-block-start: 15px;
 }
 .dialog-actions .tool-button { padding-inline: 12px; }
+
+.random-string-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, 5rem);
+  gap: 12px;
+  margin-block: 16px 12px;
+}
+.random-string-field { display: grid; min-inline-size: 0; gap: 5px; font-size: 13px; font-weight: 650; }
+.random-string-field :is(select, textarea) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: max(38px, var(--target-size));
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--source-paper);
+  color: var(--text);
+  font-size: 16px;
+}
+#random-string-result { font: 600 16px/1.4 var(--mono); resize: none; overflow-wrap: anywhere; }
+.random-string-status { min-block-size: 1.5em; margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+@media (max-width: 440px) {
+  .random-string-options { grid-template-columns: minmax(0, 1fr); }
+}
+
 .notation-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .notation-options {
   padding: 0;
@@ -1584,10 +1610,11 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
 
 @media (max-width: 860px) {
   .product-name { display: none; }
+  .topbar-inner { flex-wrap: wrap; gap: 3px 8px; padding-block: 7px; }
+  .topbar-inner .file-actions { margin-inline-start: auto; justify-content: flex-end; flex-wrap: wrap; }
 }
 @media (max-width: 660px) {
-  .topbar-inner { flex-wrap: wrap; gap: 3px 8px; padding-block: 7px; }
-  .topbar-inner .file-actions { flex-basis: 100%; justify-content: flex-end; flex-wrap: wrap; }
+  .topbar-inner .file-actions { flex-basis: 100%; }
   .release-notes-button { font-size: 18px; }
   body.focus-mode .topbar-inner .file-actions { flex: none; }
 }
@@ -1603,6 +1630,17 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
 #release-notes-version { color: var(--green); font: 700 .85em var(--mono); }
 .release-notes h3 { margin: .9em 0 .3em; font-size: 14px; }
 .release-notes details[open] > summary { margin-block-end: .55em; }
+.release-notes-footer { padding-block-start: 8px; text-align: end; }
+.release-notes-footer a {
+  display: inline-block;
+  min-block-size: 24px;
+  padding-block: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.release-notes-footer a:is(:hover, :focus-visible) { color: var(--green); }
 
 :root[data-color-theme="dark"] ::selection { color: #f2fbf5; background: #39654e; }
 :root[data-color-theme="dark"] :is(.wordmark, #file-name, #source, .markdown, .markdown strong,
@@ -2237,6 +2275,7 @@ body.export-page {
     <symbol id="icon-fix" viewBox="0 0 24 24"><path d="m5.5 18.5 9-9M14.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2zM19 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5zM5.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5L5 4.8l.5-1.3z"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.5 8.5 0 0 1 9 3.5 8.5 8.5 0 1 0 20.5 15Z"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c4.5 0 6.5 12 11 12H21m-4-4 4 4-4 4M3 18h2.5c1.7 0 3.1-1.8 4.2-4m4.6-4c1.1-2.2 2.5-4 4.2-4H21m-4-4 4 4-4 4"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -2247,10 +2286,15 @@ body.export-page {
         <button type="button" id="release-notes-button" class="release-notes-button" aria-haspopup="dialog" aria-controls="release-notes-dialog" title="リリースノートを開く" data-en-title="Open release notes"><span class="sr-only" data-en="Release notes for ">リリースノート </span><span id="app-version">v0.1.0</span></button>
         <span class="product-name" aria-hidden="true" data-en="Markdown Editor">Markdown エディタ</span>
       </div>
-      <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
-        <span class="theme-option theme-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span data-en="Light">ライト</span></span>
-        <span class="theme-option theme-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg><span data-en="Dark">ダーク</span></span>
-      </button>
+      <div class="header-controls">
+        <button class="action" type="button" id="random-string-button" aria-haspopup="dialog" aria-controls="random-string-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg><span data-en="Generate string">文字列生成</span>
+        </button>
+        <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
+          <span class="theme-option theme-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span data-en="Light">ライト</span></span>
+          <span class="theme-option theme-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg><span data-en="Dark">ダーク</span></span>
+        </button>
+      </div>
       <div class="file-actions" role="group" aria-label="ファイル操作" data-en-aria-label="File actions">
         <button class="action action-quiet" type="button" id="new-file" title="新しいファイル" data-en-title="New file">
           <svg class="icon" aria-hidden="true"><use href="#icon-new"></use></svg><span data-en="New">新規</span>
@@ -2719,6 +2763,42 @@ body.export-page {
   <ul class="workspace-results" id="tab-search-results"></ul>
 </dialog>
 
+  <dialog id="random-string-dialog" class="editor-dialog random-string-dialog" aria-labelledby="random-string-title">
+    <div class="dialog-header">
+      <h2 id="random-string-title" data-en="Generate a random string">ランダム文字列生成</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="文字列生成を閉じる" data-en-aria-label="Close string generator"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+    </div>
+    <div class="random-string-options">
+      <label class="random-string-field" for="random-string-type">
+        <span data-en="Character types">文字の種類</span>
+        <select id="random-string-type" autofocus>
+          <option value="lower" data-en="Digits + lowercase">数字＋小文字</option>
+          <option value="mixed" data-en="Digits + mixed case">数字＋大文字小文字</option>
+          <option value="symbols" data-en="Digits + mixed case + symbols">数字＋大文字小文字＋記号</option>
+        </select>
+      </label>
+      <label class="random-string-field" for="random-string-length">
+        <span data-en="Length">長さ</span>
+        <select id="random-string-length">
+          <option value="8">8</option>
+          <option value="12">12</option>
+          <option value="16" selected>16</option>
+          <option value="20">20</option>
+          <option value="32">32</option>
+        </select>
+      </label>
+    </div>
+    <label class="random-string-field" for="random-string-result">
+      <span data-en="Generated string">生成結果</span>
+      <textarea id="random-string-result" rows="2" dir="ltr" readonly autocomplete="off" spellcheck="false"></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button class="tool-button" type="button" id="random-string-regenerate" data-en="Regenerate">再生成</button>
+      <button class="tool-button primary-button" type="button" id="random-string-copy" command="--copy" commandfor="random-string-result" disabled data-en="Copy">コピー</button>
+    </div>
+    <p class="random-string-status" id="random-string-status" role="status" aria-atomic="true"></p>
+  </dialog>
+
   <dialog id="release-notes-dialog" class="editor-dialog release-notes" aria-labelledby="release-notes-title">
     <div class="dialog-header">
       <h1 id="release-notes-title" data-en="Release notes">リリースノート</h1>
@@ -2737,6 +2817,8 @@ body.export-page {
         <dd data-en="Toggle task checkboxes directly. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Click outside the field or press Ctrl/⌘ + Enter to apply. Press Esc to cancel.">タスクのチェックはプレビューで切り替えられます。文書直下の段落・見出し・表のセルは、ダブルクリックするかフォーカスしてEnterを押すと編集できます。入力欄の外をクリックするかCtrl／⌘ + Enterで反映し、Escで取り消せます。</dd>
         <dt data-en="Find and outline">検索・置換と目次</dt>
         <dd data-en="Use Find to search and replace text in the current tab. Open Outline and choose a heading to jump to it.">「検索」で今のタブの本文を探して置換できます。「目次」を開いて見出しを選ぶと、その位置に移動します。</dd>
+        <dt data-en="Random string generator">文字列生成</dt>
+        <dd data-en="Open Generate string in the top toolbar and choose the character types and length. Copy the result or regenerate it.">上部の「文字列生成」で文字の種類と長さを選びます。生成された文字列をコピーしたり、再生成したりできます。</dd>
         <dt data-en="Draft history and file checks">下書きの履歴とファイル照合</dt>
         <dd data-en="Open History to compare an earlier draft with the current text, or restore it. When the browser can read the original file again, the editor checks it while restoring a draft and lets you choose which copy to keep if the file changed.">「履歴」で以前の下書きと現在の本文を比較したり、以前の版を復元したりできます。元ファイルを再び読み取れる場合、下書きの復元時に照合し、外部で変更されていたときは残す内容を選べます。</dd>
         <dt data-en="Focus and fullscreen">集中表示と全画面</dt>
@@ -2803,6 +2885,9 @@ body.export-page {
         <dd data-en="Added the offline Japanese and English editor with tabs, live preview, find and replace, outline, tables, and HTML and PDF export.">日英対応のオフラインエディタを追加しました。タブ、ライブプレビュー、検索・置換、目次、表、HTML・PDF書き出しを備えていました。</dd>
       </dl>
     </details>
+    <footer class="release-notes-footer">
+      <a href="https://github.com/retiacole/markdown-editor/releases/latest/download/Tsuzuri.html" target="_blank" rel="noopener noreferrer" data-en="Download the latest release">最新公開版をダウンロード</a>
+    </footer>
   </dialog>
 
   <dialog class="editor-dialog notation-dialog" id="notation-dialog" aria-labelledby="notation-title" aria-describedby="notation-description">
@@ -10216,6 +10301,130 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   document.addEventListener('editor:language', () => {
     if (templatesDialog.open && !templateLibrary.hidden) renderTemplateLibrary();
     if (searchDialog.open) renderSearch();
+  });
+})();
+</script>
+  <script>
+(() => {
+  'use strict';
+
+  const digits = '0123456789';
+  const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+  const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const symbols = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+  const characterGroups = {
+    lower: [digits, lowercase],
+    mixed: [digits, lowercase, uppercase],
+    symbols: [digits, lowercase, uppercase, symbols],
+  };
+  const lengths = new Set([8, 12, 16, 20, 32]);
+
+  function generate(type, length) {
+    if (typeof type !== 'string' || !Object.hasOwn(characterGroups, type)) {
+      throw new RangeError('Invalid random string type.');
+    }
+    if (!lengths.has(length)) throw new RangeError('Invalid random string length.');
+    const random = window.crypto;
+    if (typeof random?.getRandomValues !== 'function') {
+      throw new Error('Secure random number generation is unavailable.');
+    }
+
+    const groups = characterGroups[type];
+    const alphabet = groups.join('');
+    const bytes = new Uint8Array(length);
+    // Use only a whole number of repetitions of the alphabet to avoid modulo bias.
+    const cutoff = 256 - (256 % alphabet.length);
+    while (true) {
+      const candidate = [];
+      while (candidate.length < length) {
+        random.getRandomValues(bytes);
+        for (const byte of bytes) {
+          if (byte >= cutoff) continue;
+          candidate.push(alphabet[byte % alphabet.length]);
+          if (candidate.length === length) break;
+        }
+      }
+      // Reject the whole candidate so every permitted result remains equally likely.
+      if (groups.every((group) => candidate.some((character) => group.includes(character)))) {
+        return candidate.join('');
+      }
+    }
+  }
+
+  window.tsuzuriRandomString = { generate };
+})();
+
+(() => {
+  'use strict';
+
+  const open = document.querySelector('#random-string-button');
+  const dialog = document.querySelector('#random-string-dialog');
+  const type = document.querySelector('#random-string-type');
+  const length = document.querySelector('#random-string-length');
+  const result = document.querySelector('#random-string-result');
+  const regenerate = document.querySelector('#random-string-regenerate');
+  const copy = document.querySelector('#random-string-copy');
+  const status = document.querySelector('#random-string-status');
+  const { text: t } = window.editorI18n;
+  let feedbackTimer;
+
+  function clearFeedback() {
+    window.clearTimeout(feedbackTimer);
+    status.textContent = '';
+  }
+
+  function generate(announce = false) {
+    clearFeedback();
+    try {
+      result.value = window.tsuzuriRandomString.generate(type.value, Number(length.value));
+      copy.disabled = false;
+      if (announce) status.textContent = t('新しい文字列を生成しました。', 'Generated a new string.');
+    } catch {
+      result.value = '';
+      copy.disabled = true;
+      status.textContent = t('このブラウザで文字列を生成できませんでした。', 'Could not generate a string in this browser.');
+    }
+  }
+
+  async function copyResult() {
+    const value = result.value;
+    if (!value) return;
+    clearFeedback();
+    try {
+      await navigator.clipboard.writeText(value);
+      if (dialog.open && result.value === value) {
+        clearFeedback();
+        status.textContent = t('コピーしました。', 'Copied.');
+        feedbackTimer = window.setTimeout(clearFeedback, 2_200);
+      }
+    } catch {
+      if (dialog.open && result.value === value) {
+        result.focus();
+        result.select();
+        status.textContent = t('コピーできませんでした。選択された文字列を手動でコピーしてください。',
+          'Could not copy automatically. Copy the selected string manually.');
+      }
+    }
+  }
+
+  open.addEventListener('click', () => {
+    open.focus({ preventScroll: true });
+    dialog.showModal();
+    generate();
+  });
+  for (const field of [type, length]) field.addEventListener('change', () => generate(true));
+  regenerate.addEventListener('click', () => generate(true));
+  if ('CommandEvent' in window) {
+    result.addEventListener('command', (event) => {
+      if (event.source === copy && event.command === '--copy') copyResult();
+    });
+  } else {
+    copy.addEventListener('click', copyResult);
+  }
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    result.value = '';
+    clearFeedback();
   });
 })();
 </script>

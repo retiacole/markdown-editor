@@ -50,6 +50,7 @@ __HISTORY_STYLE_ELEMENTS__
     <symbol id="icon-fix" viewBox="0 0 24 24"><path d="m5.5 18.5 9-9M14.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2zM19 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5zM5.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5L5 4.8l.5-1.3z"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.5 8.5 0 0 1 9 3.5 8.5 8.5 0 1 0 20.5 15Z"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c4.5 0 6.5 12 11 12H21m-4-4 4 4-4 4M3 18h2.5c1.7 0 3.1-1.8 4.2-4m4.6-4c1.1-2.2 2.5-4 4.2-4H21m-4-4 4 4-4 4"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -60,10 +61,15 @@ __HISTORY_STYLE_ELEMENTS__
         <button type="button" id="release-notes-button" class="release-notes-button" aria-haspopup="dialog" aria-controls="release-notes-dialog" title="リリースノートを開く" data-en-title="Open release notes"><span class="sr-only" data-en="Release notes for ">リリースノート </span><span id="app-version">v0.1.0</span></button>
         <span class="product-name" aria-hidden="true" data-en="Markdown Editor">Markdown エディタ</span>
       </div>
-      <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
-        <span class="theme-option theme-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span data-en="Light">ライト</span></span>
-        <span class="theme-option theme-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg><span data-en="Dark">ダーク</span></span>
-      </button>
+      <div class="header-controls">
+        <button class="action" type="button" id="random-string-button" aria-haspopup="dialog" aria-controls="random-string-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg><span data-en="Generate string">文字列生成</span>
+        </button>
+        <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
+          <span class="theme-option theme-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span data-en="Light">ライト</span></span>
+          <span class="theme-option theme-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg><span data-en="Dark">ダーク</span></span>
+        </button>
+      </div>
       <div class="file-actions" role="group" aria-label="ファイル操作" data-en-aria-label="File actions">
         <button class="action action-quiet" type="button" id="new-file" title="新しいファイル" data-en-title="New file">
           <svg class="icon" aria-hidden="true"><use href="#icon-new"></use></svg><span data-en="New">新規</span>
@@ -316,6 +322,7 @@ __TABLE_DIALOG__
 __REFERENCE_DIALOG__
 __HISTORY_DIALOGS__
 __WORKSPACE_DIALOGS__
+__RANDOM_STRING_DIALOG__
 __RELEASE_NOTES__
   <dialog class="editor-dialog notation-dialog" id="notation-dialog" aria-labelledby="notation-title" aria-describedby="notation-description">
     <div class="dialog-header">
@@ -373,6 +380,7 @@ The preview updates as you type.
   <script>__EDITOR__</script>
   <script>__NAVIGATION__</script>
   <script>__WORKSPACE_TOOLS__</script>
+  <script>__RANDOM_STRING__</script>
   <script>__EDIT_TOOLS__</script>
   <script>__FOCUS_MODE__</script>
   <script>__WORDPLAY__</script>

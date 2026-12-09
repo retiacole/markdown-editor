@@ -20,6 +20,7 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 - **テンプレート** で議事録・調査メモ・週次レビューのひな形を使えます。白紙や編集中の文書から自作したひな形はブラウザ内に保存され、使うときはコピーが別タブに開きます。
 - **テキスト** からUTF-8の `.txt` メモを作れます。Markdown文書では、箇条書き・番号付きリスト・チェック項目の行末でEnterを押すと次の項目を作り、空の項目でEnterを押すとリストを抜けます。
 - **タブ横断検索** は開いているタブのファイル名と本文を探し、該当箇所に移動します。結果は先頭100件まで表示します。
+- 上部の **文字列生成** で文字の種類と長さ（8・12・16・20・32、初期値16）を選び、ランダムな文字列をオフラインで生成・コピーできます。
 
 プレビューからタスクのチェックを切り替えられます。文書直下の段落・見出し・表のセルはダブルクリックか、フォーカスして Enter で開き、Markdown を編集できます。欄の外に移動するか Ctrl／⌘ + Enter で原文に反映します。Esc で取り消せます。
 
@@ -63,6 +64,7 @@ Click **Light** or **Dark** at the top to change the color theme. Your browser s
 - Use **Templates** for meeting, research, and weekly review starters. You can create your own template from scratch or from the current document. The browser stores it locally and opens a copy in a separate tab when you use it.
 - **Text note** creates a UTF-8 `.txt` note. In Markdown documents, press Enter at the end of a bullet, numbered item, or task to start the next item. Press Enter on an empty item to leave the list.
 - **Search tabs** searches file names and text in open tabs and jumps to the match. It shows the first 100 results.
+- Use **Generate string** in the top toolbar to choose character types and a length (8, 12, 16, 20, or 32, defaulting to 16). You can generate and copy the result offline.
 
 Toggle task checkboxes directly in the preview. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Move focus outside the field or press Ctrl/⌘ + Enter to apply the edit. Press Esc to cancel.
 

@@ -67,6 +67,7 @@ scripts = {
     "__EDITOR__": "\n" + read("editor.js"),
     "__NAVIGATION__": "\n" + read("navigation.js"),
     "__WORKSPACE_TOOLS__": "\n" + read("workspace-tools.js"),
+    "__RANDOM_STRING__": "\n" + read("random-string.js") + "\n" + read("random-string-ui.js"),
     "__EDIT_TOOLS__": "\n" + read("edit-tools.js"),
     "__FOCUS_MODE__": "\n" + read("focus-mode.js"),
     "__WORDPLAY__": "\n" + read("wordplay.js"),
@@ -76,6 +77,7 @@ scripts = {
 fragments = {
     "__RELEASE_NOTES__": read("release-notes.html"),
     "__WORKSPACE_DIALOGS__": read("workspace-tools.html"),
+    "__RANDOM_STRING_DIALOG__": read("random-string-dialog.html"),
     "__SEARCH_PANEL__": read("search-panel.html"),
     "__TABLE_DIALOG__": read("table-dialog.html"),
     "__REFERENCE_DIALOG__": read("reference.html"),
