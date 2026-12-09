@@ -30,6 +30,21 @@ test("allowed markup survives rendering", () => {
   assert.match(out, /<li>one<\/li>/);
 });
 
+test("Mermaid fences are distinguished from ordinary code and preserved as text by the Markdown renderer", () => {
+  const diagram = "```mermaid\nflowchart LR\n  A --> B\n```";
+  const source = "# Flow\n\n" + diagram + "\n\n```text\nflowchart LR\n```\n\n" +
+    "> ```mermaid\n> flowchart TD\n>   C --> D\n> ```\n\n" +
+    '<pre><code class="language-mermaid">flowchart LR</code></pre>';
+  const [mermaid, ordinary, nested, ...others] = findAll(render(source), "pre");
+  assert.equal(md.isMermaidCodeBlock(mermaid), true);
+  assert.equal(mermaid.getAttribute("data-source-offset"), String(source.indexOf(diagram)));
+  assert.equal(mermaid.textContent.trim(), "flowchart LR\n  A --> B");
+  assert.equal(md.isMermaidCodeBlock(ordinary), false);
+  assert.equal(md.isMermaidCodeBlock(nested), true);
+  assert.equal(others.length, 0);
+  assert.doesNotMatch(html(source), /<img|<svg|language-mermaid">flowchart/);
+});
+
 test("raw HTML is shown as text, never as elements", () => {
   const out = html("<script>alert(1)</script>\n\nText <span onclick=\"x()\">inner</span> end\n");
   assert.ok(!out.includes("<script"), out);

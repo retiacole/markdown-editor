@@ -137,6 +137,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
 window.renderMarkdown = (() => {
   const blockOrigins = new WeakMap();
+  const mermaidBlocks = new WeakSet();
   const renderer = window.marked.Renderer.prototype;
   const locatedTypes = ["blockquote", "code", "heading", "hr", "list", "paragraph", "table"];
 
@@ -344,6 +345,10 @@ window.renderMarkdown = (() => {
       const title = tag === "a" ? node.getAttribute("title") : null;
       const align = tag === "th" || tag === "td" ? node.getAttribute("align") : null;
       const start = tag === "ol" ? node.getAttribute("start") : null;
+      if (tag === "pre" && node.firstChild?.localName === "code"
+        && node.firstChild.getAttribute("class") === "language-mermaid") {
+        mermaidBlocks.add(node);
+      }
       stripAttributes(node);
 
       if (tag === "table") {
@@ -397,5 +402,6 @@ window.renderMarkdown = (() => {
   }
 
   window.renderMarkdownOutline = (source) => renderTokens(analyzeSource(source).headingTokens);
+  window.isMermaidCodeBlock = (block) => mermaidBlocks.has(block);
   return (source) => renderTokens(analyzeSource(source).tokens);
 })();

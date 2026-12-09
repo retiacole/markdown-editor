@@ -15,6 +15,10 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ブラウザが元のファイルへの参照と最後に確認した内容を保存でき、読み取りが許可されている場合は、下書きの復元時に元のファイルと照合します。ファイルが外部で変わっていたときは、どちらを残すか選べます。照合できていない文書には「未照合」と表示されます。
 
+### Mermaid のプレビュー
+
+言語名に `mermaid` を指定したコードブロックは、プレビューに図として表示されます。描画に失敗した場合は、確認のため元の記述を表示します。図の描画はオフラインで動作します。HTML・PDF・履歴付きHTMLには Mermaid の記述がコードとして出力されます。
+
 ### 共同編集と履歴検証
 
 - **共同編集 → 同じブラウザの2画面で試す** を選ぶと、2枚目のタブが開き、変更が両方に反映されます。別々の端末でのLAN共同編集は正常に機能しない可能性が高いです。
@@ -32,6 +36,10 @@ The editor includes a live preview, find and replace, a heading outline, scroll 
 
 If the browser can store the file reference and last known contents, and allows read access, the editor checks a restored draft against its original file. You can choose which version to keep if the file changed outside the editor. Files awaiting a check are marked "Not checked against file".
 
+### Mermaid previews
+
+Fenced code blocks labeled `mermaid` appear as diagrams in the preview. If rendering fails, the preview shows the source so you can check it. Diagrams render offline. HTML, PDF, and HTML-with-history exports include the Mermaid source as code.
+
 ### Collaboration and history verification
 
 - **Collaborate → Try in two tabs** opens a second tab in the same browser and syncs edits between them. LAN collaboration between separate devices is likely to fail.
@@ -47,6 +55,10 @@ The editable source is in [src/](src/). Run this command to rebuild the standalo
 ```sh
 python3 src/build.py index.html
 ```
+
+ビルドでは公式 npm 配布の Mermaid 12.4.1 を単体 HTML に組み込みます。配布元のコードとライセンスは [src/vendor/](src/vendor/) にあります。
+
+The build embeds Mermaid 12.4.1 from the official npm distribution. The upstream bundle and license are kept in [src/vendor/](src/vendor/).
 
 ## テスト / Tests
 

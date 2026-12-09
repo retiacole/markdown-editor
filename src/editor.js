@@ -574,6 +574,7 @@
     try {
       if (text.trim()) {
         preview.replaceChildren(renderMarkdown(text));
+        window.renderMermaidPreview();
         preview.classList.remove('is-empty');
       } else {
         const empty = document.createElement('p');

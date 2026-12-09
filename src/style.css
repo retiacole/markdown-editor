@@ -477,7 +477,7 @@ button:disabled { cursor: default; }
 .markdown h2 { font-size: 18px; }
 .markdown h3 { font-size: 16px; }
 .markdown h4, .markdown h5, .markdown h6 { font-size: 14px; }
-.markdown :where(p, pre, blockquote, ul, ol, hr, .table-scroll) { margin-block: 0 1em; }
+.markdown :where(p, pre, blockquote, ul, ol, hr, .table-scroll, .mermaid-diagram) { margin-block: 0 1em; }
 .markdown :where(ul, ol) { padding-inline-start: 1.65em; }
 .markdown li + li { margin-block-start: .3em; }
 .markdown li > :where(ul, ol) { margin-block: .3em 0; }
@@ -515,6 +515,10 @@ button:disabled { cursor: default; }
   background: #f3f5f0;
 }
 .markdown pre code { overflow-wrap: normal; }
+.mermaid-diagram { margin-inline: 0; }
+.mermaid-diagram img { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.mermaid-diagram > :last-child { margin-block-end: 0; }
+.mermaid-preview-error { color: #70431d; font-size: .92em; }
 .markdown .table-scroll { overflow: auto; }
 .markdown table { border-collapse: collapse; inline-size: 100%; font-size: .92em; }
 .markdown th, .markdown td { padding: 7px 11px; border: 1px solid var(--border); text-align: start; }

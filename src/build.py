@@ -53,9 +53,15 @@ class GeneratedHTML(HTMLParser):
 template = read("shell.html")
 styles = "\n" + read("style.css")
 export_styles = "\n" + read("export.css")
+# In this pinned bundle the three HTML comment openers occur inside string
+# or regular expression literals. Escape '<' for inline HTML parsing.
+mermaid = read("vendor/mermaid-12.4.1.min.js").replace("<!--", r"\x3c!--")
+mermaid = "\n/* Mermaid 12.4.1\n" + read("vendor/mermaid.LICENSE") + "*/\n" + mermaid
 scripts = {
     "__I18N__": "\n" + read("i18n.js"),
     "__MARKDOWN__": "\n" + read("markdown.js"),
+    "__MERMAID__": mermaid,
+    "__MERMAID_PREVIEW__": "\n" + read("mermaid-preview.js"),
     "__RECONCILE__": "\n" + read("reconcile.js"),
     "__EDITOR__": "\n" + read("editor.js"),
     "__NAVIGATION__": "\n" + read("navigation.js"),

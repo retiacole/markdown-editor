@@ -382,6 +382,7 @@
     pendingPreviewJump = undefined;
     refreshOutline();
   });
+  document.addEventListener('editor:preview-layout', invalidateLayout);
   document.addEventListener('editor:mode', () => {
     invalidateLayout();
     resetPendingScroll();
