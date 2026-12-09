@@ -31,30 +31,17 @@
       </dl>
     </details>
     <h2 class="release-current-title"><span data-en="This release">今回の更新</span> <span class="release-notes-version" id="release-notes-version"></span></h2>
-    <h3 data-en="Light and dark themes">ライトとダークの配色</h3>
-    <p data-en="Click Light or Dark at the top to change the color theme. Your browser saves the preference. You can also switch themes and open the version notes in Focus mode.">画面上部の「ライト」または「ダーク」を押して配色を切り替えます。選んだ配色はブラウザに保存されます。集中表示中も配色の切り替えやバージョンの確認ができます。</p>
-    <h3 data-en="Editing tools">編集機能</h3>
-    <dl>
-      <dt data-en="Templates">テンプレート</dt>
-      <dd data-en="Open Templates to use a meeting, research, or weekly review starter, or save a custom template from scratch or from the current document. Using a template opens a new tab.">「テンプレート」から議事録・調査メモ・週次レビューを選べます。空の状態や編集中の文書から自分のひな形を登録・編集でき、使うときは新しいタブに開きます。</dd>
-      <dt data-en="Continue lists">箇条書きの自動継続</dt>
-      <dd data-en="Press Enter at the end of a bullet, numbered item, or task to start the next item. Press Enter on an empty item to leave the list.">箇条書き・番号付きリスト・チェック項目の末尾でEnterを押すと、次の項目が始まります。空の項目でEnterを押すとリストを抜けます。</dd>
-      <dt data-en="Text notes">テキストメモ</dt>
-      <dd data-en="Open a text note from the top toolbar. Save writes it as a UTF-8 .txt file.">上部の「テキスト」のボタンでメモを新規作成し、「保存」でUTF-8の .txt ファイルにできます。</dd>
-      <dt data-en="Search tabs">タブ横断検索</dt>
-      <dd data-en="Open Search tabs and enter a file name or text. Select a result to jump to the corresponding tab and match.">「タブ横断検索」にファイル名や本文の一部を入力します。結果を選ぶと、その文書や該当箇所へ移動できます。</dd>
-      <dt data-en="Autosave warning">自動保存の警告</dt>
-      <dd data-en="If draft autosave fails, a warning appears below the file name. Use Save to keep the changes as a file.">下書きの自動保存に失敗するとファイル名の下に警告が出ます。「保存」で編集中の内容をファイルに残せます。</dd>
-      <dt data-en="Markdown callouts">Markdownの注記</dt>
-      <dd><code>&gt; [!NOTE]</code> <span data-en="or">や</span> <code>&gt; [!WARNING]</code> <span data-en="followed by quoted text creates a callout in the preview.">の次の行に引用で本文を書くと、プレビューで注記の囲みが表示されます。</span></dd>
-    </dl>
-    <h3 data-en="History comparison">履歴の差分比較</h3>
-    <p data-en="Open History and select Compare next to an earlier version. Check the added and removed lines against the current text before deciding whether to restore it.">「履歴」を開き、以前の版の「比較」を押します。現在の本文と比べて、どの行が追加・削除されたかを確認してから復元を選べます。</p>
+    <h3 data-en="Random string generator">ランダム文字列生成</h3>
+    <p data-en="Open Generate string in the top toolbar. Choose digits + lowercase, digits + mixed case, or digits + mixed case + symbols, with a length of 8, 12, 16, 20, or 32. The default is 16 characters using digits and lowercase letters.">画面上部の「文字列生成」を開きます。「数字＋小文字」「数字＋大文字小文字」「数字＋大文字小文字＋記号」の3種類と、8・12・16・20・32文字から選べます。初期設定は「数字＋小文字」の16文字です。</p>
+    <p data-en="The result appears when you open the generator and refreshes when you change an option. Click Regenerate for another string or Copy to use it elsewhere. If automatic copying is unavailable, the result is selected for you to copy manually.">開くとすぐに文字列が表示され、設定を変えると自動で更新されます。「再生成」で作り直し、「コピー」でクリップボードに移せます。自動でコピーできない場合は、選択された文字列を手動でコピーできます。</p>
+    <p data-en="Use the link at the bottom of this panel to download the latest standalone HTML.">この画面の下に、最新公開版の単体HTMLをダウンロードできるリンクを追加しました。</p>
     <details class="release-notes-section">
       <summary data-en="Earlier updates">これまでの更新</summary>
       <p data-en="Earlier updates are listed by date and Git commit ID.">過去の更新は日付とGitの変更番号で掲載しています。</p>
       <h3><time datetime="2026-12-09">2026-12-09</time></h3>
       <dl>
+        <dt>v0.1.0 <code>f029b6c</code></dt>
+        <dd data-en="Added light and dark themes, history comparison, templates, automatic list continuation, text notes, search across tabs, autosave warnings, and Markdown callouts. Theme switching and release notes are available in Focus mode.">ライト／ダーク、履歴の差分比較、テンプレート、箇条書きの自動継続、テキストメモ、タブ横断検索、自動保存の警告、Markdownの注記を追加しました。集中表示中も配色の切り替えとリリースノートの確認ができます。</dd>
         <dt><span data-en="Collaboration removed">共同編集を削除</span> <code>22e2c96</code></dt>
         <dd data-en="Removed the collaboration menu, two-tab live editing, and LAN connection diagnostics.">共同編集メニュー、2タブの編集連動、LAN接続診断を削除しました。</dd>
         <dt><span data-en="Direct preview editing">プレビューの直接編集</span> <code>66ae17a</code></dt>
