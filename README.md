@@ -4,9 +4,11 @@
 
 A Japanese and English Markdown editor that runs in your browser. Download the HTML file to use it offline.
 
+**[最新版の Tsuzuri.html をダウンロード / Download the latest Tsuzuri.html](https://github.com/retiacole/markdown-editor/releases/latest/download/Tsuzuri.html)**
+
 ## 使い方
 
-1. GitHubの [index.html](index.html) を開き、**Download raw file** で保存します。
+1. 上のリンクから **Tsuzuri.html** をダウンロードします。
 2. 保存したHTMLをブラウザで開きます。画面の **日本語 / English** で表示言語を切り替えられます。
 3. **開く** でUTF-8のMarkdownやテキストファイルを読み込みます。複数ファイルをタブで編集できます。
 4. **書き出し** からHTMLまたはPDFを選べます。**文書の言語** で言語を指定できます。PDFはブラウザの印刷画面で保存します。
@@ -39,7 +41,7 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ## Getting started
 
-1. Open [index.html](index.html) on GitHub and choose **Download raw file**.
+1. Download **Tsuzuri.html** using the link above.
 2. Open the downloaded HTML file in your browser. Use the **日本語 / English** selector to change the interface language.
 3. Choose **Open** to load UTF-8 Markdown or text files. You can edit multiple documents in tabs.
 4. Use **Export** to download HTML or save a PDF through your browser’s print dialog. Set **Document language** to specify the language of either export.
