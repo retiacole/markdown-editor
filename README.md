@@ -29,6 +29,10 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 - **この端末の接続を診断** は、現在のブラウザ内でLAN共同編集の通信を試します。相手の端末との接続は、招待コードと応答コードを交換して確認します。
 - **書き出し → 履歴付きHTML** では、現在の本文と保存されている各版を1つのHTMLにまとめます。**履歴付きHTMLを検証** で本文と履歴の整合性を確認できます。書き出し時のSHA-256照合値を別に保存しておくと、元のファイルとも照合できます。
 
+### 言葉遊び
+
+**言葉遊び**では、1行に続くかなから5・7・5の候補を拾い、行頭の文字を縦読みできます。音数は近似で、漢字の読みや季語は読者が判断します。縦読みの下書きはカーソル位置に挿入できます。コードブロックを飛ばし、文書の先頭約20万文字から候補100件と行頭200件まで表示します。
+
 ## Getting started
 
 1. Open [index.html](index.html) on GitHub and choose **Download raw file**.
@@ -53,6 +57,10 @@ Choose **Focus** in the editing toolbar to expand the editor while keeping file 
 - **Collaborate → Try in two tabs** opens a second tab in the same browser and syncs edits between them. LAN collaboration between separate devices is likely to fail.
 - **Check this device** tests the LAN collaboration connection within the current browser. Exchange invitation and reply codes to check the connection to another device.
 - **Export → HTML with history** saves the current document and its retained revisions in one HTML file. **Verify history export** checks the integrity of the document and its history. Keep the SHA-256 fingerprint from export separately to check whether a file matches the original.
+
+### Wordplay
+
+**Wordplay** finds approximate 5–7–5 candidates in consecutive kana on a single line and shows the line heads for vertical reading (tateyomi). Readers can interpret kanji readings and season words themselves. You can insert a draft vertical message at the cursor. The tool skips code blocks and shows up to 100 candidates and 200 line heads from roughly the first 200,000 characters.
 
 ## ビルド / Build
 
