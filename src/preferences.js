@@ -28,7 +28,6 @@
       theme.title = dark ? t('ダーク。ライトに切り替える', 'Dark. Switch to Light')
         : t('ライト。ダークに切り替える', 'Light. Switch to Dark');
       theme.setAttribute('aria-label', theme.title);
-      theme.querySelector('use').setAttribute('href', dark ? '#icon-moon' : '#icon-sun');
     }
 
     theme.addEventListener('click', () => {

@@ -164,6 +164,9 @@ button:disabled { cursor: default; }
 .release-notes-button:hover { background: var(--green-wash); }
 #color-theme-toggle { flex: none; margin-inline-start: auto; border-color: var(--border); }
 #color-theme-toggle:hover { background: var(--green-wash); color: var(--green); }
+.theme-option { display: none; align-items: center; gap: 5px; }
+[data-color-theme="light"] .theme-light,
+[data-color-theme="dark"] .theme-dark { display: inline-flex; }
 
 .file-actions { flex: none; gap: 9px; }
 .action {
@@ -634,8 +637,9 @@ button:disabled { cursor: default; }
 
 .workspace-tool.focus-mode-tool { display: none; }
 body.focus-mode .focus-mode-tool { display: inline-flex; }
-body.focus-mode :is(.identity, .stage-hints, .statusbar, #focus-mode-button),
+body.focus-mode :is(.identity-icon, .product-name, .stage-hints, .statusbar, #focus-mode-button),
 body.focus-native #focus-native-button { display: none; }
+body.focus-mode .identity { gap: 4px; }
 body.focus-mode .topbar-inner {
   inline-size: 100%;
   min-block-size: 0;

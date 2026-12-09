@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bTsuDo5h5odZhrv/UrerljAOqVtZRs/zUzvoZgrrs8o=' 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-TUCAigmmsCqqzrihH7l3D78hlCwNqlX8v7SAW61L0qM=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-NA1PxavBql0dxvZVfhbcSexMp4Yt8o/eisGyba68JqM=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-JwJVFkh130MgPVQS6xtHit89VrGWdXN+PM+D+enDNs0=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-ms5AU5CmmTOXeXy8TK4BlnaTLjU4mat6YrY+C4bAWXk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vmqcpOffH9SrfXLldMWjAh3wrO8emenKbN2ggBNz19A=' 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-TUCAigmmsCqqzrihH7l3D78hlCwNqlX8v7SAW61L0qM=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-NA1PxavBql0dxvZVfhbcSexMp4Yt8o/eisGyba68JqM=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-JwJVFkh130MgPVQS6xtHit89VrGWdXN+PM+D+enDNs0=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-ms5AU5CmmTOXeXy8TK4BlnaTLjU4mat6YrY+C4bAWXk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light">
   <script>
 (() => {
@@ -37,7 +37,6 @@
       theme.title = dark ? t('ダーク。ライトに切り替える', 'Dark. Switch to Light')
         : t('ライト。ダークに切り替える', 'Light. Switch to Dark');
       theme.setAttribute('aria-label', theme.title);
-      theme.querySelector('use').setAttribute('href', dark ? '#icon-moon' : '#icon-sun');
     }
 
     theme.addEventListener('click', () => {
@@ -233,6 +232,9 @@ button:disabled { cursor: default; }
 .release-notes-button:hover { background: var(--green-wash); }
 #color-theme-toggle { flex: none; margin-inline-start: auto; border-color: var(--border); }
 #color-theme-toggle:hover { background: var(--green-wash); color: var(--green); }
+.theme-option { display: none; align-items: center; gap: 5px; }
+[data-color-theme="light"] .theme-light,
+[data-color-theme="dark"] .theme-dark { display: inline-flex; }
 
 .file-actions { flex: none; gap: 9px; }
 .action {
@@ -703,8 +705,9 @@ button:disabled { cursor: default; }
 
 .workspace-tool.focus-mode-tool { display: none; }
 body.focus-mode .focus-mode-tool { display: inline-flex; }
-body.focus-mode :is(.identity, .stage-hints, .statusbar, #focus-mode-button),
+body.focus-mode :is(.identity-icon, .product-name, .stage-hints, .statusbar, #focus-mode-button),
 body.focus-native #focus-native-button { display: none; }
+body.focus-mode .identity { gap: 4px; }
 body.focus-mode .topbar-inner {
   inline-size: 100%;
   min-block-size: 0;
@@ -2245,7 +2248,8 @@ body.export-page {
         <span class="product-name" aria-hidden="true" data-en="Markdown Editor">Markdown エディタ</span>
       </div>
       <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
-        <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        <span class="theme-option theme-light"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span data-en="Light">ライト</span></span>
+        <span class="theme-option theme-dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg><span data-en="Dark">ダーク</span></span>
       </button>
       <div class="file-actions" role="group" aria-label="ファイル操作" data-en-aria-label="File actions">
         <button class="action action-quiet" type="button" id="new-file" title="新しいファイル" data-en-title="New file">
@@ -2747,7 +2751,7 @@ body.export-page {
     </details>
     <h2 class="release-current-title"><span data-en="This release">今回の更新</span> <span class="release-notes-version" id="release-notes-version"></span></h2>
     <h3 data-en="Light and dark themes">ライトとダークの配色</h3>
-    <p data-en="Click the sun or moon at the top to switch between light and dark. Your browser saves your preference for the next visit.">画面上部の太陽・月のボタンでライトとダークを切り替えます。選んだ配色は次に開くときのためにブラウザに保存されます。</p>
+    <p data-en="Click Light or Dark at the top to change the color theme. Your browser saves the preference. You can also switch themes and open the version notes in Focus mode.">画面上部の「ライト」または「ダーク」を押して配色を切り替えます。選んだ配色はブラウザに保存されます。集中表示中も配色の切り替えやバージョンの確認ができます。</p>
     <h3 data-en="Editing tools">編集機能</h3>
     <dl>
       <dt data-en="Templates">テンプレート</dt>

@@ -13,7 +13,7 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ライブプレビュー、検索・置換、目次、スクロール同期、下書き履歴、表エディタ、Markdownリファレンスを利用できます。上書き保存は、ブラウザがファイルへの書き込みを許可している場合に使えます。ダウンロードで保存した場合は「コピーを保存」と表示されます。
 
-上部の太陽・月のボタンで **ライト／ダーク** を切り替えられます。配色はブラウザに保存されます。**履歴 → 比較** で以前の版と現在の本文の差分を確認できます。左上のバージョン番号から、機能ガイドとリリースノートを開けます。
+上部の **ライト／ダーク** ボタンで配色を切り替えられます。配色はブラウザに保存されます。**履歴 → 比較** で以前の版と現在の本文の差分を確認できます。左上のバージョン番号から、機能ガイドとリリースノートを開けます。
 
 プレビューからタスクのチェックを切り替えられます。文書直下の段落・見出し・表のセルはダブルクリックか、フォーカスして Enter で開き、Markdown を編集できます。欄の外に移動するか Ctrl／⌘ + Enter で原文に反映します。Esc で取り消せます。
 
@@ -46,7 +46,7 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. A file download displays "Copy saved".
 
-Click the sun or moon at the top to switch between **Light and Dark**. Your browser saves your preference. Use **History → Compare** to see changes between an earlier draft and the current text. Click the version number in the upper left to open the feature guide and release notes.
+Click **Light** or **Dark** at the top to change the color theme. Your browser saves your preference. Use **History → Compare** to see changes between an earlier draft and the current text. Click the version number in the upper left to open the feature guide and release notes.
 
 Toggle task checkboxes directly in the preview. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Move focus outside the field or press Ctrl/⌘ + Enter to apply the edit. Press Esc to cancel.
 
