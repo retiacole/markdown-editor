@@ -41,3 +41,17 @@ The editable source is in [src/](src/). Run this command to rebuild the standalo
 ```sh
 python3 src/build.py index.html
 ```
+
+## テスト / Tests
+
+テストは [tests/](tests/) にあります。NodeとPython 3だけで動き、依存はありません。サニタイザ、ソースマップ、`build.py` の検証（プレースホルダとCSPハッシュ）を対象にします。
+
+Tests live in [tests/](tests/) and run with only Node and Python 3, no dependencies. They cover the sanitizer, the source map, and the build checks (placeholders and CSP hashes).
+
+```sh
+node --test tests/*.test.mjs
+```
+
+マージ前にテストが通ることを確認し、`index.html` は上のビルドコマンドで再生成します。不具合修正では、再現できる場合は修正前に失敗するテストを追加します。機能の利用条件は機能の説明に添え、未検証の挙動はプルリクエストに記載します。別端末間の共同編集の確認には、実機での検証が必要です。
+
+Before merging, run the tests and regenerate `index.html` with the build command above. When a bug can be reproduced, add a test that fails before the fix. Document usage limits alongside the feature and list any unverified behavior in the pull request. Verifying collaboration between separate devices requires testing on those devices.
