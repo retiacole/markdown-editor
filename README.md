@@ -19,6 +19,10 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 言語名に `mermaid` を指定したコードブロックは、プレビューに図として表示されます。描画に失敗した場合は、確認のため元の記述を表示します。図の描画はオフラインで動作します。HTML・PDF・履歴付きHTMLには Mermaid の記述がコードとして出力されます。
 
+### 集中表示
+
+編集ツールの **集中表示** で、ファイル操作や表示切り替えを使いながら編集領域を広げられます。対応するブラウザーでは **全画面** からブラウザーの全画面表示にも切り替えられます。**集中表示を終了** または `Esc` で通常の表示に戻せます。
+
 ### 共同編集と履歴検証
 
 - **共同編集 → 同じブラウザの2画面で試す** を選ぶと、2枚目のタブが開き、変更が両方に反映されます。別々の端末でのLAN共同編集は正常に機能しない可能性が高いです。
@@ -39,6 +43,10 @@ If the browser can store the file reference and last known contents, and allows 
 ### Mermaid previews
 
 Fenced code blocks labeled `mermaid` appear as diagrams in the preview. If rendering fails, the preview shows the source so you can check it. Diagrams render offline. HTML, PDF, and HTML-with-history exports include the Mermaid source as code.
+
+### Focus mode
+
+Choose **Focus** in the editing toolbar to expand the editor while keeping file actions and view selection available. On supported browsers, choose **Fullscreen** to use the browser’s fullscreen mode. To return to the regular layout, choose **Exit focus** or press `Esc`.
 
 ### Collaboration and history verification
 

@@ -44,6 +44,8 @@ __HISTORY_STYLE_ELEMENTS__
     <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M7 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-2"/></symbol>
     <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7zm10-2h1"/></symbol>
     <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.7 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.7-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v3m17 0V5A1.5 1.5 0 0 0 19 3.5h-3m4.5 12.5v3A1.5 1.5 0 0 1 19 20.5h-3M3.5 16v3A1.5 1.5 0 0 0 5 20.5h3"/></symbol>
+    <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M9.5 3.5v3a1.5 1.5 0 0 1-1.5 1.5H5m14 0h-3a1.5 1.5 0 0 1-1.5-1.5v-3m0 17v-3A1.5 1.5 0 0 1 16 16h3M5 16h3a1.5 1.5 0 0 1 1.5 1.5v3"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -149,6 +151,15 @@ __HISTORY_ACTIONS__
           </button>
           <button class="workspace-tool" type="button" id="table-button" aria-haspopup="dialog" aria-controls="table-dialog" title="Markdownの表を作成・編集" data-en-title="Insert or edit a Markdown table">
             <svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg><span data-en="Table">表</span>
+          </button>
+          <button class="workspace-tool" type="button" id="focus-mode-button" aria-pressed="false" title="集中表示を開く" data-en-title="Enter focus mode">
+            <svg class="icon" aria-hidden="true"><use href="#icon-expand"></use></svg><span data-en="Focus">集中表示</span>
+          </button>
+          <button class="workspace-tool focus-mode-tool" type="button" id="focus-native-button" title="ブラウザーの全画面で表示" data-en-title="Use browser fullscreen">
+            <svg class="icon" aria-hidden="true"><use href="#icon-expand"></use></svg><span data-en="Fullscreen">全画面</span>
+          </button>
+          <button class="workspace-tool focus-mode-tool" type="button" id="focus-exit-button" title="集中表示を終了（Esc）" data-en-title="Exit focus mode (Esc)">
+            <svg class="icon" aria-hidden="true"><use href="#icon-collapse"></use></svg><span data-en="Exit focus">集中表示を終了</span>
           </button>
         </div>
       </div>
@@ -295,6 +306,7 @@ __LAN_LOCAL_SCRIPT__
   <script>__EDITOR__</script>
   <script>__NAVIGATION__</script>
   <script>__EDIT_TOOLS__</script>
+  <script>__FOCUS_MODE__</script>
   <script>__REFERENCE__</script>
   <script>__EXPORT__</script>
 __LAN_SCRIPT_ELEMENTS__

@@ -66,6 +66,7 @@ scripts = {
     "__EDITOR__": "\n" + read("editor.js"),
     "__NAVIGATION__": "\n" + read("navigation.js"),
     "__EDIT_TOOLS__": "\n" + read("edit-tools.js"),
+    "__FOCUS_MODE__": "\n" + read("focus-mode.js"),
     "__REFERENCE__": "\n" + read("reference.js"),
     "__EXPORT__": "\n" + read("export.js"),
 }
