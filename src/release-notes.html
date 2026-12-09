@@ -1,0 +1,85 @@
+  <dialog id="release-notes-dialog" class="editor-dialog release-notes" aria-labelledby="release-notes-title">
+    <div class="dialog-header">
+      <h1 id="release-notes-title" data-en="Release notes">リリースノート</h1>
+      <form method="dialog"><button type="submit" class="icon-button" autofocus aria-label="リリースノートを閉じる" data-en-aria-label="Close release notes"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+    </div>
+    <details class="release-notes-section">
+      <summary data-en="Feature guide">綴の使い方</summary>
+      <dl>
+        <dt data-en="Open and save files">ファイルを開く・保存する</dt>
+        <dd data-en="Open loads UTF-8 Markdown and text files into tabs. Save downloads new documents and needs browser write permission to overwrite an open file. Use Save as to keep a separate copy.">「開く」からUTF-8のMarkdownやテキストをタブに読み込みます。「保存」で新規文書をダウンロードできます。元ファイルへの上書きにはブラウザの書き込み許可が必要です。別のファイルに残すときは「別名で保存」を使います。</dd>
+        <dt data-en="Edit, Split, and Preview">編集・分割・プレビュー</dt>
+        <dd data-en="Choose Edit for the Markdown source, Preview for the rendered document, or Split to see both. Sync links scrolling between the two panes in Split view.">「編集」でMarkdown原文、「プレビュー」で表示結果、「分割」で両方を表示します。分割表示では「同期」でスクロール位置を連動できます。</dd>
+        <dt data-en="Formatting, tables, and notation">書式・表・記法</dt>
+        <dd data-en="Use the editor toolbar to format a selection, or open Table to enter cells and column alignment. Reference shows Markdown examples, and Fix notation lets you choose which suggested corrections to apply.">編集欄のツールバーで選択した文字に書式を付け、「表」でセルや列の配置を入力します。「リファレンス」で記法の例を確認でき、「記法を直す」で修正候補を選んで適用できます。</dd>
+        <dt data-en="Edit from the preview">プレビューから編集</dt>
+        <dd data-en="Toggle task checkboxes directly. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Click outside the field or press Ctrl/⌘ + Enter to apply. Press Esc to cancel.">タスクのチェックはプレビューで切り替えられます。文書直下の段落・見出し・表のセルは、ダブルクリックするかフォーカスしてEnterを押すと編集できます。入力欄の外をクリックするかCtrl／⌘ + Enterで反映し、Escで取り消せます。</dd>
+        <dt data-en="Find and outline">検索・置換と目次</dt>
+        <dd data-en="Use Find to search and replace text in the current tab. Open Outline and choose a heading to jump to it.">「検索」で今のタブの本文を探して置換できます。「目次」を開いて見出しを選ぶと、その位置に移動します。</dd>
+        <dt data-en="Draft history and file checks">下書きの履歴とファイル照合</dt>
+        <dd data-en="Open History to compare an earlier draft with the current text, or restore it. When the browser can read the original file again, the editor checks it while restoring a draft and lets you choose which copy to keep if the file changed.">「履歴」で以前の下書きと現在の本文を比較したり、以前の版を復元したりできます。元ファイルを再び読み取れる場合、下書きの復元時に照合し、外部で変更されていたときは残す内容を選べます。</dd>
+        <dt data-en="Focus and fullscreen">集中表示と全画面</dt>
+        <dd data-en="Choose Focus to expand the editing area. Select Fullscreen where supported, and use Exit focus or Esc to leave focus mode.">「集中表示」で編集領域を広げられます。対応ブラウザでは「全画面」を使え、「集中表示を終了」またはEscで通常の表示に戻れます。</dd>
+        <dt data-en="Wordplay">言葉遊び</dt>
+        <dd data-en="Open Wordplay to find approximate 5–7–5 patterns in consecutive kana on one line and read the first characters of successive lines vertically.">「言葉遊び」で1行に続くかなから5・7・5の候補を探し、行頭の文字を縦読みできます。</dd>
+        <dt data-en="Mermaid diagrams">Mermaidの図</dt>
+        <dd><span data-en="Label a fenced code block">コードブロックに</span> <code>mermaid</code> <span data-en="to draw a diagram offline in the preview. HTML and PDF exports and HTML with history include the source as code.">を指定すると、プレビューで図をオフライン表示できます。HTML・PDF・履歴付きHTMLにはコードとして出力されます。</span></dd>
+        <dt data-en="Export and verify history">書き出しと履歴検証</dt>
+        <dd data-en="Open Export to save an HTML file or choose PDF in the print dialog. HTML with history bundles the document and retained revisions. Verify history export checks the exported file.">「書き出し」からHTMLを保存するか、印刷画面でPDFを保存できます。「履歴付きHTML」は現在の文書と残っている各版を1つにまとめ、「履歴付きHTMLを検証」で整合性を確認できます。</dd>
+      </dl>
+    </details>
+    <h2 class="release-current-title"><span data-en="This release">今回の更新</span> <span class="release-notes-version" id="release-notes-version"></span></h2>
+    <h3 data-en="Light and dark themes">ライトとダークの配色</h3>
+    <p data-en="Click the sun or moon at the top to switch between light and dark. Your browser saves your preference for the next visit.">画面上部の太陽・月のボタンでライトとダークを切り替えます。選んだ配色は次に開くときのためにブラウザに保存されます。</p>
+    <h3 data-en="Editing tools">編集機能</h3>
+    <dl>
+      <dt data-en="Templates">テンプレート</dt>
+      <dd data-en="Open Templates to use a meeting, research, or weekly review starter, or save a custom template from scratch or from the current document. Using a template opens a new tab.">「テンプレート」から議事録・調査メモ・週次レビューを選べます。空の状態や編集中の文書から自分のひな形を登録・編集でき、使うときは新しいタブに開きます。</dd>
+      <dt data-en="Continue lists">箇条書きの自動継続</dt>
+      <dd data-en="Press Enter at the end of a bullet, numbered item, or task to start the next item. Press Enter on an empty item to leave the list.">箇条書き・番号付きリスト・チェック項目の末尾でEnterを押すと、次の項目が始まります。空の項目でEnterを押すとリストを抜けます。</dd>
+      <dt data-en="Text notes">テキストメモ</dt>
+      <dd data-en="Open a text note from the top toolbar. Save writes it as a UTF-8 .txt file.">上部の「テキスト」のボタンでメモを新規作成し、「保存」でUTF-8の .txt ファイルにできます。</dd>
+      <dt data-en="Search tabs">タブ横断検索</dt>
+      <dd data-en="Open Search tabs and enter a file name or text. Select a result to jump to the corresponding tab and match.">「タブ横断検索」にファイル名や本文の一部を入力します。結果を選ぶと、その文書や該当箇所へ移動できます。</dd>
+      <dt data-en="Autosave warning">自動保存の警告</dt>
+      <dd data-en="If draft autosave fails, a warning appears below the file name. Use Save to keep the changes as a file.">下書きの自動保存に失敗するとファイル名の下に警告が出ます。「保存」で編集中の内容をファイルに残せます。</dd>
+      <dt data-en="Markdown callouts">Markdownの注記</dt>
+      <dd><code>&gt; [!NOTE]</code> <span data-en="or">や</span> <code>&gt; [!WARNING]</code> <span data-en="followed by quoted text creates a callout in the preview.">の次の行に引用で本文を書くと、プレビューで注記の囲みが表示されます。</span></dd>
+    </dl>
+    <h3 data-en="History comparison">履歴の差分比較</h3>
+    <p data-en="Open History and select Compare next to an earlier version. Check the added and removed lines against the current text before deciding whether to restore it.">「履歴」を開き、以前の版の「比較」を押します。現在の本文と比べて、どの行が追加・削除されたかを確認してから復元を選べます。</p>
+    <details class="release-notes-section">
+      <summary data-en="Earlier updates">これまでの更新</summary>
+      <p data-en="Earlier updates are listed by date and Git commit ID.">過去の更新は日付とGitの変更番号で掲載しています。</p>
+      <h3><time datetime="2026-12-09">2026-12-09</time></h3>
+      <dl>
+        <dt><span data-en="Collaboration removed">共同編集を削除</span> <code>22e2c96</code></dt>
+        <dd data-en="Removed the collaboration menu, two-tab live editing, and LAN connection diagnostics.">共同編集メニュー、2タブの編集連動、LAN接続診断を削除しました。</dd>
+        <dt><span data-en="Direct preview editing">プレビューの直接編集</span> <code>66ae17a</code></dt>
+        <dd data-en="Added task toggles and Markdown editing for top-level paragraphs, headings, and table cells in the preview.">プレビューでチェックを切り替え、文書直下の段落・見出し・表セルのMarkdownを編集できるようにしました。</dd>
+        <dt><span data-en="Review notation fixes">記法の修正候補</span> <code>30fd0bf</code></dt>
+        <dd data-en="Fix notation began showing candidates so the user could choose which changes to apply.">「記法を直す」で候補を確認し、直したい箇所を選べるようにしました。</dd>
+        <dt><span data-en="5–7–5 and vertical reading">5・7・5と縦読み</span> <code>e5e4611</code></dt>
+        <dd data-en="Added Wordplay to find 5–7–5 candidates and read the first characters of lines.">「言葉遊び」から5・7・5の候補と行頭の縦読みを確認できるようにしました。</dd>
+        <dt><span data-en="Focus and fullscreen">集中表示と全画面</span> <code>9a62fc9</code></dt>
+        <dd data-en="Added Focus to expand the editing area and Fullscreen in supported browsers.">「集中表示」と、対応ブラウザで使える「全画面」を追加しました。</dd>
+        <dt><span data-en="Offline Mermaid diagrams">Mermaidのオフライン表示</span> <code>7829622</code></dt>
+        <dd data-en="Mermaid code blocks began rendering as diagrams inside the offline preview.">Mermaidのコードブロックをオフラインのプレビューで図として表示できるようにしました。</dd>
+        <dt><span data-en="Restore drafts safely">下書きの復元時にファイルを照合</span> <code>92e62c2</code></dt>
+        <dd data-en="When read access was available, restored drafts were checked against the original file to catch external changes.">ブラウザが元ファイルを読み取れる場合、下書きの復元時に照合して外部での変更を確認できるようにしました。</dd>
+        <dt><span data-en="Formatting and connection diagnostics">書式の修正と接続診断</span> <code>6d25880</code></dt>
+        <dd data-en="Fixed emphasis formatting and added Check this device to the collaboration dialog of that revision.">強調の書式を修正し、当時の共同編集画面に「この端末の接続を診断」を追加しました。</dd>
+      </dl>
+      <h3><time datetime="2026-12-03">2026-12-03</time></h3>
+      <dl>
+        <dt><span data-en="Collaboration and verifiable history export">共同編集と検証できる履歴付きHTML</span> <code>880d295</code></dt>
+        <dd data-en="Introduced collaboration with a two-tab demo and experimental LAN mode. Export gained HTML with history and a verification tool.">当時の「共同編集」に2タブで試す機能とLANでの試験機能を追加しました。「書き出し」では履歴付きHTMLと検証機能が使えるようになりました。</dd>
+        <dt><span data-en="Large documents and export language">長文の編集と書き出し言語</span> <code>e955095</code></dt>
+        <dd data-en="Improved large-document editing and added a Document language selector under Export.">長文の編集を改善し、「書き出し」から文書の言語を指定できるようにしました。</dd>
+        <dt><span data-en="Localized starter documents">サンプルの言語切り替え</span> <code>c4fdb41</code></dt>
+        <dd data-en="Changing the interface language began translating untouched starter documents.">表示言語を変えると、未編集のサンプル文書も切り替わるようにしました。</dd>
+        <dt><span data-en="First standalone editor">単体HTMLの初版</span> <code>5edcf20</code></dt>
+        <dd data-en="Added the offline Japanese and English editor with tabs, live preview, find and replace, outline, tables, and HTML and PDF export.">日英対応のオフラインエディタを追加しました。タブ、ライブプレビュー、検索・置換、目次、表、HTML・PDF書き出しを備えていました。</dd>
+      </dl>
+    </details>
+  </dialog>

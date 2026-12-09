@@ -1,0 +1,44 @@
+<dialog id="templates-dialog" class="editor-dialog workspace-dialog" aria-labelledby="templates-heading">
+  <div class="dialog-header">
+    <h2 id="templates-heading" data-en="Templates">テンプレート</h2>
+    <form method="dialog"><button type="submit" class="tool-button dialog-dismiss" aria-label="テンプレートを閉じる" data-en-aria-label="Close templates"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+  </div>
+  <div id="template-library">
+    <p class="dialog-description" data-en="Choose a template to open a copy in a new tab.">テンプレートを選ぶと、新しいタブにコピーを開きます。</p>
+    <div class="template-controls">
+      <button type="button" class="tool-button primary-button" id="template-create" autofocus data-en="Create template">新規作成</button>
+      <button type="button" class="tool-button" id="template-from-document" data-en="Use current document as a template">今の文書をテンプレートにする</button>
+    </div>
+    <h3 class="template-section-heading" data-en="Built-in templates">標準テンプレート</h3>
+    <ul class="workspace-results" id="template-built-ins"></ul>
+    <h3 class="template-section-heading" data-en="Your templates">自作テンプレート</h3>
+    <p class="workspace-message" id="template-empty" data-en="You haven't created a template yet.">自作テンプレートはまだありません。</p>
+    <ul class="workspace-results" id="template-custom"></ul>
+  </div>
+  <form id="template-editor" hidden>
+    <label class="workspace-field"><span data-en="Template name">テンプレート名</span>
+      <input type="text" id="template-name" maxlength="120" required>
+    </label>
+    <label class="workspace-field"><span data-en="Markdown content">Markdown本文</span>
+      <textarea id="template-text" rows="9" aria-describedby="template-date-hint"></textarea>
+    </label>
+    <p class="workspace-message" id="template-date-hint" data-en="{{date}} inserts today's date when you open a copy.">{{date}} はコピーを開いた日の日付になります。</p>
+    <div class="dialog-actions">
+      <button type="button" class="tool-button" id="template-cancel" data-en="Cancel">キャンセル</button>
+      <button type="submit" class="tool-button primary-button" data-en="Save template">テンプレートを保存</button>
+    </div>
+  </form>
+  <p class="workspace-message" id="template-message" role="status"></p>
+</dialog>
+
+<dialog id="tab-search-dialog" class="editor-dialog workspace-dialog" aria-labelledby="tab-search-heading">
+  <div class="dialog-header">
+    <h2 id="tab-search-heading" data-en="Search open tabs">タブ横断検索</h2>
+    <form method="dialog"><button type="submit" class="tool-button dialog-dismiss" aria-label="タブ横断検索を閉じる" data-en-aria-label="Close tab search"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+  </div>
+  <label class="workspace-field"><span data-en="File name or text">ファイル名・本文</span>
+    <input type="search" id="tab-search-field" autocomplete="off" spellcheck="false" autofocus>
+  </label>
+  <p class="workspace-message" id="tab-search-status" role="status"></p>
+  <ul class="workspace-results" id="tab-search-results"></ul>
+</dialog>

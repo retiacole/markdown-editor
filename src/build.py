@@ -51,13 +51,14 @@ class GeneratedHTML(HTMLParser):
 
 
 template = read("shell.html")
-styles = "\n" + read("style.css")
+styles = "\n" + read("style.css") + "\n" + read("workspace-tools.css")
 export_styles = "\n" + read("export.css")
 # In this pinned bundle the three HTML comment openers occur inside string
 # or regular expression literals. Escape '<' for inline HTML parsing.
 mermaid = read("vendor/mermaid-12.4.1.min.js").replace("<!--", r"\x3c!--")
 mermaid = "\n/* Mermaid 12.4.1\n" + read("vendor/mermaid.LICENSE") + "*/\n" + mermaid
 scripts = {
+    "__PREFERENCES__": "\n" + read("preferences.js"),
     "__I18N__": "\n" + read("i18n.js"),
     "__MARKDOWN__": "\n" + read("markdown.js"),
     "__MERMAID__": mermaid,
@@ -65,6 +66,7 @@ scripts = {
     "__RECONCILE__": "\n" + read("reconcile.js"),
     "__EDITOR__": "\n" + read("editor.js"),
     "__NAVIGATION__": "\n" + read("navigation.js"),
+    "__WORKSPACE_TOOLS__": "\n" + read("workspace-tools.js"),
     "__EDIT_TOOLS__": "\n" + read("edit-tools.js"),
     "__FOCUS_MODE__": "\n" + read("focus-mode.js"),
     "__WORDPLAY__": "\n" + read("wordplay.js"),
@@ -72,6 +74,8 @@ scripts = {
     "__EXPORT__": "\n" + read("export.js"),
 }
 fragments = {
+    "__RELEASE_NOTES__": read("release-notes.html"),
+    "__WORKSPACE_DIALOGS__": read("workspace-tools.html"),
     "__SEARCH_PANEL__": read("search-panel.html"),
     "__TABLE_DIALOG__": read("table-dialog.html"),
     "__REFERENCE_DIALOG__": read("reference.html"),
@@ -80,7 +84,7 @@ fragments = {
 history_integrity = "\n" + read("history-integrity.js")
 history_self = "\n" + read("history-self.js")
 history_export = "\n" + read("history-export.js")
-history_ui = "\n" + read("history-ui.js")
+history_ui = "\n" + read("history-diff.js") + "\n" + read("history-ui.js")
 history_styles = "\n" + read("history-ui.css")
 history_export_styles = "\n" + read("history-export.css")
 fragments.update({

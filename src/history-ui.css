@@ -1,6 +1,76 @@
 .history-dialog {
   inline-size: min(540px, calc(100% - 24px));
 }
+.history-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.history-diff-dialog {
+  --diff-add-fill: #eaf7eb;
+  --diff-add-text: #20532e;
+  --diff-remove-fill: #fff0ed;
+  --diff-remove-text: #842f2b;
+  inline-size: min(900px, calc(100% - 24px));
+}
+:root[data-color-theme="dark"] .history-diff-dialog {
+  --diff-add-fill: #203b2c;
+  --diff-add-text: #aee6bc;
+  --diff-remove-fill: #442c31;
+  --diff-remove-text: #ffc2bb;
+}
+.history-diff-revision, .history-diff-summary {
+  margin-block: 4px 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.history-diff-revision { color: var(--muted); }
+.history-diff-scroll {
+  max-block-size: 62vh;
+  max-block-size: 62dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.history-diff-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--source-paper);
+  font-size: 12px;
+}
+.history-diff-table th, .history-diff-table td {
+  padding: 4px 7px;
+  text-align: start;
+  vertical-align: top;
+}
+.history-diff-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted);
+}
+.history-diff-table :is(.history-diff-number, td:not([colspan]):nth-child(-n+2)) {
+  inline-size: 6ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.history-diff-table tr[data-kind="add"] { background: var(--diff-add-fill); color: var(--diff-add-text); }
+.history-diff-table tr[data-kind="remove"] { background: var(--diff-remove-fill); color: var(--diff-remove-text); }
+.history-diff-table tr[data-kind="gap"] { color: var(--muted); background: var(--paper); }
+.history-diff-line {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px;
+}
+.history-diff-sign { font-weight: 750; }
+.history-diff-line code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
 .history-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
@@ -31,6 +101,10 @@
   font-weight: 400;
 }
 .history-field input[type="file"] { font-size: 13px; }
+:root[data-color-theme="dark"] .history-field :is(input, select) {
+  border-color: var(--border);
+  background: var(--source-paper);
+}
 .history-field .history-digest { font-family: var(--mono); }
 .history-hint, .history-status {
   margin-block: 5px 0;

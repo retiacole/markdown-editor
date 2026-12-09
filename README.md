@@ -8,10 +8,12 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 1. GitHubの [index.html](index.html) を開き、**Download raw file** で保存します。
 2. 保存したHTMLをブラウザで開きます。画面の **日本語 / English** で表示言語を切り替えられます。
-3. **開く** でUTF-8のMarkdownファイルを読み込みます。複数ファイルをタブで編集できます。
+3. **開く** でUTF-8のMarkdownやテキストファイルを読み込みます。複数ファイルをタブで編集できます。
 4. **書き出し** からHTMLまたはPDFを選べます。**文書の言語** で言語を指定できます。PDFはブラウザの印刷画面で保存します。
 
 ライブプレビュー、検索・置換、目次、スクロール同期、下書き履歴、表エディタ、Markdownリファレンスを利用できます。上書き保存は、ブラウザがファイルへの書き込みを許可している場合に使えます。ダウンロードで保存した場合は「コピーを保存」と表示されます。
+
+上部の太陽・月のボタンで **ライト／ダーク** を切り替えられます。配色はブラウザに保存されます。**履歴 → 比較** で以前の版と現在の本文の差分を確認できます。左上のバージョン番号から、機能ガイドとリリースノートを開けます。
 
 プレビューからタスクのチェックを切り替えられます。文書直下の段落・見出し・表のセルはダブルクリックか、フォーカスして Enter で開き、Markdown を編集できます。欄の外に移動するか Ctrl／⌘ + Enter で原文に反映します。Esc で取り消せます。
 
@@ -39,10 +41,12 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 1. Open [index.html](index.html) on GitHub and choose **Download raw file**.
 2. Open the downloaded HTML file in your browser. Use the **日本語 / English** selector to change the interface language.
-3. Choose **Open** to load UTF-8 Markdown files. You can edit multiple documents in tabs.
+3. Choose **Open** to load UTF-8 Markdown or text files. You can edit multiple documents in tabs.
 4. Use **Export** to download HTML or save a PDF through your browser’s print dialog. Set **Document language** to specify the language of either export.
 
-The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. A Markdown download displays "Copy saved".
+The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. A file download displays "Copy saved".
+
+Click the sun or moon at the top to switch between **Light and Dark**. Your browser saves your preference. Use **History → Compare** to see changes between an earlier draft and the current text. Click the version number in the upper left to open the feature guide and release notes.
 
 Toggle task checkboxes directly in the preview. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Move focus outside the field or press Ctrl/⌘ + Enter to apply the edit. Press Esc to cancel.
 

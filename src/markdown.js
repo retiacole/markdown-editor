@@ -141,6 +141,14 @@ window.renderMarkdown = (() => {
   const mermaidBlocks = new WeakSet();
   const renderer = window.marked.Renderer.prototype;
   const locatedTypes = ["blockquote", "code", "heading", "hr", "list", "paragraph", "table"];
+  const calloutMarker = /^ {0,3}\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\n|$)/i;
+  const calloutLabels = {
+    note: ["注記", "Note"],
+    tip: ["ヒント", "Tip"],
+    important: ["重要", "Important"],
+    warning: ["警告", "Warning"],
+    caution: ["注意", "Caution"],
+  };
 
   const escapeMarkup = (text) => text
     .replaceAll("&", "&amp;")
@@ -160,6 +168,11 @@ window.renderMarkdown = (() => {
   let lastAnalysis;
   parser.use({ renderer: {
     ...locatedRenderer,
+    blockquote(token) {
+      const html = locatedRenderer.blockquote.call(this, token);
+      const kind = calloutMarker.exec(token.text)?.[1].toLowerCase();
+      return kind ? html.replace(/^<blockquote/, `<blockquote data-markdown-callout="${kind}"`) : html;
+    },
     checkbox(token) {
       const html = renderer.checkbox.call(this, token);
       const offset = taskOrigins.get(token);
@@ -181,6 +194,7 @@ window.renderMarkdown = (() => {
     const blocks = [];
     const headings = [];
     const headingTokens = [];
+    const listItemLines = new Set();
 
     function collectHeading(token, line, start) {
       const heading = { level: token.depth, start, line: line + 1, text: token.text };
@@ -210,6 +224,7 @@ window.renderMarkdown = (() => {
         if (child.type === "heading") collectHeading(child, line, lineStarts[line] ?? source.length);
         else if (child.type === "list") collectChildLocations(child.items, line);
         else if (child.type === "list_item" || child.type === "blockquote") {
+          if (child.type === "list_item") listItemLines.add(line);
           if (child.task) locateTask(child, line);
           collectChildLocations(child.tokens, line);
         }
@@ -242,13 +257,41 @@ window.renderMarkdown = (() => {
       }
     }
 
-    lastAnalysis = { source, tokens, blocks, headings, headingTokens };
+    lastAnalysis = { source, tokens, blocks, headings, headingTokens, lineStarts, listItemLines };
     return lastAnalysis;
   }
 
   window.markdownSourceMap = (source) => {
     const { blocks, headings } = analyzeSource(source);
     return { blocks, headings };
+  };
+
+  window.markdownListContinuation = (source, offset) => {
+    if (offset === 0) return null;
+    // The textarea normalizes line endings to LF.
+    const lineStart = source.lastIndexOf("\n", offset - 1) + 1;
+    const nextLine = source.indexOf("\n", offset);
+    const lineEnd = nextLine === -1 ? source.length : nextLine;
+    const line = source.slice(lineStart, lineEnd);
+    const marker = /^([ \t]*(?:>[ \t]*)*)([-+*]|\d{1,9}[.)])(?=[ \t]|$)[ \t]*/.exec(line);
+    if (!marker) return null;
+    const [prefix, indent, bullet] = marker;
+    const task = /^\[[ xX]\](?=[ \t]|$)[ \t]*/.exec(line.slice(prefix.length));
+    const contentStart = prefix.length + (task?.[0].length ?? 0);
+    if (offset < lineStart + contentStart) return null;
+    const { lineStarts, listItemLines } = analyzeSource(source);
+    if (!listItemLines.has(lineStarts.indexOf(lineStart))) return null;
+
+    if (!line.slice(contentStart).trim()) {
+      return { from: lineStart, to: lineEnd, text: indent.includes(">") ? indent : "" };
+    }
+    let nextBullet = bullet;
+    if (bullet.length > 1) {
+      const number = String(Number(bullet.slice(0, -1)) + 1);
+      if (number.length > 9) return null;
+      nextBullet = number.padStart(bullet.length - 1, "0") + bullet.at(-1);
+    }
+    return { from: offset, to: offset, text: `\n${indent}${nextBullet} ${task ? "[ ] " : ""}` };
   };
 
   function notationTextRanges(token) {
@@ -369,7 +412,33 @@ window.renderMarkdown = (() => {
     for (const image of container.querySelectorAll(".markdown-image")) localizeImage(image);
     for (const task of container.querySelectorAll('input[type="checkbox"]')) localizeTask(task);
     for (const table of container.querySelectorAll(".table-scroll")) localizeTable(table);
+    for (const title of container.querySelectorAll(".markdown-callout-title")) {
+      title.textContent = t(...calloutLabels[title.parentElement.dataset.callout]);
+    }
   };
+
+  function decorateCallout(quote, kind) {
+    const paragraph = Array.from(quote.childNodes).find((child) => child.nodeType === Node.ELEMENT_NODE);
+    const literal = paragraph?.firstChild;
+    if (paragraph?.localName !== "p" || literal?.nodeType !== Node.TEXT_NODE) return;
+    const marker = calloutMarker.exec(literal.data);
+    if (!marker) return;
+    literal.data = literal.data.slice(marker[0].length);
+    if (!literal.data) {
+      const next = literal.nextSibling;
+      literal.remove();
+      if (next?.localName === "br") next.remove();
+    }
+    if (!paragraph.firstChild) paragraph.remove();
+
+    quote.classList.add("markdown-callout");
+    quote.dataset.callout = kind;
+    const title = document.createElement("div");
+    title.className = "markdown-callout-title";
+    title.textContent = t(...calloutLabels[kind]);
+    if (quote.firstChild) quote.firstChild.before(title);
+    else quote.append(title);
+  }
 
   function headingText(node) {
     if (node.nodeType === Node.TEXT_NODE) return node.data;
@@ -411,7 +480,7 @@ window.renderMarkdown = (() => {
     while (element.attributes.length) element.removeAttributeNode(element.attributes[0]);
   }
 
-  function sanitizeContent(container, headingIds) {
+  function sanitizeContent(container, headingIds, callouts) {
     let next = container.firstChild;
     while (next) {
       const node = next;
@@ -453,6 +522,7 @@ window.renderMarkdown = (() => {
       }
 
       const offset = node.getAttribute("data-source-offset");
+      const callout = callouts && tag === "blockquote" ? node.getAttribute("data-markdown-callout") : null;
       const href = tag === "a" ? node.getAttribute("href") : null;
       const title = tag === "a" ? node.getAttribute("title") : null;
       const align = tag === "th" || tag === "td" ? node.getAttribute("align") : null;
@@ -486,7 +556,8 @@ window.renderMarkdown = (() => {
         if (start !== null && /^\d{1,9}$/.test(start)) node.start = Number(start);
       }
 
-      sanitizeContent(node, headingIds);
+      sanitizeContent(node, headingIds, callouts);
+      if (callout && Object.hasOwn(calloutLabels, callout)) decorateCallout(node, callout);
       if (/^h[1-6]$/.test(tag)) {
         const slug = headingSlug(headingText(node)) || "section";
         const base = headingPrefix + slug;
@@ -505,16 +576,16 @@ window.renderMarkdown = (() => {
     }
   }
 
-  function renderTokens(tokens) {
+  function renderTokens(tokens, callouts = false) {
     // A template parses off-document, so even parsed images stay inert.
     const template = document.createElement("template");
     template.innerHTML = parser.parser(tokens);
-    sanitizeContent(template.content, new Map());
+    sanitizeContent(template.content, new Map(), callouts);
     return template.content;
   }
 
   window.renderMarkdownOutline = (source) => renderTokens(analyzeSource(source).headingTokens);
   window.markdownTaskOffset = (checkbox) => taskOrigins.get(checkbox);
   window.isMermaidCodeBlock = (block) => mermaidBlocks.has(block);
-  return (source) => renderTokens(analyzeSource(source).tokens);
+  return (source, { callouts = false } = {}) => renderTokens(analyzeSource(source).tokens, callouts);
 })();

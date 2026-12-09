@@ -30,6 +30,46 @@ test("allowed markup survives rendering", () => {
   assert.match(out, /<li>one<\/li>/);
 });
 
+test("callout preview styles recognised directives without changing ordinary quotes or exported markup", () => {
+  const source = ["> [!NOTE]  ", "> Read **this** <script>alert(1)</script>", "> - [x] Ready",
+    "", "> [!WARNING]", "> Avoid surprises.", "", "> \\[!TIP]", "", "> [!UNKNOWN]", "", "```", "> [!NOTE]", "```"].join("\n");
+  const preview = md.renderMarkdown(source, { callouts: true });
+  const [note, warning, escaped, unknown] = findAll(preview, "blockquote");
+  assert.equal(note.dataset.callout, "note");
+  assert.equal(warning.dataset.callout, "warning");
+  assert.equal(escaped.dataset.callout, undefined);
+  assert.equal(unknown.dataset.callout, undefined);
+  assert.equal(note.firstChild.className, "markdown-callout-title");
+  assert.doesNotMatch(note.textContent, /\[!NOTE\]/);
+  assert.equal(findAll(note, "strong")[0].textContent, "this");
+  assert.equal(findAll(note, "script").length, 0);
+  assert.equal(md.markdownTaskOffset(findAll(note, "input")[0]), source.indexOf("[x]") + 1);
+  assert.equal(findAll(preview, "code")[0].textContent.trim(), "> [!NOTE]");
+  assert.doesNotMatch(html(source), /markdown-callout/);
+  assert.match(html(source), /\[!NOTE\]/);
+});
+
+test("list continuation uses Markdown structure, preserves nesting, and starts fresh tasks", () => {
+  const edit = (value, offset = value.length) => {
+    const change = md.markdownListContinuation(value, offset);
+    if (!change) return null;
+    return value.slice(0, change.from) + change.text + value.slice(change.to);
+  };
+  assert.equal(edit("- item"), "- item\n- ");
+  assert.equal(edit("09) previous\n10) item"), "09) previous\n10) item\n11) ");
+  assert.equal(edit("- main\n  - [x] nested"), "- main\n  - [x] nested\n  - [ ] ");
+  assert.equal(edit("> - [X] quoted"), "> - [X] quoted\n> - [ ] ");
+  assert.equal(edit("- item\n- [ ] "), "- item\n");
+  assert.equal(edit("> - "), "> ");
+  assert.equal(edit("- split", 4), "- sp\n- lit");
+  assert.equal(edit("- item", 1), null);
+  assert.equal(edit("```text\n- fence"), null);
+  assert.equal(edit("- item\n\n  ~~~\n  - fence"), null);
+  assert.equal(edit("    - indented code"), null);
+  assert.equal(edit("Title\n- "), null);
+  assert.equal(edit("- - -"), null);
+});
+
 test("Mermaid fences are distinguished from ordinary code and preserved as text by the Markdown renderer", () => {
   const diagram = "```mermaid\nflowchart LR\n  A --> B\n```";
   const source = "# Flow\n\n" + diagram + "\n\n```text\nflowchart LR\n```\n\n" +

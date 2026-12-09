@@ -8,6 +8,7 @@
   const workspace = document.querySelector('#workspace');
   const dropOverlay = document.querySelector('#drop-overlay');
   const documentState = document.querySelector('#document-state');
+  const draftSaveWarning = document.querySelector('#draft-save-warning');
   const lineNumbers = document.querySelector('#line-numbers');
   const gutterText = document.querySelector('#gutter-text');
   const lineCount = document.querySelector('#line-count');
@@ -37,9 +38,11 @@
   const v1DraftKey = 'tsuzuri-markdown-draft-v1';
   const draftKey = 'tsuzuri-markdown-draft-v2';
   const untitledNames = ['無題.md', 'Untitled.md'];
+  const untitledTextNames = ['無題.txt', 'Untitled.txt'];
   const numberFormat = new Intl.NumberFormat('ja-JP');
   const markdownExtensions = ['.md', '.markdown', '.mdown', '.mkd', '.mkdn', '.mdwn'];
   const markdownExtension = /\.(?:md|markdown|mdown|mkd|mkdn|mdwn)$/i;
+  const plainTextExtension = /\.txt$/i;
   const documentLabels = {
     sample: ['サンプル', 'Sample'],
     new: ['新規', 'New document'],
@@ -85,8 +88,8 @@
   let gutterFrame;
   let dragDepth = 0;
 
-  function untitledFileName() {
-    return t(...untitledNames);
+  function untitledFileName(extension = '.md') {
+    return t(...(extension === '.txt' ? untitledTextNames : untitledNames));
   }
 
   function pickerFileTypes() {
@@ -270,7 +273,7 @@
     saveButton.disabled = saveAsButton.disabled = Boolean(active.reconciling);
     saveButton.title = currentFile
       ? t('開いたファイルに上書き保存（Ctrl / ⌘ + S）', 'Save to the original file (Ctrl / ⌘ + S)')
-      : t('Markdownを保存（Ctrl / ⌘ + S）', 'Save Markdown (Ctrl / ⌘ + S)');
+      : t('ファイルを保存（Ctrl / ⌘ + S）', 'Save file (Ctrl / ⌘ + S)');
     renderTabs();
   }
 
@@ -281,14 +284,15 @@
 
   function localizeStarter(doc) {
     const { status } = doc.checkpoint;
-    const isBlankStarter = status === 'new' && doc.text === '' && untitledNames.includes(doc.name);
+    const isBlankStarter = status === 'new' && doc.text === ''
+      && (untitledNames.includes(doc.name) || untitledTextNames.includes(doc.name));
     if (status !== 'sample' && !isBlankStarter) return false;
     // Saved drafts from earlier versions may not have an edit flag, but retain their baseline and history.
     if (doc.starterEdited || doc.file || saving.has(doc) || isDirty(doc)
       || doc.history.some((entry) => !sameVersion(entry, doc))) return false;
 
     const localized = isBlankStarter
-      ? { text: '', name: untitledFileName() }
+      ? { text: '', name: untitledFileName(plainTextExtension.test(doc.name) ? '.txt' : '.md') }
       : samples[window.editorI18n.language];
     if (doc.text === localized.text && doc.name === localized.name) return false;
     Object.assign(doc, localized);
@@ -354,8 +358,11 @@
         for (const doc of drafts) delete doc.history;
         storage.setItem(draftKey, JSON.stringify(session));
       }
+      draftSaveWarning.hidden = true;
     } catch {
       // File URLs can have restricted storage. The open tabs remain in memory.
+      if (draftSaveWarning.hidden) announce(draftSaveWarning.textContent);
+      draftSaveWarning.hidden = false;
     }
   }
 
@@ -569,7 +576,7 @@
 
     try {
       if (text.trim()) {
-        preview.replaceChildren(renderMarkdown(text));
+        preview.replaceChildren(renderMarkdown(text, { callouts: true }));
         window.renderMermaidPreview();
         preview.classList.remove('is-empty');
       } else {
@@ -757,9 +764,34 @@
     writeDraft();
   }
 
-  function newFile() {
-    addDocuments([createDocument('', untitledFileName(), 'new')], 'new');
+  function newFile(extension = '.md') {
+    addDocuments([createDocument('', untitledFileName(extension), 'new')], 'new');
     announce(t('新しいタブを開きました。', 'Opened a new tab.'));
+  }
+
+  function openTemplateDocument(name, text) {
+    const doc = createDocument('', untitledFileName(), 'new');
+    doc.name = downloadName(name);
+    doc.text = text;
+    doc.starterEdited = true;
+    addDocuments([doc], 'new');
+  }
+
+  function describeDocument({ id, name, text }) {
+    return { id, name, text };
+  }
+
+  function revealSearchResult(id, start, end) {
+    const doc = documents.find((document) => document.id === id);
+    if (!doc) return;
+    selectTab(doc);
+    showEditor();
+    source.focus({ preventScroll: true });
+    if (start !== undefined) {
+      source.setSelectionRange(start, end);
+      window.markdownNavigation.revealSource(start);
+      capturePosition();
+    }
   }
 
   function closeTab(doc) {
@@ -841,7 +873,7 @@
           }
         }
         const file = handle ? await handle.getFile() : entry;
-        if (!markdownExtension.test(file.name) && !/\.txt$/i.test(file.name) && !file.type.startsWith('text/')) {
+        if (!markdownExtension.test(file.name) && !plainTextExtension.test(file.name) && !file.type.startsWith('text/')) {
           rejected += 1;
           continue;
         }
@@ -890,11 +922,14 @@
     fileInput.click();
   }
 
-  function downloadName(name) {
+  function downloadName(name, extension = '.md') {
     const cleaned = name.trim().replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g, '_').replace(/[. ]+$/, '');
-    if (markdownExtension.test(cleaned)) return cleaned;
-    const basename = cleaned.replace(/\.txt$/i, '');
-    return basename ? basename + '.md' : untitledFileName();
+    if (markdownExtension.test(cleaned) || plainTextExtension.test(cleaned)) return cleaned;
+    return cleaned ? cleaned + extension : untitledFileName(extension);
+  }
+
+  function proposedDocumentName(doc, name = doc.name) {
+    return downloadName(name, plainTextExtension.test(doc.checkpoint.name) ? '.txt' : '.md');
   }
 
   function encodeDocument({ text, lineEnding, hasBom }) {
@@ -912,9 +947,13 @@
     writeDraft();
   }
 
-  function downloadFile(doc, snapshot) {
-    const name = downloadName(snapshot.name);
-    const file = new Blob([encodeDocument(snapshot)], { type: 'text/markdown;charset=utf-8' });
+  function documentBlob(contents, name) {
+    const type = plainTextExtension.test(name) ? 'text/plain;charset=utf-8' : 'text/markdown;charset=utf-8';
+    return new Blob([contents], { type });
+  }
+
+  function downloadFile(doc, snapshot, name) {
+    const file = documentBlob(encodeDocument(snapshot), name);
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
@@ -954,7 +993,7 @@
     const contents = encodeDocument(snapshot);
     const writable = await handle.createWritable();
     try {
-      await writable.write(new Blob([contents], { type: 'text/markdown;charset=utf-8' }));
+      await writable.write(documentBlob(contents, handle.name));
       await writable.close();
     } catch (error) {
       try { await writable.abort(); } catch { /* The stream may already be closed. */ }
@@ -971,6 +1010,7 @@
     captureActive();
     const { text, name, lineEnding, hasBom } = doc;
     const snapshot = { text, name, lineEnding, hasBom };
+    const proposedName = proposedDocumentName(doc);
     const file = doc.file || doc.pendingFile;
     saving.add(doc);
     try {
@@ -990,7 +1030,7 @@
       if (needsPicker && typeof window.showSaveFilePicker === 'function') {
         let handle;
         try {
-          handle = await window.showSaveFilePicker({ suggestedName: downloadName(name), types: pickerFileTypes() });
+          handle = await window.showSaveFilePicker({ suggestedName: proposedName, types: pickerFileTypes() });
         } catch (error) {
           if (error.name === 'AbortError') return;
           if (!pickerUnavailable(error)) throw error;
@@ -1008,7 +1048,7 @@
           return;
         }
       }
-      downloadFile(doc, snapshot);
+      downloadFile(doc, snapshot, proposedName);
     } catch (error) {
       if (error.name !== 'AbortError') {
         announce(t('ファイルに保存できませんでした。「別名で保存」を試してください。', 'Could not save the file. Try Save As.'));
@@ -1061,7 +1101,21 @@
       restore.textContent = t('復元', 'Restore');
       restore.setAttribute('aria-label', t(time.textContent + 'の版を復元', 'Restore the version from ' + time.textContent));
       restore.addEventListener('click', () => restoreHistory(doc, entry));
-      item.append(description, restore);
+      const actions = document.createElement('div');
+      actions.className = 'history-actions';
+      const compare = document.createElement('button');
+      compare.type = 'button';
+      compare.className = 'history-restore history-compare';
+      compare.textContent = t('比較', 'Compare');
+      compare.setAttribute('aria-label', t(time.textContent + 'の版を比較', 'Compare the version from ' + time.textContent));
+      compare.setAttribute('aria-haspopup', 'dialog');
+      compare.setAttribute('aria-controls', 'history-diff-dialog');
+      compare.addEventListener('click', () => {
+        compare.focus({ preventScroll: true });
+        window.openHistoryDiff({ before: entry.text, after: doc.text, when: time.textContent });
+      });
+      actions.append(compare, restore);
+      item.append(description, actions);
       return item;
     });
     historyList.replaceChildren(...items);
@@ -1207,6 +1261,17 @@
   }
 
   source.addEventListener('input', () => updateText());
+  source.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || event.keyCode === 229
+      || event.shiftKey || event.altKey || event.metaKey || event.ctrlKey
+      || source.selectionStart !== source.selectionEnd
+      || plainTextExtension.test(proposedDocumentName(active, fileName.value))) return;
+    const continuation = window.markdownListContinuation(source.value, source.selectionStart);
+    if (!continuation) return;
+    const { from, to, text } = continuation;
+    event.preventDefault();
+    editRange(from, to, text, from + text.length);
+  });
   source.addEventListener('select', updateCursor);
   source.addEventListener('keyup', updateCursor);
   source.addEventListener('pointerup', updateCursor);
@@ -1239,7 +1304,8 @@
     queueDraft();
     queueHistory();
   });
-  document.querySelector('#new-file').addEventListener('click', newFile);
+  document.querySelector('#new-file').addEventListener('click', () => newFile());
+  document.querySelector('#new-text-file').addEventListener('click', () => newFile('.txt'));
   document.querySelector('#open-file').addEventListener('click', openPicker);
   saveButton.addEventListener('click', () => saveFile());
   saveAsButton.addEventListener('click', () => saveFile(true));
@@ -1307,6 +1373,15 @@
   window.markdownEditor = {
     source, preview, workspace, editRange, showEditor, announce, captureDraftHistory,
     get activeDocumentId() { return active.id; },
+    getActiveDocument() {
+      captureActive({ position: false });
+      return describeDocument(active);
+    },
+    getOpenDocuments() {
+      captureActive({ position: false });
+      return documents.map(describeDocument);
+    },
+    openTemplateDocument, revealSearchResult,
     getHistoryForExport,
     get exportLanguage() { return active.exportLanguage || 'auto'; },
     set exportLanguage(value) {

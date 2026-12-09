@@ -20,6 +20,29 @@
     </section>
   </dialog>
 
+  <dialog class="editor-dialog history-diff-dialog" id="history-diff-dialog" aria-labelledby="history-diff-title" aria-describedby="history-diff-summary">
+    <div class="dialog-header">
+      <h2 id="history-diff-title" data-en="Compare with draft history">履歴との差分</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="差分を閉じる" data-en-aria-label="Close comparison" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </form>
+    </div>
+    <p class="history-diff-revision" id="history-diff-revision"></p>
+    <p class="history-diff-summary" id="history-diff-summary"></p>
+    <div class="history-diff-scroll" id="history-diff-scroll" role="region" aria-label="差分の一覧" data-en-aria-label="List of changes" tabindex="0" hidden>
+      <table class="history-diff-table">
+        <thead>
+          <tr>
+            <th scope="col" class="history-diff-number" data-en="Before">履歴</th>
+            <th scope="col" class="history-diff-number" data-en="Now">現在</th>
+            <th scope="col" data-en="Text">本文</th>
+          </tr>
+        </thead>
+        <tbody id="history-diff-rows"></tbody>
+      </table>
+    </div>
+  </dialog>
+
   <dialog class="editor-dialog history-dialog" id="history-verify-dialog" aria-labelledby="history-verify-title">
     <div class="dialog-header">
       <h1 id="history-verify-title" data-en="Verify HTML with history">履歴付きHTMLの検証</h1>

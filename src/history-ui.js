@@ -9,6 +9,9 @@
   const exportStatus = byId('history-export-status');
   const exportDetails = byId('history-export-details');
   const exportFingerprint = byId('history-export-fingerprint');
+  const diffDialog = byId('history-diff-dialog');
+  const diffScroll = byId('history-diff-scroll');
+  const diffRows = byId('history-diff-rows');
   const verifyDialog = byId('history-verify-dialog');
   const verifyFile = byId('history-verify-file');
   const verifyReference = byId('history-verify-reference');
@@ -46,6 +49,66 @@
     exportMenu.open = false;
     dialog.showModal();
   }
+
+  function diffRow(entry) {
+    const row = document.createElement('tr');
+    row.dataset.kind = entry.kind;
+    if (entry.kind === 'gap') {
+      const cell = row.insertCell();
+      cell.colSpan = 3;
+      cell.textContent = t(`… 変更のない ${entry.count} 行を省略`, `… ${entry.count} unchanged lines omitted`);
+      return row;
+    }
+    row.insertCell().textContent = entry.previous ?? '';
+    row.insertCell().textContent = entry.current ?? '';
+    const cell = row.insertCell();
+    const line = document.createElement('div');
+    line.className = 'history-diff-line';
+    const sign = document.createElement('span');
+    sign.setAttribute('aria-hidden', 'true');
+    sign.className = 'history-diff-sign';
+    sign.textContent = entry.kind === 'add' ? '+' : entry.kind === 'remove' ? '−' : '';
+    const text = document.createElement('code');
+    if (entry.kind !== 'same') {
+      const label = document.createElement('span');
+      label.className = 'sr-only';
+      label.textContent = entry.kind === 'add' ? t('追加行 ', 'Added line ') : t('削除行 ', 'Removed line ');
+      text.append(label);
+    }
+    text.append(entry.text);
+    line.append(sign, text);
+    cell.append(line);
+    return row;
+  }
+
+  function diffSummary(result) {
+    if (result.tooLarge) {
+      return t('文書が長いか変更が多いため、この版の差分は表示できません。',
+        'The document is too long or the edits are too extensive to display this comparison.');
+    }
+    const notes = [];
+    if (result.added || result.removed) notes.push(t(`追加 ${result.added} 行、削除 ${result.removed} 行。`,
+      `Lines added ${result.added}, lines removed ${result.removed}.`));
+    if (result.newline === 'added') notes.push(t('末尾に改行が追加されています。', 'A newline was added at the end.'));
+    if (result.newline === 'removed') notes.push(t('末尾の改行が削除されています。', 'The newline at the end was removed.'));
+    if (result.truncated) notes.push(t('差分が長いため、一部を省略しています。', 'Some changes were omitted because the comparison is large.'));
+    return notes.join(' ') || t('本文に差分はありません。', 'There are no changes to the text.');
+  }
+
+  window.openHistoryDiff = ({ before, after, when }) => {
+    if (diffDialog.open) return;
+    const result = window.tsuzuriHistoryDiff.compare(before, after);
+    byId('history-diff-revision').textContent = t(`${when} の版と現在の本文を比較`, `Comparing the revision from ${when} with the current text`);
+    byId('history-diff-summary').textContent = diffSummary(result);
+    diffScroll.hidden = !result.rows?.length;
+    diffRows.replaceChildren(...(result.rows || []).map(diffRow));
+    diffDialog.showModal();
+    diffScroll.scrollTop = 0;
+  };
+
+  diffDialog.addEventListener('close', () => {
+    if (!diffDialog.open) diffRows.replaceChildren();
+  });
 
   function describeError(error, exporting) {
     switch (error?.code) {

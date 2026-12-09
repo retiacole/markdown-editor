@@ -1,11 +1,70 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-color-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-h9GgiFHU3nOSiXyVw4tPikIR2NS4EC8eQP5Up9MQ54c=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-1Hf3X2Xe2f6+zshtcmLbvTj2PcsmNiR/mOldMngB3WI=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-  <meta name="theme-color" content="#f4f3ee">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bTsuDo5h5odZhrv/UrerljAOqVtZRs/zUzvoZgrrs8o=' 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-TUCAigmmsCqqzrihH7l3D78hlCwNqlX8v7SAW61L0qM=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-NA1PxavBql0dxvZVfhbcSexMp4Yt8o/eisGyba68JqM=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-JwJVFkh130MgPVQS6xtHit89VrGWdXN+PM+D+enDNs0=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-ms5AU5CmmTOXeXy8TK4BlnaTLjU4mat6YrY+C4bAWXk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const themeKey = 'tsuzuri-color-theme-v1';
+
+  function readTheme() {
+    try { return localStorage.getItem(themeKey); } catch { return null; }
+  }
+
+  function applyTheme(value) {
+    const theme = value === 'dark' ? 'dark' : 'light';
+    root.dataset.colorTheme = theme;
+    scheme.content = theme;
+  }
+
+  applyTheme(readTheme());
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const theme = document.querySelector('#color-theme-toggle');
+    const release = document.querySelector('#release-notes-button');
+    const notes = document.querySelector('#release-notes-dialog');
+    const { text: t } = window.editorI18n;
+
+    function updateThemeButton() {
+      const dark = root.dataset.colorTheme === 'dark';
+      theme.title = dark ? t('ダーク。ライトに切り替える', 'Dark. Switch to Light')
+        : t('ライト。ダークに切り替える', 'Light. Switch to Dark');
+      theme.setAttribute('aria-label', theme.title);
+      theme.querySelector('use').setAttribute('href', dark ? '#icon-moon' : '#icon-sun');
+    }
+
+    theme.addEventListener('click', () => {
+      const selected = root.dataset.colorTheme === 'light' ? 'dark' : 'light';
+      applyTheme(selected);
+      try {
+        localStorage.setItem(themeKey, selected);
+      } catch {
+        window.markdownEditor.announce(t('設定を次回用に保存できませんでした。', 'Could not save the setting for next time.'));
+      }
+      updateThemeButton();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key !== null && event.key !== themeKey) return;
+      applyTheme(readTheme());
+      updateThemeButton();
+    });
+    document.addEventListener('editor:language', updateThemeButton);
+    release.addEventListener('click', () => {
+      release.focus({ preventScroll: true });
+      notes.showModal();
+    });
+    notes.querySelector('#release-notes-version').textContent = document.querySelector('#app-version').textContent;
+    updateThemeButton();
+  });
+})();
+</script>
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>
 :root {
@@ -22,9 +81,32 @@
   --green-dark: #194734;
   --green-wash: #eaf1e7;
   --focus: #357b5f;
+  --primary-bg: #225a44;
+  --primary-hover: #194734;
+  --primary-fg: #fff;
+  --warning: #82500e;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", "Hiragino Sans", monospace;
   --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", Georgia, serif;
   --target-size: 34px;
+}
+
+:root[data-color-theme="dark"] {
+  color-scheme: dark;
+  --background: #151c18;
+  --paper: #1d2620;
+  --source-paper: #18201b;
+  --border: #414f45;
+  --soft-border: #35433a;
+  --text: #e2ebe4;
+  --muted: #a9b9ae;
+  --green: #a2d8b8;
+  --green-dark: #c1ecd1;
+  --green-wash: #293e32;
+  --focus: #9bd2b2;
+  --primary-bg: #9bd2b2;
+  --primary-hover: #b8e7ca;
+  --primary-fg: #18271e;
+  --warning: #f0c27b;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,8 +189,8 @@ button:disabled { cursor: default; }
   inline-size: 37px;
   block-size: 37px;
   border-radius: 11px;
-  background: var(--green);
-  color: #fff;
+  background: var(--primary-bg);
+  color: var(--primary-fg);
 }
 .identity-icon .icon { inline-size: 22px; block-size: 22px; }
 
@@ -136,6 +218,22 @@ button:disabled { cursor: default; }
   letter-spacing: .035em;
 }
 
+.release-notes-button {
+  flex: none;
+  min-block-size: var(--target-size);
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--green);
+  font: 700 20px/1.15 var(--mono);
+  letter-spacing: -.035em;
+}
+
+.release-notes-button:hover { background: var(--green-wash); }
+#color-theme-toggle { flex: none; margin-inline-start: auto; border-color: var(--border); }
+#color-theme-toggle:hover { background: var(--green-wash); color: var(--green); }
+
 .file-actions { flex: none; gap: 9px; }
 .action {
   display: inline-flex;
@@ -155,7 +253,7 @@ button:disabled { cursor: default; }
 }
 .action-open { border-color: var(--border); background: #fff; }
 .action-copy .short-label { display: none; }
-.action-save { border-color: var(--green); background: var(--green); color: #fff; padding-inline: 15px; }
+.action-save { border-color: var(--primary-bg); background: var(--primary-bg); color: var(--primary-fg); padding-inline: 15px; }
 
 @media (hover: hover) {
   .action-quiet:hover, .action-open:hover, .action-copy:hover { background: #efefe8; }
@@ -253,6 +351,7 @@ button:disabled { cursor: default; }
 .state-dot, .live-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: 50%; background: #749581; }
 .document-state:has([data-state="dirty"]) .state-dot { background: #9a6519; }
 .document-state:has([data-unverified="true"]) .state-dot { background: #9a6519; }
+.draft-save-warning { margin: 4px 0 0; color: var(--warning); font-size: 12px; font-weight: 650; }
 
 .view-switch {
   display: flex;
@@ -505,6 +604,18 @@ button:disabled { cursor: default; }
   color: #3b5244;
 }
 .markdown blockquote > :last-child { margin-block-end: 0; }
+.markdown .markdown-callout {
+  --callout-color: #315e95;
+  --callout-background: #edf3fa;
+  color: var(--text);
+  background: var(--callout-background);
+  border-inline-start-color: var(--callout-color);
+}
+.markdown .markdown-callout[data-callout="tip"] { --callout-color: #256844; --callout-background: #eaf5ed; }
+.markdown .markdown-callout[data-callout="important"] { --callout-color: #655393; --callout-background: #f3eef9; }
+.markdown .markdown-callout[data-callout="warning"] { --callout-color: #82500e; --callout-background: #fbf2df; }
+.markdown .markdown-callout[data-callout="caution"] { --callout-color: #9c403f; --callout-background: #f9eded; }
+.markdown .markdown-callout-title { margin-block: 0 .35em; color: var(--callout-color); font-weight: 730; }
 .markdown hr { border: 0; border-block-start: 1px solid var(--border); }
 .markdown code {
   font-family: var(--mono);
@@ -1079,9 +1190,9 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
   overflow-wrap: anywhere;
 }
 .reconcile-actions .tool-button { flex: 1 1 auto; }
-.primary-button { border-color: var(--green); background: var(--green); color: #fff; }
+.primary-button { border-color: var(--primary-bg); background: var(--primary-bg); color: var(--primary-fg); }
 @media (hover: hover) {
-  .primary-button:not(:disabled):hover { border-color: var(--green-dark); background: var(--green-dark); color: #fff; }
+  .primary-button:not(:disabled):hover { border-color: var(--primary-hover); background: var(--primary-hover); color: var(--primary-fg); }
 }
 
 .history-list {
@@ -1175,7 +1286,7 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
   .outline-list { max-block-size: 200px; }
   .wordplay-body { max-block-size: min(45vh, 280px); }
 }
-@media (max-width: 650px) {
+@media (max-width: 950px) {
   .workspace-bar { flex-direction: column; }
   .document-tabs { min-block-size: calc(var(--target-size) + 6px); }
   .workspace-tools {
@@ -1186,6 +1297,8 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
     padding-inline: 4px;
   }
   .workspace-tool { flex: 1; padding-inline: 4px; }
+}
+@media (max-width: 650px) {
   .editor-dialog { padding: 14px; }
   .table-cell, .table-column-tools select, .search-field { font-size: 16px; }
 }
@@ -1465,6 +1578,153 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
     margin: -1px;
   }
 }
+
+@media (max-width: 860px) {
+  .product-name { display: none; }
+}
+@media (max-width: 660px) {
+  .topbar-inner { flex-wrap: wrap; gap: 3px 8px; padding-block: 7px; }
+  .topbar-inner .file-actions { flex-basis: 100%; justify-content: flex-end; flex-wrap: wrap; }
+  .release-notes-button { font-size: 18px; }
+  body.focus-mode .topbar-inner .file-actions { flex: none; }
+}
+
+.release-notes { inline-size: min(720px, calc(100% - 24px)); font-size: 14px; line-height: 1.65; }
+.release-notes h2 { margin: 1em 0 .2em; font-size: 16px; }
+.release-notes :is(dl, p) { margin-block: 0 .8em; }
+.release-notes dt { font-weight: 720; }
+.release-notes dd { margin: 0 0 .55em; color: var(--muted); }
+.release-notes details { border-block: 1px solid var(--border); padding-block: .5em; }
+.release-notes details > summary { cursor: pointer; font-weight: 720; color: var(--green); }
+.release-notes details > :last-child { margin-block-end: 0; }
+#release-notes-version { color: var(--green); font: 700 .85em var(--mono); }
+.release-notes h3 { margin: .9em 0 .3em; font-size: 14px; }
+.release-notes details[open] > summary { margin-block-end: .55em; }
+
+:root[data-color-theme="dark"] ::selection { color: #f2fbf5; background: #39654e; }
+:root[data-color-theme="dark"] :is(.wordmark, #file-name, #source, .markdown, .markdown strong,
+  .markdown h1, .markdown :is(h2, h3, h4, h5, h6), .dialog-header :is(h1, h2),
+  .reference-entry-header :is(h2, h3), .history-entry, .table-editor-grid) { color: var(--text); }
+:root[data-color-theme="dark"] :is(.action:not(.action-save), .view-switch button,
+  .pane-bar h2, .pane-bar h2 .icon, .format-set button, #line-numbers,
+  .statusbar, .tab-close, .workspace-tool, .tool-button:not(.primary-button), .icon-button,
+  .outline-link, .wordplay-link, .wordplay-body h3, .tateyomi-char, .document-tool,
+  .export-options button, .export-language-field label, .reference-column > :is(h3, h4), #interface-language) {
+  color: var(--muted);
+}
+:root[data-color-theme="dark"] #source::placeholder { color: var(--muted); }
+:root[data-color-theme="dark"] :is(.document-icon, .view-switch, .editor-frame, .workspace-tools,
+  #line-numbers, .search-field, .table-cell, .table-column-tools select, .tool-button:not(.primary-button),
+  .editor-dialog, .history-empty, .history-entry, .history-restore, .table-grid-scroll,
+  .table-editor-grid :is(th, td), .export-options, .reference-entry, .reference-column,
+  .reference-column + .reference-column, .reference-column > :is(h3, h4), .stage-hints kbd) {
+  border-color: var(--border);
+}
+:root[data-color-theme="dark"] :is(.action-open, .view-switch button[aria-pressed="true"],
+  .search-field, .table-cell, .table-column-tools select, .tool-button:not(.primary-button),
+  .reference-entry, .reference-column + .reference-column) { background: var(--paper); }
+:root[data-color-theme="dark"] :is(.view-switch, .workspace-bar, .outline-panel, .edit-search,
+  .statusbar, .history-empty, .history-entry, .table-grid-scroll, .reference-column, .stage-hints kbd) {
+  background: var(--source-paper);
+}
+:root[data-color-theme="dark"] :is(.view-switch button[aria-pressed="true"], .live-state,
+  .outline-link[aria-current], .workspace-tool:is([aria-pressed="true"], [aria-expanded="true"]),
+  .reference-category[aria-pressed="true"], .export-menu[open] > summary,
+  #color-theme-toggle) { color: var(--green); }
+:root[data-color-theme="dark"] :is(.workspace-tool:is([aria-pressed="true"], [aria-expanded="true"]),
+  .outline-link[aria-current], .reference-category[aria-pressed="true"], .export-menu[open] > summary,
+  .live-state, .table-editor-grid thead, .reference-column > :is(h3, h4)) {
+  border-color: var(--border);
+  background: var(--green-wash);
+}
+:root[data-color-theme="dark"] .document-tab {
+  background: var(--source-paper);
+  border-color: var(--border);
+  color: var(--muted);
+}
+:root[data-color-theme="dark"] .document-tab:has(.tab-select[aria-selected="true"]) {
+  background: var(--paper);
+  color: var(--text);
+}
+:root[data-color-theme="dark"] .document-tabs { scrollbar-color: var(--border) transparent; }
+:root[data-color-theme="dark"] :is(.tab-dirty, .document-state:has([data-state="dirty"]) .state-dot,
+  .document-state:has([data-unverified="true"]) .state-dot) { background: var(--warning); }
+:root[data-color-theme="dark"] .markdown :is(blockquote:not(.markdown-callout), pre, th, .markdown-image) {
+  background: var(--source-paper);
+  color: var(--text);
+}
+:root[data-color-theme="dark"] .markdown :not(pre) > code {
+  border-color: var(--border);
+  background: var(--source-paper);
+  color: var(--green);
+}
+:root[data-color-theme="dark"] .markdown pre { border-color: var(--border); }
+:root[data-color-theme="dark"] .markdown .markdown-callout { --callout-color: #aacaff; --callout-background: #202f45; }
+:root[data-color-theme="dark"] .markdown .markdown-callout[data-callout="tip"] { --callout-color: #a4d7b6; --callout-background: #22382b; }
+:root[data-color-theme="dark"] .markdown .markdown-callout[data-callout="important"] { --callout-color: #d1b6fb; --callout-background: #342843; }
+:root[data-color-theme="dark"] .markdown .markdown-callout[data-callout="warning"] { --callout-color: #f0c27b; --callout-background: #3a3021; }
+:root[data-color-theme="dark"] .markdown .markdown-callout[data-callout="caution"] { --callout-color: #f5abaa; --callout-background: #41292a; }
+:root[data-color-theme="dark"] .mermaid-diagram img { padding: 8px; border-radius: 6px; background: #fffefa; }
+:root[data-color-theme="dark"] .mermaid-preview-error { color: var(--warning); }
+:root[data-color-theme="dark"] .drop-overlay { background: var(--source-paper); }
+:root[data-color-theme="dark"] .editor-dialog::backdrop { background: #090e0baf; }
+@media (hover: hover) {
+  :root[data-color-theme="dark"] :is(.action:not(.action-save), .workspace-tool:not(:disabled),
+    .tool-button:not(.primary-button, :disabled), .icon-button, .document-tab, .tab-close,
+    .outline-link, .wordplay-link, .tateyomi-char, .history-restore, .document-tool,
+    .export-options button, .view-switch button[aria-pressed="false"]):hover {
+    border-color: var(--border);
+    background: var(--green-wash);
+    color: var(--green);
+  }
+}
+
+.workspace-dialog { inline-size: min(620px, calc(100% - 24px)); }
+.workspace-field {
+  display: grid;
+  gap: 5px;
+  margin-block-start: 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.workspace-field :is(input, textarea) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--source-paper);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 400;
+}
+.workspace-field textarea { resize: vertical; font-family: var(--mono); }
+.template-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.template-section-heading { margin: 16px 0 6px; font-size: 13px; }
+.workspace-message { margin: 0; color: var(--muted); font-size: 13px; }
+.workspace-message:not(:empty) { margin-block: 8px; }
+.workspace-results { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.workspace-results > li { display: flex; align-items: stretch; gap: 5px; }
+.workspace-result {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--soft-border);
+  border-radius: 6px;
+  background: var(--source-paper);
+  color: var(--text);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.workspace-result:focus-visible, .workspace-result:hover { border-color: var(--green); }
+.workspace-result-snippet { color: var(--muted); font-size: 12px; }
+.workspace-result mark { background: var(--green-wash); color: var(--green); font-weight: 750; }
+#tab-search-results { max-block-size: min(52vh, 410px); overflow: auto; padding: 3px; }
 </style>
   <style id="export-style">
 body.export-page {
@@ -1655,6 +1915,76 @@ body.export-page {
 .history-dialog {
   inline-size: min(540px, calc(100% - 24px));
 }
+.history-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.history-diff-dialog {
+  --diff-add-fill: #eaf7eb;
+  --diff-add-text: #20532e;
+  --diff-remove-fill: #fff0ed;
+  --diff-remove-text: #842f2b;
+  inline-size: min(900px, calc(100% - 24px));
+}
+:root[data-color-theme="dark"] .history-diff-dialog {
+  --diff-add-fill: #203b2c;
+  --diff-add-text: #aee6bc;
+  --diff-remove-fill: #442c31;
+  --diff-remove-text: #ffc2bb;
+}
+.history-diff-revision, .history-diff-summary {
+  margin-block: 4px 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.history-diff-revision { color: var(--muted); }
+.history-diff-scroll {
+  max-block-size: 62vh;
+  max-block-size: 62dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.history-diff-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--source-paper);
+  font-size: 12px;
+}
+.history-diff-table th, .history-diff-table td {
+  padding: 4px 7px;
+  text-align: start;
+  vertical-align: top;
+}
+.history-diff-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted);
+}
+.history-diff-table :is(.history-diff-number, td:not([colspan]):nth-child(-n+2)) {
+  inline-size: 6ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.history-diff-table tr[data-kind="add"] { background: var(--diff-add-fill); color: var(--diff-add-text); }
+.history-diff-table tr[data-kind="remove"] { background: var(--diff-remove-fill); color: var(--diff-remove-text); }
+.history-diff-table tr[data-kind="gap"] { color: var(--muted); background: var(--paper); }
+.history-diff-line {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px;
+}
+.history-diff-sign { font-weight: 750; }
+.history-diff-line code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
 .history-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1685,6 +2015,10 @@ body.export-page {
   font-weight: 400;
 }
 .history-field input[type="file"] { font-size: 13px; }
+:root[data-color-theme="dark"] .history-field :is(input, select) {
+  border-color: var(--border);
+  background: var(--source-paper);
+}
 .history-field .history-digest { font-family: var(--mono); }
 .history-hint, .history-status {
   margin-block: 5px 0;
@@ -1898,17 +2232,27 @@ body.export-page {
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v3m17 0V5A1.5 1.5 0 0 0 19 3.5h-3m4.5 12.5v3A1.5 1.5 0 0 1 19 20.5h-3M3.5 16v3A1.5 1.5 0 0 0 5 20.5h3"/></symbol>
     <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M9.5 3.5v3a1.5 1.5 0 0 1-1.5 1.5H5m14 0h-3a1.5 1.5 0 0 1-1.5-1.5v-3m0 17v-3A1.5 1.5 0 0 1 16 16h3M5 16h3a1.5 1.5 0 0 1 1.5 1.5v3"/></symbol>
     <symbol id="icon-fix" viewBox="0 0 24 24"><path d="m5.5 18.5 9-9M14.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2zM19 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5zM5.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5L5 4.8l.5-1.3z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.5 8.5 0 0 1 9 3.5 8.5 8.5 0 1 0 20.5 15Z"/></symbol>
   </svg>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="identity">
         <span class="identity-icon"><svg class="icon" aria-hidden="true"><use href="#icon-feather"></use></svg></span>
-        <h1><span class="wordmark">綴</span><span class="product-name" data-en="Markdown Editor">Markdown エディタ</span></h1>
+        <h1><span class="wordmark">綴</span><span class="sr-only" data-en="Markdown Editor">Markdown エディタ</span></h1>
+        <button type="button" id="release-notes-button" class="release-notes-button" aria-haspopup="dialog" aria-controls="release-notes-dialog" title="リリースノートを開く" data-en-title="Open release notes"><span class="sr-only" data-en="Release notes for ">リリースノート </span><span id="app-version">v0.1.0</span></button>
+        <span class="product-name" aria-hidden="true" data-en="Markdown Editor">Markdown エディタ</span>
       </div>
+      <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
+        <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+      </button>
       <div class="file-actions" role="group" aria-label="ファイル操作" data-en-aria-label="File actions">
         <button class="action action-quiet" type="button" id="new-file" title="新しいファイル" data-en-title="New file">
           <svg class="icon" aria-hidden="true"><use href="#icon-new"></use></svg><span data-en="New">新規</span>
+        </button>
+        <button class="action action-quiet" type="button" id="new-text-file" aria-label="新しいテキストメモ" data-en-aria-label="New text note" title="新しいテキストメモ（.txt）" data-en-title="New text note (.txt)">
+          <svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><span data-en="Text note">テキスト</span>
         </button>
         <button class="action action-open" type="button" id="open-file" title="ファイルを開く（Ctrl / ⌘ + O）" data-en-title="Open files (Ctrl / ⌘ + O)">
           <svg class="icon" aria-hidden="true"><use href="#icon-open"></use></svg><span data-en="Open">開く</span>
@@ -1916,7 +2260,7 @@ body.export-page {
         <button class="action action-copy" type="button" id="save-as" title="別名で保存（Ctrl / ⌘ + Shift + S）" data-en-title="Save as (Ctrl / ⌘ + Shift + S)">
           <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span class="long-label" data-en="Save as">別名で保存</span><span class="short-label" data-en="Save as">別名</span>
         </button>
-        <button class="action action-save" type="button" id="save-file" title="Markdownを保存（Ctrl / ⌘ + S）" data-en-title="Save Markdown (Ctrl / ⌘ + S)">
+        <button class="action action-save" type="button" id="save-file" title="ファイルを保存（Ctrl / ⌘ + S）" data-en-title="Save file (Ctrl / ⌘ + S)">
           <svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span data-en="Save">保存</span>
         </button>
         <input type="file" id="file-input" accept=".md,.markdown,.mdown,.mkd,.mkdn,.mdwn,.txt,text/markdown,text/plain" aria-label="開くファイル" data-en-aria-label="Files to open" multiple hidden>
@@ -1934,6 +2278,7 @@ body.export-page {
             <label class="rename-icon" for="file-name" aria-hidden="true"><svg class="icon"><use href="#icon-pencil"></use></svg></label>
           </div>
           <div class="document-state"><span class="state-dot" aria-hidden="true"></span><span id="document-state" data-en="Sample">サンプル</span></div>
+          <p id="draft-save-warning" class="draft-save-warning" hidden data-en="Draft autosave failed. Save the file to keep your edits.">下書きを自動保存できません。編集中の内容はファイルに保存してください。</p>
         </div>
       </div>
       <div class="language-control">
@@ -1992,6 +2337,12 @@ body.export-page {
         <div class="workspace-tools" role="group" aria-label="編集ツール" data-en-aria-label="Editing tools">
           <button class="workspace-tool" type="button" id="search-button" aria-controls="search-panel" aria-expanded="false" title="検索・置換（Ctrl / ⌘ + F）" data-en-title="Find and replace (Ctrl / ⌘ + F)">
             <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span data-en="Find">検索</span>
+          </button>
+          <button class="workspace-tool" type="button" id="tab-search-button" aria-haspopup="dialog" aria-controls="tab-search-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span data-en="Search tabs">タブ横断検索</span>
+          </button>
+          <button class="workspace-tool" type="button" id="templates-button" aria-haspopup="dialog" aria-controls="templates-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-checklist"></use></svg><span data-en="Templates">テンプレート</span>
           </button>
           <button class="workspace-tool" type="button" id="outline-button" aria-controls="outline-panel" aria-expanded="false">
             <svg class="icon" aria-hidden="true"><use href="#icon-outline"></use></svg><span data-en="Outline">目次</span>
@@ -2161,7 +2512,7 @@ body.export-page {
       <h2 id="history-title" data-en="Draft history">下書きの履歴</h2>
       <form method="dialog"><button type="submit" class="icon-button" aria-label="履歴を閉じる" data-en-aria-label="Close history" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
     </div>
-    <p class="dialog-description" id="history-description" data-en="Select an earlier version of this document to restore it.">このファイルの以前の版を選んで復元できます。</p>
+    <p class="dialog-description" id="history-description" data-en="Compare an earlier version with the current text, or restore it.">以前の版を今の本文と比較したり、復元したりできます。</p>
     <p class="history-empty" id="history-empty" data-en="No versions have been saved for this document yet.">このファイルの履歴はまだありません。</p>
     <ul class="history-list" id="history-list"></ul>
   </dialog>
@@ -2257,6 +2608,29 @@ body.export-page {
     </section>
   </dialog>
 
+  <dialog class="editor-dialog history-diff-dialog" id="history-diff-dialog" aria-labelledby="history-diff-title" aria-describedby="history-diff-summary">
+    <div class="dialog-header">
+      <h2 id="history-diff-title" data-en="Compare with draft history">履歴との差分</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="差分を閉じる" data-en-aria-label="Close comparison" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </form>
+    </div>
+    <p class="history-diff-revision" id="history-diff-revision"></p>
+    <p class="history-diff-summary" id="history-diff-summary"></p>
+    <div class="history-diff-scroll" id="history-diff-scroll" role="region" aria-label="差分の一覧" data-en-aria-label="List of changes" tabindex="0" hidden>
+      <table class="history-diff-table">
+        <thead>
+          <tr>
+            <th scope="col" class="history-diff-number" data-en="Before">履歴</th>
+            <th scope="col" class="history-diff-number" data-en="Now">現在</th>
+            <th scope="col" data-en="Text">本文</th>
+          </tr>
+        </thead>
+        <tbody id="history-diff-rows"></tbody>
+      </table>
+    </div>
+  </dialog>
+
   <dialog class="editor-dialog history-dialog" id="history-verify-dialog" aria-labelledby="history-verify-title">
     <div class="dialog-header">
       <h1 id="history-verify-title" data-en="Verify HTML with history">履歴付きHTMLの検証</h1>
@@ -2294,6 +2668,137 @@ body.export-page {
         <dt data-en="Original fingerprint">元ファイルとの照合</dt><dd id="history-verify-original"></dd>
       </dl>
     </div>
+  </dialog>
+
+<dialog id="templates-dialog" class="editor-dialog workspace-dialog" aria-labelledby="templates-heading">
+  <div class="dialog-header">
+    <h2 id="templates-heading" data-en="Templates">テンプレート</h2>
+    <form method="dialog"><button type="submit" class="tool-button dialog-dismiss" aria-label="テンプレートを閉じる" data-en-aria-label="Close templates"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+  </div>
+  <div id="template-library">
+    <p class="dialog-description" data-en="Choose a template to open a copy in a new tab.">テンプレートを選ぶと、新しいタブにコピーを開きます。</p>
+    <div class="template-controls">
+      <button type="button" class="tool-button primary-button" id="template-create" autofocus data-en="Create template">新規作成</button>
+      <button type="button" class="tool-button" id="template-from-document" data-en="Use current document as a template">今の文書をテンプレートにする</button>
+    </div>
+    <h3 class="template-section-heading" data-en="Built-in templates">標準テンプレート</h3>
+    <ul class="workspace-results" id="template-built-ins"></ul>
+    <h3 class="template-section-heading" data-en="Your templates">自作テンプレート</h3>
+    <p class="workspace-message" id="template-empty" data-en="You haven't created a template yet.">自作テンプレートはまだありません。</p>
+    <ul class="workspace-results" id="template-custom"></ul>
+  </div>
+  <form id="template-editor" hidden>
+    <label class="workspace-field"><span data-en="Template name">テンプレート名</span>
+      <input type="text" id="template-name" maxlength="120" required>
+    </label>
+    <label class="workspace-field"><span data-en="Markdown content">Markdown本文</span>
+      <textarea id="template-text" rows="9" aria-describedby="template-date-hint"></textarea>
+    </label>
+    <p class="workspace-message" id="template-date-hint" data-en="{{date}} inserts today's date when you open a copy.">{{date}} はコピーを開いた日の日付になります。</p>
+    <div class="dialog-actions">
+      <button type="button" class="tool-button" id="template-cancel" data-en="Cancel">キャンセル</button>
+      <button type="submit" class="tool-button primary-button" data-en="Save template">テンプレートを保存</button>
+    </div>
+  </form>
+  <p class="workspace-message" id="template-message" role="status"></p>
+</dialog>
+
+<dialog id="tab-search-dialog" class="editor-dialog workspace-dialog" aria-labelledby="tab-search-heading">
+  <div class="dialog-header">
+    <h2 id="tab-search-heading" data-en="Search open tabs">タブ横断検索</h2>
+    <form method="dialog"><button type="submit" class="tool-button dialog-dismiss" aria-label="タブ横断検索を閉じる" data-en-aria-label="Close tab search"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+  </div>
+  <label class="workspace-field"><span data-en="File name or text">ファイル名・本文</span>
+    <input type="search" id="tab-search-field" autocomplete="off" spellcheck="false" autofocus>
+  </label>
+  <p class="workspace-message" id="tab-search-status" role="status"></p>
+  <ul class="workspace-results" id="tab-search-results"></ul>
+</dialog>
+
+  <dialog id="release-notes-dialog" class="editor-dialog release-notes" aria-labelledby="release-notes-title">
+    <div class="dialog-header">
+      <h1 id="release-notes-title" data-en="Release notes">リリースノート</h1>
+      <form method="dialog"><button type="submit" class="icon-button" autofocus aria-label="リリースノートを閉じる" data-en-aria-label="Close release notes"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
+    </div>
+    <details class="release-notes-section">
+      <summary data-en="Feature guide">綴の使い方</summary>
+      <dl>
+        <dt data-en="Open and save files">ファイルを開く・保存する</dt>
+        <dd data-en="Open loads UTF-8 Markdown and text files into tabs. Save downloads new documents and needs browser write permission to overwrite an open file. Use Save as to keep a separate copy.">「開く」からUTF-8のMarkdownやテキストをタブに読み込みます。「保存」で新規文書をダウンロードできます。元ファイルへの上書きにはブラウザの書き込み許可が必要です。別のファイルに残すときは「別名で保存」を使います。</dd>
+        <dt data-en="Edit, Split, and Preview">編集・分割・プレビュー</dt>
+        <dd data-en="Choose Edit for the Markdown source, Preview for the rendered document, or Split to see both. Sync links scrolling between the two panes in Split view.">「編集」でMarkdown原文、「プレビュー」で表示結果、「分割」で両方を表示します。分割表示では「同期」でスクロール位置を連動できます。</dd>
+        <dt data-en="Formatting, tables, and notation">書式・表・記法</dt>
+        <dd data-en="Use the editor toolbar to format a selection, or open Table to enter cells and column alignment. Reference shows Markdown examples, and Fix notation lets you choose which suggested corrections to apply.">編集欄のツールバーで選択した文字に書式を付け、「表」でセルや列の配置を入力します。「リファレンス」で記法の例を確認でき、「記法を直す」で修正候補を選んで適用できます。</dd>
+        <dt data-en="Edit from the preview">プレビューから編集</dt>
+        <dd data-en="Toggle task checkboxes directly. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Click outside the field or press Ctrl/⌘ + Enter to apply. Press Esc to cancel.">タスクのチェックはプレビューで切り替えられます。文書直下の段落・見出し・表のセルは、ダブルクリックするかフォーカスしてEnterを押すと編集できます。入力欄の外をクリックするかCtrl／⌘ + Enterで反映し、Escで取り消せます。</dd>
+        <dt data-en="Find and outline">検索・置換と目次</dt>
+        <dd data-en="Use Find to search and replace text in the current tab. Open Outline and choose a heading to jump to it.">「検索」で今のタブの本文を探して置換できます。「目次」を開いて見出しを選ぶと、その位置に移動します。</dd>
+        <dt data-en="Draft history and file checks">下書きの履歴とファイル照合</dt>
+        <dd data-en="Open History to compare an earlier draft with the current text, or restore it. When the browser can read the original file again, the editor checks it while restoring a draft and lets you choose which copy to keep if the file changed.">「履歴」で以前の下書きと現在の本文を比較したり、以前の版を復元したりできます。元ファイルを再び読み取れる場合、下書きの復元時に照合し、外部で変更されていたときは残す内容を選べます。</dd>
+        <dt data-en="Focus and fullscreen">集中表示と全画面</dt>
+        <dd data-en="Choose Focus to expand the editing area. Select Fullscreen where supported, and use Exit focus or Esc to leave focus mode.">「集中表示」で編集領域を広げられます。対応ブラウザでは「全画面」を使え、「集中表示を終了」またはEscで通常の表示に戻れます。</dd>
+        <dt data-en="Wordplay">言葉遊び</dt>
+        <dd data-en="Open Wordplay to find approximate 5–7–5 patterns in consecutive kana on one line and read the first characters of successive lines vertically.">「言葉遊び」で1行に続くかなから5・7・5の候補を探し、行頭の文字を縦読みできます。</dd>
+        <dt data-en="Mermaid diagrams">Mermaidの図</dt>
+        <dd><span data-en="Label a fenced code block">コードブロックに</span> <code>mermaid</code> <span data-en="to draw a diagram offline in the preview. HTML and PDF exports and HTML with history include the source as code.">を指定すると、プレビューで図をオフライン表示できます。HTML・PDF・履歴付きHTMLにはコードとして出力されます。</span></dd>
+        <dt data-en="Export and verify history">書き出しと履歴検証</dt>
+        <dd data-en="Open Export to save an HTML file or choose PDF in the print dialog. HTML with history bundles the document and retained revisions. Verify history export checks the exported file.">「書き出し」からHTMLを保存するか、印刷画面でPDFを保存できます。「履歴付きHTML」は現在の文書と残っている各版を1つにまとめ、「履歴付きHTMLを検証」で整合性を確認できます。</dd>
+      </dl>
+    </details>
+    <h2 class="release-current-title"><span data-en="This release">今回の更新</span> <span class="release-notes-version" id="release-notes-version"></span></h2>
+    <h3 data-en="Light and dark themes">ライトとダークの配色</h3>
+    <p data-en="Click the sun or moon at the top to switch between light and dark. Your browser saves your preference for the next visit.">画面上部の太陽・月のボタンでライトとダークを切り替えます。選んだ配色は次に開くときのためにブラウザに保存されます。</p>
+    <h3 data-en="Editing tools">編集機能</h3>
+    <dl>
+      <dt data-en="Templates">テンプレート</dt>
+      <dd data-en="Open Templates to use a meeting, research, or weekly review starter, or save a custom template from scratch or from the current document. Using a template opens a new tab.">「テンプレート」から議事録・調査メモ・週次レビューを選べます。空の状態や編集中の文書から自分のひな形を登録・編集でき、使うときは新しいタブに開きます。</dd>
+      <dt data-en="Continue lists">箇条書きの自動継続</dt>
+      <dd data-en="Press Enter at the end of a bullet, numbered item, or task to start the next item. Press Enter on an empty item to leave the list.">箇条書き・番号付きリスト・チェック項目の末尾でEnterを押すと、次の項目が始まります。空の項目でEnterを押すとリストを抜けます。</dd>
+      <dt data-en="Text notes">テキストメモ</dt>
+      <dd data-en="Open a text note from the top toolbar. Save writes it as a UTF-8 .txt file.">上部の「テキスト」のボタンでメモを新規作成し、「保存」でUTF-8の .txt ファイルにできます。</dd>
+      <dt data-en="Search tabs">タブ横断検索</dt>
+      <dd data-en="Open Search tabs and enter a file name or text. Select a result to jump to the corresponding tab and match.">「タブ横断検索」にファイル名や本文の一部を入力します。結果を選ぶと、その文書や該当箇所へ移動できます。</dd>
+      <dt data-en="Autosave warning">自動保存の警告</dt>
+      <dd data-en="If draft autosave fails, a warning appears below the file name. Use Save to keep the changes as a file.">下書きの自動保存に失敗するとファイル名の下に警告が出ます。「保存」で編集中の内容をファイルに残せます。</dd>
+      <dt data-en="Markdown callouts">Markdownの注記</dt>
+      <dd><code>&gt; [!NOTE]</code> <span data-en="or">や</span> <code>&gt; [!WARNING]</code> <span data-en="followed by quoted text creates a callout in the preview.">の次の行に引用で本文を書くと、プレビューで注記の囲みが表示されます。</span></dd>
+    </dl>
+    <h3 data-en="History comparison">履歴の差分比較</h3>
+    <p data-en="Open History and select Compare next to an earlier version. Check the added and removed lines against the current text before deciding whether to restore it.">「履歴」を開き、以前の版の「比較」を押します。現在の本文と比べて、どの行が追加・削除されたかを確認してから復元を選べます。</p>
+    <details class="release-notes-section">
+      <summary data-en="Earlier updates">これまでの更新</summary>
+      <p data-en="Earlier updates are listed by date and Git commit ID.">過去の更新は日付とGitの変更番号で掲載しています。</p>
+      <h3><time datetime="2026-12-09">2026-12-09</time></h3>
+      <dl>
+        <dt><span data-en="Collaboration removed">共同編集を削除</span> <code>22e2c96</code></dt>
+        <dd data-en="Removed the collaboration menu, two-tab live editing, and LAN connection diagnostics.">共同編集メニュー、2タブの編集連動、LAN接続診断を削除しました。</dd>
+        <dt><span data-en="Direct preview editing">プレビューの直接編集</span> <code>66ae17a</code></dt>
+        <dd data-en="Added task toggles and Markdown editing for top-level paragraphs, headings, and table cells in the preview.">プレビューでチェックを切り替え、文書直下の段落・見出し・表セルのMarkdownを編集できるようにしました。</dd>
+        <dt><span data-en="Review notation fixes">記法の修正候補</span> <code>30fd0bf</code></dt>
+        <dd data-en="Fix notation began showing candidates so the user could choose which changes to apply.">「記法を直す」で候補を確認し、直したい箇所を選べるようにしました。</dd>
+        <dt><span data-en="5–7–5 and vertical reading">5・7・5と縦読み</span> <code>e5e4611</code></dt>
+        <dd data-en="Added Wordplay to find 5–7–5 candidates and read the first characters of lines.">「言葉遊び」から5・7・5の候補と行頭の縦読みを確認できるようにしました。</dd>
+        <dt><span data-en="Focus and fullscreen">集中表示と全画面</span> <code>9a62fc9</code></dt>
+        <dd data-en="Added Focus to expand the editing area and Fullscreen in supported browsers.">「集中表示」と、対応ブラウザで使える「全画面」を追加しました。</dd>
+        <dt><span data-en="Offline Mermaid diagrams">Mermaidのオフライン表示</span> <code>7829622</code></dt>
+        <dd data-en="Mermaid code blocks began rendering as diagrams inside the offline preview.">Mermaidのコードブロックをオフラインのプレビューで図として表示できるようにしました。</dd>
+        <dt><span data-en="Restore drafts safely">下書きの復元時にファイルを照合</span> <code>92e62c2</code></dt>
+        <dd data-en="When read access was available, restored drafts were checked against the original file to catch external changes.">ブラウザが元ファイルを読み取れる場合、下書きの復元時に照合して外部での変更を確認できるようにしました。</dd>
+        <dt><span data-en="Formatting and connection diagnostics">書式の修正と接続診断</span> <code>6d25880</code></dt>
+        <dd data-en="Fixed emphasis formatting and added Check this device to the collaboration dialog of that revision.">強調の書式を修正し、当時の共同編集画面に「この端末の接続を診断」を追加しました。</dd>
+      </dl>
+      <h3><time datetime="2026-12-03">2026-12-03</time></h3>
+      <dl>
+        <dt><span data-en="Collaboration and verifiable history export">共同編集と検証できる履歴付きHTML</span> <code>880d295</code></dt>
+        <dd data-en="Introduced collaboration with a two-tab demo and experimental LAN mode. Export gained HTML with history and a verification tool.">当時の「共同編集」に2タブで試す機能とLANでの試験機能を追加しました。「書き出し」では履歴付きHTMLと検証機能が使えるようになりました。</dd>
+        <dt><span data-en="Large documents and export language">長文の編集と書き出し言語</span> <code>e955095</code></dt>
+        <dd data-en="Improved large-document editing and added a Document language selector under Export.">長文の編集を改善し、「書き出し」から文書の言語を指定できるようにしました。</dd>
+        <dt><span data-en="Localized starter documents">サンプルの言語切り替え</span> <code>c4fdb41</code></dt>
+        <dd data-en="Changing the interface language began translating untouched starter documents.">表示言語を変えると、未編集のサンプル文書も切り替わるようにしました。</dd>
+        <dt><span data-en="First standalone editor">単体HTMLの初版</span> <code>5edcf20</code></dt>
+        <dd data-en="Added the offline Japanese and English editor with tabs, live preview, find and replace, outline, tables, and HTML and PDF export.">日英対応のオフラインエディタを追加しました。タブ、ライブプレビュー、検索・置換、目次、表、HTML・PDF書き出しを備えていました。</dd>
+      </dl>
+    </details>
   </dialog>
 
   <dialog class="editor-dialog notation-dialog" id="notation-dialog" aria-labelledby="notation-title" aria-describedby="notation-description">
@@ -2549,6 +3054,14 @@ window.renderMarkdown = (() => {
   const mermaidBlocks = new WeakSet();
   const renderer = window.marked.Renderer.prototype;
   const locatedTypes = ["blockquote", "code", "heading", "hr", "list", "paragraph", "table"];
+  const calloutMarker = /^ {0,3}\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\n|$)/i;
+  const calloutLabels = {
+    note: ["注記", "Note"],
+    tip: ["ヒント", "Tip"],
+    important: ["重要", "Important"],
+    warning: ["警告", "Warning"],
+    caution: ["注意", "Caution"],
+  };
 
   const escapeMarkup = (text) => text
     .replaceAll("&", "&amp;")
@@ -2568,6 +3081,11 @@ window.renderMarkdown = (() => {
   let lastAnalysis;
   parser.use({ renderer: {
     ...locatedRenderer,
+    blockquote(token) {
+      const html = locatedRenderer.blockquote.call(this, token);
+      const kind = calloutMarker.exec(token.text)?.[1].toLowerCase();
+      return kind ? html.replace(/^<blockquote/, `<blockquote data-markdown-callout="${kind}"`) : html;
+    },
     checkbox(token) {
       const html = renderer.checkbox.call(this, token);
       const offset = taskOrigins.get(token);
@@ -2589,6 +3107,7 @@ window.renderMarkdown = (() => {
     const blocks = [];
     const headings = [];
     const headingTokens = [];
+    const listItemLines = new Set();
 
     function collectHeading(token, line, start) {
       const heading = { level: token.depth, start, line: line + 1, text: token.text };
@@ -2618,6 +3137,7 @@ window.renderMarkdown = (() => {
         if (child.type === "heading") collectHeading(child, line, lineStarts[line] ?? source.length);
         else if (child.type === "list") collectChildLocations(child.items, line);
         else if (child.type === "list_item" || child.type === "blockquote") {
+          if (child.type === "list_item") listItemLines.add(line);
           if (child.task) locateTask(child, line);
           collectChildLocations(child.tokens, line);
         }
@@ -2650,13 +3170,41 @@ window.renderMarkdown = (() => {
       }
     }
 
-    lastAnalysis = { source, tokens, blocks, headings, headingTokens };
+    lastAnalysis = { source, tokens, blocks, headings, headingTokens, lineStarts, listItemLines };
     return lastAnalysis;
   }
 
   window.markdownSourceMap = (source) => {
     const { blocks, headings } = analyzeSource(source);
     return { blocks, headings };
+  };
+
+  window.markdownListContinuation = (source, offset) => {
+    if (offset === 0) return null;
+    // The textarea normalizes line endings to LF.
+    const lineStart = source.lastIndexOf("\n", offset - 1) + 1;
+    const nextLine = source.indexOf("\n", offset);
+    const lineEnd = nextLine === -1 ? source.length : nextLine;
+    const line = source.slice(lineStart, lineEnd);
+    const marker = /^([ \t]*(?:>[ \t]*)*)([-+*]|\d{1,9}[.)])(?=[ \t]|$)[ \t]*/.exec(line);
+    if (!marker) return null;
+    const [prefix, indent, bullet] = marker;
+    const task = /^\[[ xX]\](?=[ \t]|$)[ \t]*/.exec(line.slice(prefix.length));
+    const contentStart = prefix.length + (task?.[0].length ?? 0);
+    if (offset < lineStart + contentStart) return null;
+    const { lineStarts, listItemLines } = analyzeSource(source);
+    if (!listItemLines.has(lineStarts.indexOf(lineStart))) return null;
+
+    if (!line.slice(contentStart).trim()) {
+      return { from: lineStart, to: lineEnd, text: indent.includes(">") ? indent : "" };
+    }
+    let nextBullet = bullet;
+    if (bullet.length > 1) {
+      const number = String(Number(bullet.slice(0, -1)) + 1);
+      if (number.length > 9) return null;
+      nextBullet = number.padStart(bullet.length - 1, "0") + bullet.at(-1);
+    }
+    return { from: offset, to: offset, text: `\n${indent}${nextBullet} ${task ? "[ ] " : ""}` };
   };
 
   function notationTextRanges(token) {
@@ -2777,7 +3325,33 @@ window.renderMarkdown = (() => {
     for (const image of container.querySelectorAll(".markdown-image")) localizeImage(image);
     for (const task of container.querySelectorAll('input[type="checkbox"]')) localizeTask(task);
     for (const table of container.querySelectorAll(".table-scroll")) localizeTable(table);
+    for (const title of container.querySelectorAll(".markdown-callout-title")) {
+      title.textContent = t(...calloutLabels[title.parentElement.dataset.callout]);
+    }
   };
+
+  function decorateCallout(quote, kind) {
+    const paragraph = Array.from(quote.childNodes).find((child) => child.nodeType === Node.ELEMENT_NODE);
+    const literal = paragraph?.firstChild;
+    if (paragraph?.localName !== "p" || literal?.nodeType !== Node.TEXT_NODE) return;
+    const marker = calloutMarker.exec(literal.data);
+    if (!marker) return;
+    literal.data = literal.data.slice(marker[0].length);
+    if (!literal.data) {
+      const next = literal.nextSibling;
+      literal.remove();
+      if (next?.localName === "br") next.remove();
+    }
+    if (!paragraph.firstChild) paragraph.remove();
+
+    quote.classList.add("markdown-callout");
+    quote.dataset.callout = kind;
+    const title = document.createElement("div");
+    title.className = "markdown-callout-title";
+    title.textContent = t(...calloutLabels[kind]);
+    if (quote.firstChild) quote.firstChild.before(title);
+    else quote.append(title);
+  }
 
   function headingText(node) {
     if (node.nodeType === Node.TEXT_NODE) return node.data;
@@ -2819,7 +3393,7 @@ window.renderMarkdown = (() => {
     while (element.attributes.length) element.removeAttributeNode(element.attributes[0]);
   }
 
-  function sanitizeContent(container, headingIds) {
+  function sanitizeContent(container, headingIds, callouts) {
     let next = container.firstChild;
     while (next) {
       const node = next;
@@ -2861,6 +3435,7 @@ window.renderMarkdown = (() => {
       }
 
       const offset = node.getAttribute("data-source-offset");
+      const callout = callouts && tag === "blockquote" ? node.getAttribute("data-markdown-callout") : null;
       const href = tag === "a" ? node.getAttribute("href") : null;
       const title = tag === "a" ? node.getAttribute("title") : null;
       const align = tag === "th" || tag === "td" ? node.getAttribute("align") : null;
@@ -2894,7 +3469,8 @@ window.renderMarkdown = (() => {
         if (start !== null && /^\d{1,9}$/.test(start)) node.start = Number(start);
       }
 
-      sanitizeContent(node, headingIds);
+      sanitizeContent(node, headingIds, callouts);
+      if (callout && Object.hasOwn(calloutLabels, callout)) decorateCallout(node, callout);
       if (/^h[1-6]$/.test(tag)) {
         const slug = headingSlug(headingText(node)) || "section";
         const base = headingPrefix + slug;
@@ -2913,18 +3489,18 @@ window.renderMarkdown = (() => {
     }
   }
 
-  function renderTokens(tokens) {
+  function renderTokens(tokens, callouts = false) {
     // A template parses off-document, so even parsed images stay inert.
     const template = document.createElement("template");
     template.innerHTML = parser.parser(tokens);
-    sanitizeContent(template.content, new Map());
+    sanitizeContent(template.content, new Map(), callouts);
     return template.content;
   }
 
   window.renderMarkdownOutline = (source) => renderTokens(analyzeSource(source).headingTokens);
   window.markdownTaskOffset = (checkbox) => taskOrigins.get(checkbox);
   window.isMermaidCodeBlock = (block) => mermaidBlocks.has(block);
-  return (source) => renderTokens(analyzeSource(source).tokens);
+  return (source, { callouts = false } = {}) => renderTokens(analyzeSource(source).tokens, callouts);
 })();
 </script>
   <script>
@@ -7528,6 +8104,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   const workspace = document.querySelector('#workspace');
   const dropOverlay = document.querySelector('#drop-overlay');
   const documentState = document.querySelector('#document-state');
+  const draftSaveWarning = document.querySelector('#draft-save-warning');
   const lineNumbers = document.querySelector('#line-numbers');
   const gutterText = document.querySelector('#gutter-text');
   const lineCount = document.querySelector('#line-count');
@@ -7557,9 +8134,11 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   const v1DraftKey = 'tsuzuri-markdown-draft-v1';
   const draftKey = 'tsuzuri-markdown-draft-v2';
   const untitledNames = ['無題.md', 'Untitled.md'];
+  const untitledTextNames = ['無題.txt', 'Untitled.txt'];
   const numberFormat = new Intl.NumberFormat('ja-JP');
   const markdownExtensions = ['.md', '.markdown', '.mdown', '.mkd', '.mkdn', '.mdwn'];
   const markdownExtension = /\.(?:md|markdown|mdown|mkd|mkdn|mdwn)$/i;
+  const plainTextExtension = /\.txt$/i;
   const documentLabels = {
     sample: ['サンプル', 'Sample'],
     new: ['新規', 'New document'],
@@ -7605,8 +8184,8 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   let gutterFrame;
   let dragDepth = 0;
 
-  function untitledFileName() {
-    return t(...untitledNames);
+  function untitledFileName(extension = '.md') {
+    return t(...(extension === '.txt' ? untitledTextNames : untitledNames));
   }
 
   function pickerFileTypes() {
@@ -7790,7 +8369,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     saveButton.disabled = saveAsButton.disabled = Boolean(active.reconciling);
     saveButton.title = currentFile
       ? t('開いたファイルに上書き保存（Ctrl / ⌘ + S）', 'Save to the original file (Ctrl / ⌘ + S)')
-      : t('Markdownを保存（Ctrl / ⌘ + S）', 'Save Markdown (Ctrl / ⌘ + S)');
+      : t('ファイルを保存（Ctrl / ⌘ + S）', 'Save file (Ctrl / ⌘ + S)');
     renderTabs();
   }
 
@@ -7801,14 +8380,15 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 
   function localizeStarter(doc) {
     const { status } = doc.checkpoint;
-    const isBlankStarter = status === 'new' && doc.text === '' && untitledNames.includes(doc.name);
+    const isBlankStarter = status === 'new' && doc.text === ''
+      && (untitledNames.includes(doc.name) || untitledTextNames.includes(doc.name));
     if (status !== 'sample' && !isBlankStarter) return false;
     // Saved drafts from earlier versions may not have an edit flag, but retain their baseline and history.
     if (doc.starterEdited || doc.file || saving.has(doc) || isDirty(doc)
       || doc.history.some((entry) => !sameVersion(entry, doc))) return false;
 
     const localized = isBlankStarter
-      ? { text: '', name: untitledFileName() }
+      ? { text: '', name: untitledFileName(plainTextExtension.test(doc.name) ? '.txt' : '.md') }
       : samples[window.editorI18n.language];
     if (doc.text === localized.text && doc.name === localized.name) return false;
     Object.assign(doc, localized);
@@ -7874,8 +8454,11 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
         for (const doc of drafts) delete doc.history;
         storage.setItem(draftKey, JSON.stringify(session));
       }
+      draftSaveWarning.hidden = true;
     } catch {
       // File URLs can have restricted storage. The open tabs remain in memory.
+      if (draftSaveWarning.hidden) announce(draftSaveWarning.textContent);
+      draftSaveWarning.hidden = false;
     }
   }
 
@@ -8089,7 +8672,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 
     try {
       if (text.trim()) {
-        preview.replaceChildren(renderMarkdown(text));
+        preview.replaceChildren(renderMarkdown(text, { callouts: true }));
         window.renderMermaidPreview();
         preview.classList.remove('is-empty');
       } else {
@@ -8277,9 +8860,34 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     writeDraft();
   }
 
-  function newFile() {
-    addDocuments([createDocument('', untitledFileName(), 'new')], 'new');
+  function newFile(extension = '.md') {
+    addDocuments([createDocument('', untitledFileName(extension), 'new')], 'new');
     announce(t('新しいタブを開きました。', 'Opened a new tab.'));
+  }
+
+  function openTemplateDocument(name, text) {
+    const doc = createDocument('', untitledFileName(), 'new');
+    doc.name = downloadName(name);
+    doc.text = text;
+    doc.starterEdited = true;
+    addDocuments([doc], 'new');
+  }
+
+  function describeDocument({ id, name, text }) {
+    return { id, name, text };
+  }
+
+  function revealSearchResult(id, start, end) {
+    const doc = documents.find((document) => document.id === id);
+    if (!doc) return;
+    selectTab(doc);
+    showEditor();
+    source.focus({ preventScroll: true });
+    if (start !== undefined) {
+      source.setSelectionRange(start, end);
+      window.markdownNavigation.revealSource(start);
+      capturePosition();
+    }
   }
 
   function closeTab(doc) {
@@ -8361,7 +8969,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
           }
         }
         const file = handle ? await handle.getFile() : entry;
-        if (!markdownExtension.test(file.name) && !/\.txt$/i.test(file.name) && !file.type.startsWith('text/')) {
+        if (!markdownExtension.test(file.name) && !plainTextExtension.test(file.name) && !file.type.startsWith('text/')) {
           rejected += 1;
           continue;
         }
@@ -8410,11 +9018,14 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     fileInput.click();
   }
 
-  function downloadName(name) {
+  function downloadName(name, extension = '.md') {
     const cleaned = name.trim().replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g, '_').replace(/[. ]+$/, '');
-    if (markdownExtension.test(cleaned)) return cleaned;
-    const basename = cleaned.replace(/\.txt$/i, '');
-    return basename ? basename + '.md' : untitledFileName();
+    if (markdownExtension.test(cleaned) || plainTextExtension.test(cleaned)) return cleaned;
+    return cleaned ? cleaned + extension : untitledFileName(extension);
+  }
+
+  function proposedDocumentName(doc, name = doc.name) {
+    return downloadName(name, plainTextExtension.test(doc.checkpoint.name) ? '.txt' : '.md');
   }
 
   function encodeDocument({ text, lineEnding, hasBom }) {
@@ -8432,9 +9043,13 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     writeDraft();
   }
 
-  function downloadFile(doc, snapshot) {
-    const name = downloadName(snapshot.name);
-    const file = new Blob([encodeDocument(snapshot)], { type: 'text/markdown;charset=utf-8' });
+  function documentBlob(contents, name) {
+    const type = plainTextExtension.test(name) ? 'text/plain;charset=utf-8' : 'text/markdown;charset=utf-8';
+    return new Blob([contents], { type });
+  }
+
+  function downloadFile(doc, snapshot, name) {
+    const file = documentBlob(encodeDocument(snapshot), name);
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
@@ -8474,7 +9089,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     const contents = encodeDocument(snapshot);
     const writable = await handle.createWritable();
     try {
-      await writable.write(new Blob([contents], { type: 'text/markdown;charset=utf-8' }));
+      await writable.write(documentBlob(contents, handle.name));
       await writable.close();
     } catch (error) {
       try { await writable.abort(); } catch { /* The stream may already be closed. */ }
@@ -8491,6 +9106,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     captureActive();
     const { text, name, lineEnding, hasBom } = doc;
     const snapshot = { text, name, lineEnding, hasBom };
+    const proposedName = proposedDocumentName(doc);
     const file = doc.file || doc.pendingFile;
     saving.add(doc);
     try {
@@ -8510,7 +9126,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
       if (needsPicker && typeof window.showSaveFilePicker === 'function') {
         let handle;
         try {
-          handle = await window.showSaveFilePicker({ suggestedName: downloadName(name), types: pickerFileTypes() });
+          handle = await window.showSaveFilePicker({ suggestedName: proposedName, types: pickerFileTypes() });
         } catch (error) {
           if (error.name === 'AbortError') return;
           if (!pickerUnavailable(error)) throw error;
@@ -8528,7 +9144,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
           return;
         }
       }
-      downloadFile(doc, snapshot);
+      downloadFile(doc, snapshot, proposedName);
     } catch (error) {
       if (error.name !== 'AbortError') {
         announce(t('ファイルに保存できませんでした。「別名で保存」を試してください。', 'Could not save the file. Try Save As.'));
@@ -8581,7 +9197,21 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
       restore.textContent = t('復元', 'Restore');
       restore.setAttribute('aria-label', t(time.textContent + 'の版を復元', 'Restore the version from ' + time.textContent));
       restore.addEventListener('click', () => restoreHistory(doc, entry));
-      item.append(description, restore);
+      const actions = document.createElement('div');
+      actions.className = 'history-actions';
+      const compare = document.createElement('button');
+      compare.type = 'button';
+      compare.className = 'history-restore history-compare';
+      compare.textContent = t('比較', 'Compare');
+      compare.setAttribute('aria-label', t(time.textContent + 'の版を比較', 'Compare the version from ' + time.textContent));
+      compare.setAttribute('aria-haspopup', 'dialog');
+      compare.setAttribute('aria-controls', 'history-diff-dialog');
+      compare.addEventListener('click', () => {
+        compare.focus({ preventScroll: true });
+        window.openHistoryDiff({ before: entry.text, after: doc.text, when: time.textContent });
+      });
+      actions.append(compare, restore);
+      item.append(description, actions);
       return item;
     });
     historyList.replaceChildren(...items);
@@ -8727,6 +9357,17 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   }
 
   source.addEventListener('input', () => updateText());
+  source.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || event.keyCode === 229
+      || event.shiftKey || event.altKey || event.metaKey || event.ctrlKey
+      || source.selectionStart !== source.selectionEnd
+      || plainTextExtension.test(proposedDocumentName(active, fileName.value))) return;
+    const continuation = window.markdownListContinuation(source.value, source.selectionStart);
+    if (!continuation) return;
+    const { from, to, text } = continuation;
+    event.preventDefault();
+    editRange(from, to, text, from + text.length);
+  });
   source.addEventListener('select', updateCursor);
   source.addEventListener('keyup', updateCursor);
   source.addEventListener('pointerup', updateCursor);
@@ -8759,7 +9400,8 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     queueDraft();
     queueHistory();
   });
-  document.querySelector('#new-file').addEventListener('click', newFile);
+  document.querySelector('#new-file').addEventListener('click', () => newFile());
+  document.querySelector('#new-text-file').addEventListener('click', () => newFile('.txt'));
   document.querySelector('#open-file').addEventListener('click', openPicker);
   saveButton.addEventListener('click', () => saveFile());
   saveAsButton.addEventListener('click', () => saveFile(true));
@@ -8827,6 +9469,15 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   window.markdownEditor = {
     source, preview, workspace, editRange, showEditor, announce, captureDraftHistory,
     get activeDocumentId() { return active.id; },
+    getActiveDocument() {
+      captureActive({ position: false });
+      return describeDocument(active);
+    },
+    getOpenDocuments() {
+      captureActive({ position: false });
+      return documents.map(describeDocument);
+    },
+    openTemplateDocument, revealSearchResult,
     getHistoryForExport,
     get exportLanguage() { return active.exportLanguage || 'auto'; },
     set exportLanguage(value) {
@@ -9255,6 +9906,313 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   for (const element of [source, previewScroll, preview]) resizeObserver.observe(element);
   refreshSyncButton();
   refreshOutline();
+})();
+</script>
+  <script>
+(() => {
+  'use strict';
+
+  const editor = window.markdownEditor;
+  const { text: t } = window.editorI18n;
+  const byId = (id) => document.getElementById(id);
+  const templatesDialog = byId('templates-dialog');
+  const templateLibrary = byId('template-library');
+  const templateForm = byId('template-editor');
+  const templateName = byId('template-name');
+  const templateText = byId('template-text');
+  const templateMessage = byId('template-message');
+  const createTemplateButton = byId('template-create');
+  const fromDocumentButton = byId('template-from-document');
+  const searchDialog = byId('tab-search-dialog');
+  const searchField = byId('tab-search-field');
+  const searchResults = byId('tab-search-results');
+  const searchStatus = byId('tab-search-status');
+  const storageKey = 'tsuzuri-templates-v1';
+  const markdownSuffix = /\.(?:md|markdown|mdown|mkd|mkdn|mdwn)$/i;
+  const resultLimit = 100;
+
+  const builtIns = [
+    {
+      name: ['議事録', 'Meeting notes'],
+      text: [
+        '# 議事録\n\n日付：{{date}}\n参加者：\n\n## 議題\n\n- \n\n## 決まったこと\n\n- \n\n## 次のアクション\n\n- [ ] \n',
+        '# Meeting notes\n\nDate: {{date}}\nAttendees:\n\n## Agenda\n\n- \n\n## Decisions\n\n- \n\n## Action items\n\n- [ ] \n',
+      ],
+    },
+    {
+      name: ['調査メモ', 'Research notes'],
+      text: [
+        '# 調査メモ\n\n日付：{{date}}\n\n## 調べたいこと\n\n## わかったこと\n\n## 出典\n\n- \n',
+        '# Research notes\n\nDate: {{date}}\n\n## Questions\n\n## Findings\n\n## Sources\n\n- \n',
+      ],
+    },
+    {
+      name: ['週次レビュー', 'Weekly review'],
+      text: [
+        '# 週次レビュー\n\n日付：{{date}}\n\n## 進んだこと\n\n- \n\n## 残っている課題\n\n- \n\n## 来週やること\n\n- [ ] \n',
+        '# Weekly review\n\nDate: {{date}}\n\n## Progress\n\n- \n\n## Open issues\n\n- \n\n## Next week\n\n- [ ] \n',
+      ],
+    },
+  ];
+
+  let previousTemplate = null;
+  let formTrigger = null;
+
+  function makeButton(label, className, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.textContent = label;
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  function readTemplates() {
+    const raw = localStorage.getItem(storageKey);
+    const templates = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(templates) || templates.some((item) =>
+      typeof item?.id !== 'string' || typeof item.name !== 'string' || typeof item.text !== 'string')) {
+      throw new Error('Invalid template storage');
+    }
+    return templates;
+  }
+
+  function updateTemplates(previous, next) {
+    try {
+      const templates = readTemplates();
+      if (!previous) {
+        templates.push(next);
+      } else {
+        const index = templates.findIndex((item) => item.id === previous.id);
+        if (index === -1 || templates[index].name !== previous.name || templates[index].text !== previous.text) {
+          templateMessage.textContent = t(
+            '別の画面でこのテンプレートが変更されました。テンプレート一覧を開き直してください。',
+            'This template has changed in another window. Reopen the template list.',
+          );
+          return false;
+        }
+        if (next) templates[index] = next;
+        else templates.splice(index, 1);
+      }
+      localStorage.setItem(storageKey, JSON.stringify(templates));
+      return true;
+    } catch {
+      templateMessage.textContent = t(
+        'テンプレートの変更をブラウザーに保存できませんでした。',
+        'Could not save template changes in this browser.',
+      );
+      return false;
+    }
+  }
+
+  function openTemplate(name, text) {
+    const now = new Date();
+    const pad = (part) => String(part).padStart(2, '0');
+    const date = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join('-');
+    const title = name.replaceAll('{{date}}', date);
+    const filename = markdownSuffix.test(title) ? title : title + '.md';
+    templatesDialog.close();
+    editor.openTemplateDocument(filename, text.replaceAll('{{date}}', date));
+  }
+
+  function templateListItem(name, text) {
+    const item = document.createElement('li');
+    item.append(makeButton(name, 'workspace-result', () => openTemplate(name, text)));
+    return item;
+  }
+
+  function renderTemplateLibrary() {
+    byId('template-built-ins').replaceChildren(...builtIns.map(({ name, text }) =>
+      templateListItem(t(...name), t(...text))));
+    const customList = byId('template-custom');
+    const empty = byId('template-empty');
+    try {
+      const templates = readTemplates();
+      customList.replaceChildren(...templates.map((template) => {
+        const item = templateListItem(template.name, template.text);
+        const edit = makeButton(t('編集', 'Edit'), 'tool-button', () => showTemplateEditor(edit, template, template));
+        edit.setAttribute('aria-label', t(template.name + 'を編集', 'Edit ' + template.name));
+        const remove = makeButton(t('削除', 'Delete'), 'tool-button', () => {
+          if (!window.confirm(t(
+            '「' + template.name + '」を削除しますか？',
+            'Delete “' + template.name + '”?',
+          ))) return;
+          if (!updateTemplates(template, null)) return;
+          templateMessage.textContent = t('テンプレートを削除しました。', 'Template deleted.');
+          renderTemplateLibrary();
+          createTemplateButton.focus();
+        });
+        remove.setAttribute('aria-label', t(template.name + 'を削除', 'Delete ' + template.name));
+        item.append(edit, remove);
+        return item;
+      }));
+      empty.hidden = templates.length !== 0;
+    } catch {
+      customList.replaceChildren();
+      empty.hidden = true;
+      templateMessage.textContent = t(
+        'ブラウザーに保存したテンプレートを読み込めませんでした。',
+        'Could not load templates saved in this browser.',
+      );
+    }
+  }
+
+  function showTemplateEditor(trigger, values, previous = null) {
+    formTrigger = trigger;
+    previousTemplate = previous;
+    templateName.setCustomValidity('');
+    templateName.value = values?.name || '';
+    templateText.value = values?.text || '';
+    templateMessage.textContent = '';
+    templateLibrary.hidden = true;
+    templateForm.hidden = false;
+    templateName.focus();
+  }
+
+  function showTemplateLibrary() {
+    templateForm.hidden = true;
+    templateLibrary.hidden = false;
+  }
+
+  byId('templates-button').addEventListener('click', () => {
+    templateMessage.textContent = '';
+    showTemplateLibrary();
+    renderTemplateLibrary();
+    templatesDialog.showModal();
+  });
+  createTemplateButton.addEventListener('click', () => showTemplateEditor(createTemplateButton));
+  fromDocumentButton.addEventListener('click', () => {
+    const { name, text } = editor.getActiveDocument();
+    showTemplateEditor(fromDocumentButton, {
+      name: name.replace(markdownSuffix, '').replace(/\.txt$/i, '').trim().slice(0, 120),
+      text,
+    });
+  });
+  byId('template-cancel').addEventListener('click', () => {
+    templateMessage.textContent = '';
+    showTemplateLibrary();
+    formTrigger?.focus();
+  });
+  templateName.addEventListener('input', () => templateName.setCustomValidity(''));
+  templateForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = templateName.value.trim();
+    if (!name) {
+      templateName.setCustomValidity(t('テンプレート名を入力してください。', 'Enter a template name.'));
+      templateName.reportValidity();
+      return;
+    }
+    const id = previousTemplate?.id || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    if (!updateTemplates(previousTemplate, { id, name, text: templateText.value })) return;
+    templateMessage.textContent = t('テンプレートを保存しました。', 'Template saved.');
+    showTemplateLibrary();
+    renderTemplateLibrary();
+    createTemplateButton.focus();
+  });
+
+  function* searchTabs(query) {
+    const literal = query.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+    const pattern = query ? new RegExp(literal, 'giu') : null;
+    const openTabs = editor.getOpenDocuments().map((doc) => ({ doc, title: doc.name || t('無題', 'Untitled') }));
+    for (const { doc, title } of openTabs) {
+      const titleHit = pattern && title.matchAll(pattern).next().value;
+      if (!pattern || titleHit) yield { doc, title, titleHit };
+    }
+    if (!pattern) return;
+    for (const { doc, title } of openTabs) {
+      for (const match of doc.text.matchAll(pattern)) yield { doc, title, match };
+    }
+  }
+
+  function appendMatch(target, before, matched, after) {
+    const mark = document.createElement('mark');
+    mark.textContent = matched;
+    target.append(before, mark, after);
+  }
+
+  function appendSnippet(target, text, index, length) {
+    const snippet = document.createElement('span');
+    snippet.className = 'workspace-result-snippet';
+    const end = index + length;
+    const startLine = index === 0 ? 0 : text.lastIndexOf('\n', index - 1) + 1;
+    const nextLine = text.indexOf('\n', end);
+    const endLine = nextLine === -1 ? text.length : nextLine;
+    const startEdge = Math.max(startLine, index - 42);
+    const endEdge = Math.min(endLine, end + 54);
+    appendMatch(
+      snippet,
+      (startEdge > startLine ? '…' : '') + text.slice(startEdge, index),
+      text.slice(index, end),
+      text.slice(end, endEdge) + (endEdge < endLine ? '…' : ''),
+    );
+    target.append(snippet);
+  }
+
+  function renderSearch() {
+    const items = [];
+    let truncated = false;
+    for (const { doc, title, titleHit, match } of searchTabs(searchField.value)) {
+      if (items.length === resultLimit) {
+        truncated = true;
+        break;
+      }
+      const item = document.createElement('li');
+      const button = makeButton('', 'workspace-result', () => {
+        searchDialog.close();
+        editor.revealSearchResult(doc.id, match?.index, match ? match.index + match[0].length : undefined);
+      });
+      const label = document.createElement('strong');
+      if (titleHit) {
+        const end = titleHit.index + titleHit[0].length;
+        appendMatch(label, title.slice(0, titleHit.index), titleHit[0], title.slice(end));
+      } else {
+        label.textContent = title;
+      }
+      button.append(label);
+      if (match) appendSnippet(button, doc.text, match.index, match[0].length);
+      item.append(button);
+      items.push(item);
+    }
+    searchResults.replaceChildren(...items);
+    searchResults.scrollTop = 0;
+    if (truncated) searchStatus.textContent = t('最初の100件を表示しています。', 'Showing the first 100 results.');
+    else if (!items.length) searchStatus.textContent = t('該当するタブや本文がありません。', 'No matching tabs or text.');
+    else if (!searchField.value) searchStatus.textContent = t('開いているタブ', 'Open tabs');
+    else searchStatus.textContent = t(items.length + ' 件', items.length + (items.length === 1 ? ' result' : ' results'));
+  }
+
+  byId('tab-search-button').addEventListener('click', () => {
+    searchField.value = '';
+    renderSearch();
+    searchDialog.showModal();
+  });
+  searchField.addEventListener('input', renderSearch);
+  searchField.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.keyCode === 229) return;
+    const first = searchResults.querySelector('button');
+    if (!first) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      first.click();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  searchResults.addEventListener('keydown', (event) => {
+    if (event.isComposing || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+    const row = event.target.closest('li');
+    const next = event.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling;
+    const target = next?.querySelector('button') || (event.key === 'ArrowUp' ? searchField : null);
+    if (!target) return;
+    event.preventDefault();
+    target.focus();
+  });
+
+  document.addEventListener('editor:language', () => {
+    if (templatesDialog.open && !templateLibrary.hidden) renderTemplateLibrary();
+    if (searchDialog.open) renderSearch();
+  });
 })();
 </script>
   <script>
@@ -11493,6 +12451,162 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 (() => {
   'use strict';
 
+  const maxTextLength = 800_000;
+  const maxLines = 12_000;
+  const maxSearchSteps = 2_000_000;
+  const maxDisplayRows = 1_500;
+  const maxDisplayCharacters = 150_000;
+  const maxLinePreview = 8_000;
+  const contextLines = 3;
+
+  function splitLines(text) {
+    if (!text) return [];
+    const lines = text.split('\n');
+    if (text.endsWith('\n')) lines.pop();
+    return lines;
+  }
+
+  function backtrack(trace, x, y) {
+    const steps = [];
+    for (let distance = trace.length - 1; distance > 0; distance--) {
+      const diagonal = x - y;
+      const index = (diagonal + distance) / 2;
+      const previous = trace[distance - 1];
+      const added = index === 0 || (index !== distance && previous[index - 1] < previous[index]);
+      const previousX = previous[added ? index : index - 1];
+      const previousDiagonal = diagonal + (added ? 1 : -1);
+      const previousY = previousX - previousDiagonal;
+      while (x > previousX && y > previousY) {
+        steps.push('same');
+        x--;
+        y--;
+      }
+      steps.push(added ? 'add' : 'remove');
+      x = previousX;
+      y = previousY;
+    }
+    while (x-- > 0) steps.push('same');
+    return steps.reverse();
+  }
+
+  // Each row of the Myers search records the furthest point on each diagonal.
+  // Budget both searches and matching steps to bound work on unrelated texts.
+  function editSteps(before, after) {
+    if (!before.length) return Array(after.length).fill('add');
+    if (!after.length) return Array(before.length).fill('remove');
+    const trace = [];
+    let budget = maxSearchSteps;
+    for (let distance = 0; distance <= before.length + after.length; distance++) {
+      const diagonals = new Int32Array(distance + 1);
+      const previous = trace[distance - 1];
+      trace.push(diagonals);
+      for (let index = 0; index <= distance; index++) {
+        if (--budget < 0) return null;
+        const diagonal = 2 * index - distance;
+        let x = 0;
+        if (previous) {
+          const added = index === 0 || (index !== distance && previous[index - 1] < previous[index]);
+          x = added ? previous[index] : previous[index - 1] + 1;
+        }
+        let y = x - diagonal;
+        while (x < before.length && y < after.length && before[x] === after[y]) {
+          if (--budget < 0) return null;
+          x++;
+          y++;
+        }
+        diagonals[index] = x;
+        if (x >= before.length && y >= after.length) return backtrack(trace, before.length, after.length);
+      }
+    }
+    return null;
+  }
+
+  function comparisonSteps(before, after) {
+    let prefix = 0;
+    let suffix = 0;
+    const length = Math.min(before.length, after.length);
+    while (prefix < length && before[prefix] === after[prefix]) prefix++;
+    while (prefix + suffix < length && before[before.length - 1 - suffix] === after[after.length - 1 - suffix]) suffix++;
+    const changes = editSteps(before.slice(prefix, before.length - suffix), after.slice(prefix, after.length - suffix));
+    return changes && [...Array(prefix).fill('same'), ...changes, ...Array(suffix).fill('same')];
+  }
+
+  function displayRows(rows) {
+    const context = [];
+    for (let index = 0; index < rows.length;) {
+      if (rows[index].kind !== 'same') {
+        context.push(rows[index++]);
+        continue;
+      }
+      let end = index + 1;
+      while (rows[end]?.kind === 'same') end++;
+      const startGap = index + (index === 0 ? 0 : contextLines);
+      const endGap = end - (end === rows.length ? 0 : contextLines);
+      if (startGap < endGap) {
+        context.push(...rows.slice(index, startGap), { kind: 'gap', count: endGap - startGap }, ...rows.slice(endGap, end));
+      } else {
+        context.push(...rows.slice(index, end));
+      }
+      index = end;
+    }
+
+    const visible = [];
+    let remaining = maxDisplayCharacters;
+    let truncated = false;
+    for (const row of context) {
+      if (visible.length === maxDisplayRows || remaining === 0) {
+        truncated = true;
+        break;
+      }
+      const length = row.text?.length || 0;
+      const limit = Math.min(remaining, maxLinePreview);
+      remaining -= Math.min(length, limit);
+      if (length > limit) {
+        const chars = row.text.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '');
+        visible.push({ ...row, text: chars + '…' });
+        truncated = true;
+      } else {
+        visible.push(row);
+      }
+    }
+    return { rows: visible, truncated };
+  }
+
+  function compare(before, after) {
+    if (before === after) return { rows: [], added: 0, removed: 0, newline: 'same' };
+    if (Math.max(before.length, after.length) > maxTextLength) return { tooLarge: true };
+    const oldLines = splitLines(before);
+    const newLines = splitLines(after);
+    if (Math.max(oldLines.length, newLines.length) > maxLines) return { tooLarge: true };
+    const steps = comparisonSteps(oldLines, newLines);
+    if (!steps) return { tooLarge: true };
+
+    let previous = 0;
+    let current = 0;
+    let removed = 0;
+    let added = 0;
+    const rows = steps.map((kind) => {
+      if (kind === 'remove') {
+        removed++;
+        return { kind, previous: ++previous, text: oldLines[previous - 1] };
+      }
+      if (kind === 'add') {
+        added++;
+        return { kind, current: ++current, text: newLines[current - 1] };
+      }
+      return { kind, previous: ++previous, current: ++current, text: newLines[current - 1] };
+    });
+    let newline = 'same';
+    if (before.endsWith('\n') !== after.endsWith('\n')) newline = after.endsWith('\n') ? 'added' : 'removed';
+    return { ...(added || removed ? displayRows(rows) : { rows: [] }), added, removed, newline };
+  }
+
+  window.tsuzuriHistoryDiff = { compare };
+})();
+
+(() => {
+  'use strict';
+
   const byId = (id) => document.getElementById(id);
   const t = window.editorI18n.text;
   const integrity = window.historyIntegrity;
@@ -11501,6 +12615,9 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   const exportStatus = byId('history-export-status');
   const exportDetails = byId('history-export-details');
   const exportFingerprint = byId('history-export-fingerprint');
+  const diffDialog = byId('history-diff-dialog');
+  const diffScroll = byId('history-diff-scroll');
+  const diffRows = byId('history-diff-rows');
   const verifyDialog = byId('history-verify-dialog');
   const verifyFile = byId('history-verify-file');
   const verifyReference = byId('history-verify-reference');
@@ -11538,6 +12655,66 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     exportMenu.open = false;
     dialog.showModal();
   }
+
+  function diffRow(entry) {
+    const row = document.createElement('tr');
+    row.dataset.kind = entry.kind;
+    if (entry.kind === 'gap') {
+      const cell = row.insertCell();
+      cell.colSpan = 3;
+      cell.textContent = t(`… 変更のない ${entry.count} 行を省略`, `… ${entry.count} unchanged lines omitted`);
+      return row;
+    }
+    row.insertCell().textContent = entry.previous ?? '';
+    row.insertCell().textContent = entry.current ?? '';
+    const cell = row.insertCell();
+    const line = document.createElement('div');
+    line.className = 'history-diff-line';
+    const sign = document.createElement('span');
+    sign.setAttribute('aria-hidden', 'true');
+    sign.className = 'history-diff-sign';
+    sign.textContent = entry.kind === 'add' ? '+' : entry.kind === 'remove' ? '−' : '';
+    const text = document.createElement('code');
+    if (entry.kind !== 'same') {
+      const label = document.createElement('span');
+      label.className = 'sr-only';
+      label.textContent = entry.kind === 'add' ? t('追加行 ', 'Added line ') : t('削除行 ', 'Removed line ');
+      text.append(label);
+    }
+    text.append(entry.text);
+    line.append(sign, text);
+    cell.append(line);
+    return row;
+  }
+
+  function diffSummary(result) {
+    if (result.tooLarge) {
+      return t('文書が長いか変更が多いため、この版の差分は表示できません。',
+        'The document is too long or the edits are too extensive to display this comparison.');
+    }
+    const notes = [];
+    if (result.added || result.removed) notes.push(t(`追加 ${result.added} 行、削除 ${result.removed} 行。`,
+      `Lines added ${result.added}, lines removed ${result.removed}.`));
+    if (result.newline === 'added') notes.push(t('末尾に改行が追加されています。', 'A newline was added at the end.'));
+    if (result.newline === 'removed') notes.push(t('末尾の改行が削除されています。', 'The newline at the end was removed.'));
+    if (result.truncated) notes.push(t('差分が長いため、一部を省略しています。', 'Some changes were omitted because the comparison is large.'));
+    return notes.join(' ') || t('本文に差分はありません。', 'There are no changes to the text.');
+  }
+
+  window.openHistoryDiff = ({ before, after, when }) => {
+    if (diffDialog.open) return;
+    const result = window.tsuzuriHistoryDiff.compare(before, after);
+    byId('history-diff-revision').textContent = t(`${when} の版と現在の本文を比較`, `Comparing the revision from ${when} with the current text`);
+    byId('history-diff-summary').textContent = diffSummary(result);
+    diffScroll.hidden = !result.rows?.length;
+    diffRows.replaceChildren(...(result.rows || []).map(diffRow));
+    diffDialog.showModal();
+    diffScroll.scrollTop = 0;
+  };
+
+  diffDialog.addEventListener('close', () => {
+    if (!diffDialog.open) diffRows.replaceChildren();
+  });
 
   function describeError(error, exporting) {
     switch (error?.code) {

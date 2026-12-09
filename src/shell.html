@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-color-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT_HASHES__; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-  <meta name="theme-color" content="#f4f3ee">
+  <meta name="color-scheme" content="light">
+  <script>__PREFERENCES__</script>
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>__STYLES__</style>
   <style id="export-style">__EXPORT_STYLES__</style>
@@ -47,17 +48,27 @@ __HISTORY_STYLE_ELEMENTS__
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v3m17 0V5A1.5 1.5 0 0 0 19 3.5h-3m4.5 12.5v3A1.5 1.5 0 0 1 19 20.5h-3M3.5 16v3A1.5 1.5 0 0 0 5 20.5h3"/></symbol>
     <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M9.5 3.5v3a1.5 1.5 0 0 1-1.5 1.5H5m14 0h-3a1.5 1.5 0 0 1-1.5-1.5v-3m0 17v-3A1.5 1.5 0 0 1 16 16h3M5 16h3a1.5 1.5 0 0 1 1.5 1.5v3"/></symbol>
     <symbol id="icon-fix" viewBox="0 0 24 24"><path d="m5.5 18.5 9-9M14.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2zM19 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5zM5.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5L5 4.8l.5-1.3z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.5 8.5 0 0 1 9 3.5 8.5 8.5 0 1 0 20.5 15Z"/></symbol>
   </svg>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="identity">
         <span class="identity-icon"><svg class="icon" aria-hidden="true"><use href="#icon-feather"></use></svg></span>
-        <h1><span class="wordmark">綴</span><span class="product-name" data-en="Markdown Editor">Markdown エディタ</span></h1>
+        <h1><span class="wordmark">綴</span><span class="sr-only" data-en="Markdown Editor">Markdown エディタ</span></h1>
+        <button type="button" id="release-notes-button" class="release-notes-button" aria-haspopup="dialog" aria-controls="release-notes-dialog" title="リリースノートを開く" data-en-title="Open release notes"><span class="sr-only" data-en="Release notes for ">リリースノート </span><span id="app-version">v0.1.0</span></button>
+        <span class="product-name" aria-hidden="true" data-en="Markdown Editor">Markdown エディタ</span>
       </div>
+      <button class="action" type="button" id="color-theme-toggle" aria-label="ライト。ダークに切り替える" data-en-aria-label="Light. Switch to Dark">
+        <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+      </button>
       <div class="file-actions" role="group" aria-label="ファイル操作" data-en-aria-label="File actions">
         <button class="action action-quiet" type="button" id="new-file" title="新しいファイル" data-en-title="New file">
           <svg class="icon" aria-hidden="true"><use href="#icon-new"></use></svg><span data-en="New">新規</span>
+        </button>
+        <button class="action action-quiet" type="button" id="new-text-file" aria-label="新しいテキストメモ" data-en-aria-label="New text note" title="新しいテキストメモ（.txt）" data-en-title="New text note (.txt)">
+          <svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><span data-en="Text note">テキスト</span>
         </button>
         <button class="action action-open" type="button" id="open-file" title="ファイルを開く（Ctrl / ⌘ + O）" data-en-title="Open files (Ctrl / ⌘ + O)">
           <svg class="icon" aria-hidden="true"><use href="#icon-open"></use></svg><span data-en="Open">開く</span>
@@ -65,7 +76,7 @@ __HISTORY_STYLE_ELEMENTS__
         <button class="action action-copy" type="button" id="save-as" title="別名で保存（Ctrl / ⌘ + Shift + S）" data-en-title="Save as (Ctrl / ⌘ + Shift + S)">
           <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span class="long-label" data-en="Save as">別名で保存</span><span class="short-label" data-en="Save as">別名</span>
         </button>
-        <button class="action action-save" type="button" id="save-file" title="Markdownを保存（Ctrl / ⌘ + S）" data-en-title="Save Markdown (Ctrl / ⌘ + S)">
+        <button class="action action-save" type="button" id="save-file" title="ファイルを保存（Ctrl / ⌘ + S）" data-en-title="Save file (Ctrl / ⌘ + S)">
           <svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span data-en="Save">保存</span>
         </button>
         <input type="file" id="file-input" accept=".md,.markdown,.mdown,.mkd,.mkdn,.mdwn,.txt,text/markdown,text/plain" aria-label="開くファイル" data-en-aria-label="Files to open" multiple hidden>
@@ -83,6 +94,7 @@ __HISTORY_STYLE_ELEMENTS__
             <label class="rename-icon" for="file-name" aria-hidden="true"><svg class="icon"><use href="#icon-pencil"></use></svg></label>
           </div>
           <div class="document-state"><span class="state-dot" aria-hidden="true"></span><span id="document-state" data-en="Sample">サンプル</span></div>
+          <p id="draft-save-warning" class="draft-save-warning" hidden data-en="Draft autosave failed. Save the file to keep your edits.">下書きを自動保存できません。編集中の内容はファイルに保存してください。</p>
         </div>
       </div>
       <div class="language-control">
@@ -139,6 +151,12 @@ __HISTORY_ACTIONS__
         <div class="workspace-tools" role="group" aria-label="編集ツール" data-en-aria-label="Editing tools">
           <button class="workspace-tool" type="button" id="search-button" aria-controls="search-panel" aria-expanded="false" title="検索・置換（Ctrl / ⌘ + F）" data-en-title="Find and replace (Ctrl / ⌘ + F)">
             <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span data-en="Find">検索</span>
+          </button>
+          <button class="workspace-tool" type="button" id="tab-search-button" aria-haspopup="dialog" aria-controls="tab-search-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span data-en="Search tabs">タブ横断検索</span>
+          </button>
+          <button class="workspace-tool" type="button" id="templates-button" aria-haspopup="dialog" aria-controls="templates-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-checklist"></use></svg><span data-en="Templates">テンプレート</span>
           </button>
           <button class="workspace-tool" type="button" id="outline-button" aria-controls="outline-panel" aria-expanded="false">
             <svg class="icon" aria-hidden="true"><use href="#icon-outline"></use></svg><span data-en="Outline">目次</span>
@@ -289,13 +307,15 @@ __SEARCH_PANEL__
       <h2 id="history-title" data-en="Draft history">下書きの履歴</h2>
       <form method="dialog"><button type="submit" class="icon-button" aria-label="履歴を閉じる" data-en-aria-label="Close history" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></form>
     </div>
-    <p class="dialog-description" id="history-description" data-en="Select an earlier version of this document to restore it.">このファイルの以前の版を選んで復元できます。</p>
+    <p class="dialog-description" id="history-description" data-en="Compare an earlier version with the current text, or restore it.">以前の版を今の本文と比較したり、復元したりできます。</p>
     <p class="history-empty" id="history-empty" data-en="No versions have been saved for this document yet.">このファイルの履歴はまだありません。</p>
     <ul class="history-list" id="history-list"></ul>
   </dialog>
 __TABLE_DIALOG__
 __REFERENCE_DIALOG__
 __HISTORY_DIALOGS__
+__WORKSPACE_DIALOGS__
+__RELEASE_NOTES__
   <dialog class="editor-dialog notation-dialog" id="notation-dialog" aria-labelledby="notation-title" aria-describedby="notation-description">
     <div class="dialog-header">
       <h2 id="notation-title" data-en="Fix notation">記法を直す</h2>
@@ -351,6 +371,7 @@ The preview updates as you type.
   <script>__RECONCILE__</script>
   <script>__EDITOR__</script>
   <script>__NAVIGATION__</script>
+  <script>__WORKSPACE_TOOLS__</script>
   <script>__EDIT_TOOLS__</script>
   <script>__FOCUS_MODE__</script>
   <script>__WORDPLAY__</script>
