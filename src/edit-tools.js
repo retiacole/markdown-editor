@@ -186,7 +186,8 @@
 (() => {
   'use strict';
 
-  const { source, editRange, showEditor, announce } = window.markdownEditor;
+  const editor = window.markdownEditor;
+  const { source, preview, workspace, editRange, showEditor, announce } = editor;
   const { text: t } = window.editorI18n;
   const launch = document.querySelector('#table-button');
   const dialog = document.querySelector('#table-dialog');
@@ -446,6 +447,204 @@
     if (dialog.open) renderGrid();
   });
   updateTableLabels();
+
+  const blockSelector = ':is(p,h1,h2,h3,h4,h5,h6)[data-source-offset]';
+  const tableSelector = '.table-scroll[data-source-offset]';
+  let previewSource;
+  let previewDocument;
+  let activeEdit;
+
+  function previewIsCurrent() {
+    return workspace.dataset.mode !== 'edit' && previewSource === source.value
+      && previewDocument === editor.activeDocumentId;
+  }
+
+  function localizePreviewControls() {
+    for (const control of preview.querySelectorAll('.preview-editable')) {
+      control.title = t('ダブルクリックまたは Enter で編集', 'Double-click or press Enter to edit');
+    }
+    for (const checkbox of preview.querySelectorAll('input[type="checkbox"]:enabled')) {
+      checkbox.title = t('原文のチェックを切り替える', 'Toggle this task in the source');
+    }
+  }
+
+  function wirePreview() {
+    previewSource = source.value;
+    previewDocument = editor.activeDocumentId;
+    if (activeEdit && !preview.contains(activeEdit)) activeEdit = null;
+    for (const checkbox of preview.querySelectorAll('input[type="checkbox"]')) {
+      checkbox.disabled = window.markdownTaskOffset(checkbox) === undefined;
+    }
+    const editable = preview.querySelectorAll(`:scope > ${blockSelector}, :scope > ${tableSelector} :is(th,td)`);
+    if (editable.length) {
+      const { blocks } = window.markdownSourceMap(previewSource);
+      const editableOffsets = new Set(blocks.filter(({ type }) => type === 'paragraph' || type === 'heading').map(({ start }) => start));
+      for (const element of editable) {
+        if (element.hasAttribute('data-source-offset') && !editableOffsets.has(Number(element.dataset.sourceOffset))) continue;
+        element.classList.add('preview-editable');
+        element.tabIndex = 0;
+      }
+    }
+    localizePreviewControls();
+  }
+
+  function tableCellRanges(row) {
+    const ranges = [];
+    let start = 0;
+    let escapes = 0;
+    for (let index = 0; index < row.length; index += 1) {
+      const char = row[index];
+      if (char === '|' && escapes % 2 === 0) {
+        ranges.push([start, index]);
+        start = index + 1;
+      }
+      escapes = char === '\\' ? escapes + 1 : 0;
+    }
+    ranges.push([start, row.length]);
+    if (ranges.length > 1 && !row.slice(...ranges[0]).trim()) ranges.shift();
+    if (ranges.length > 1 && !row.slice(...ranges.at(-1)).trim()) ranges.pop();
+    return ranges;
+  }
+
+  function tableCellEditRange(cell, block) {
+    const lineIndex = cell.localName === 'th' ? 0 : cell.parentElement.sectionRowIndex + 2;
+    const lines = previewSource.slice(block.start, block.end).split('\n');
+    const line = lines[lineIndex];
+    if (line === undefined) return null;
+    const lineStart = block.start + lines.slice(0, lineIndex).reduce((offset, text) => offset + text.length + 1, 0);
+    const ranges = tableCellRanges(line);
+    const bounds = ranges[cell.cellIndex];
+    if (!bounds) {
+      // GFM displays absent trailing cells as empty. Materialize only the
+      // missing cells up to the one being edited, preserving the rest of the row.
+      const end = line.trimEnd().length;
+      const trailingPipe = ranges.at(-1)[1] < end;
+      const missingColumns = cell.cellIndex - ranges.length;
+      return {
+        start: lineStart + end, end: lineStart + end,
+        replace: (text) => {
+          const value = cellMarkdown(text);
+          if (!value) return '';
+          const prefix = (trailingPipe ? '' : ' |') + '  |'.repeat(missingColumns);
+          return `${prefix} ${value}${trailingPipe ? ' |' : ''}`;
+        },
+      };
+    }
+
+    const [start, end] = bounds;
+    const raw = line.slice(start, end);
+    const empty = !raw.trim();
+    const from = start + (empty ? Math.floor(raw.length / 2) : raw.length - raw.trimStart().length);
+    const to = empty ? from : start + raw.trimEnd().length;
+    return {
+      start: lineStart + from, end: lineStart + to,
+      replace: (text) => {
+        const value = cellMarkdown(text);
+        const escapes = value.match(/\\+$/)?.[0].length ?? 0;
+        return to === end && line[end] === '|' && escapes % 2 ? value + ' ' : value;
+      },
+    };
+  }
+
+  function editPreview(element) {
+    if (activeEdit || !previewIsCurrent()) return;
+    const table = element.closest(tableSelector);
+    const blockStart = Number((table || element).dataset.sourceOffset);
+    const snapshot = previewSource;
+    const owner = previewDocument;
+    const { blocks } = window.markdownSourceMap(snapshot);
+    const block = blocks.find((entry) => entry.start === blockStart);
+    const type = table ? 'table' : element.localName === 'p' ? 'paragraph' : 'heading';
+    if (block?.type !== type) return;
+    const range = table ? tableCellEditRange(element, block) : {
+      start: block.start, end: blockContentEnd(snapshot, block), replace: (value) => value.replace(/\n+$/, ''),
+    };
+    if (!range) return;
+    const original = snapshot.slice(range.start, range.end);
+    const field = document.createElement('textarea');
+    field.className = 'preview-edit-field';
+    field.value = original;
+    field.rows = Math.min(12, original.split('\n').length + 1);
+    field.setAttribute('aria-label', table
+      ? t('表のセルの Markdown', 'Table cell Markdown') : t('本文の Markdown', 'Block Markdown'));
+    field.setAttribute('aria-description', t('Ctrl／⌘ + Enter で反映、Esc で取り消し', 'Ctrl/Command+Enter to apply, Esc to cancel'));
+    const saved = table ? [...element.childNodes] : [];
+    activeEdit = field;
+    if (table) element.replaceChildren(field);
+    else {
+      field.dataset.sourceOffset = blockStart;
+      element.replaceWith(field);
+    }
+    document.dispatchEvent(new Event('editor:preview-layout'));
+    field.focus();
+    field.select();
+
+    function finish(commit, restoreFocus = false) {
+      if (activeEdit !== field) return;
+      activeEdit = null;
+      if (!preview.contains(field)) return;
+      if (table) element.replaceChildren(...saved);
+      else field.replaceWith(element);
+      document.dispatchEvent(new Event('editor:preview-layout'));
+      if (restoreFocus) element.focus();
+      if (!commit || field.value === original) return;
+      if (source.value !== snapshot || editor.activeDocumentId !== owner) {
+        announce(t('文書が変更されたため、編集を中止しました。', 'The document changed, so the edit was cancelled.'));
+        return;
+      }
+      const replacement = range.replace(field.value);
+      if (replacement === original) return;
+      showEditor();
+      editRange(range.start, range.end, replacement, range.start + replacement.length);
+      announce(table ? t('表のセルを更新しました。', 'Updated the table cell.')
+        : t('プレビューから本文を更新しました。', 'Updated the document from the preview.'));
+    }
+
+    field.addEventListener('blur', () => finish(true));
+    field.addEventListener('keydown', (event) => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        finish(false, true);
+      } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        finish(true);
+      }
+    });
+  }
+
+  preview.addEventListener('change', (event) => {
+    if (!event.target.matches('input[type="checkbox"]')) return;
+    const checkbox = event.target;
+    const offset = window.markdownTaskOffset(checkbox);
+    if (offset === undefined) return;
+    const marker = previewSource[offset];
+    if (!previewIsCurrent() || ![' ', 'x', 'X'].includes(marker)) {
+      checkbox.checked = marker !== ' ';
+      return;
+    }
+    const checked = checkbox.checked;
+    // Keep this DOM in sync with the snapshot it represents. A quick Undo
+    // can restore that snapshot before the debounced preview redraws.
+    checkbox.checked = marker !== ' ';
+    showEditor();
+    editRange(offset, offset + 1, checked ? 'x' : ' ', offset + 1);
+    announce(checked ? t('タスクを完了にしました。', 'Marked the task as complete.')
+      : t('タスクを未完了に戻しました。', 'Marked the task as incomplete.'));
+  });
+  preview.addEventListener('dblclick', (event) => {
+    if (!(event.target instanceof Element) || event.target.closest('a,button,input,textarea')) return;
+    const element = event.target.closest('.preview-editable');
+    if (element) editPreview(element);
+  });
+  preview.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.key !== 'Enter' || !event.target.matches('.preview-editable')) return;
+    event.preventDefault();
+    editPreview(event.target);
+  });
+  document.addEventListener('editor:preview', wirePreview);
+  document.addEventListener('editor:language', localizePreviewControls);
+  wirePreview();
 })();
 
 (() => {

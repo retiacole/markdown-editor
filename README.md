@@ -13,6 +13,8 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ライブプレビュー、検索・置換、目次、スクロール同期、下書き履歴、表エディタ、Markdownリファレンスを利用できます。上書き保存は、ブラウザがファイルへの書き込みを許可している場合に使えます。ダウンロードで保存した場合は「コピーを保存」と表示されます。
 
+プレビューからタスクのチェックを切り替えられます。文書直下の段落・見出し・表のセルはダブルクリックか、フォーカスして Enter で開き、Markdown を編集できます。欄の外に移動するか Ctrl／⌘ + Enter で原文に反映します。Esc で取り消せます。
+
 ブラウザが元のファイルへの参照と最後に確認した内容を保存でき、読み取りが許可されている場合は、下書きの復元時に元のファイルと照合します。ファイルが外部で変わっていたときは、どちらを残すか選べます。照合できていない文書には「未照合」と表示されます。
 
 **記法を直す** では、本文の段落にある強調・取り消し線・リンクの空白の修正候補を確認できます。一行全体を選ぶと、見出し記号の後ろに空白を入れる候補も出ます。CommonMark では閉じ記号がなくても文書末尾でコードブロックが閉じます。閉じ記号を明示したい場合は、文書全体を確認して追加の候補を選べます。確認画面で選んだ修正が適用されます。
@@ -43,6 +45,8 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 4. Use **Export** to download HTML or save a PDF through your browser’s print dialog. Set **Document language** to specify the language of either export.
 
 The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. A Markdown download displays "Copy saved".
+
+Toggle task checkboxes directly in the preview. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Move focus outside the field or press Ctrl/⌘ + Enter to apply the edit. Press Esc to cancel.
 
 If the browser can store the file reference and last known contents, and allows read access, the editor checks a restored draft against its original file. You can choose which version to keep if the file changed outside the editor. Files awaiting a check are marked "Not checked against file".
 

@@ -104,6 +104,27 @@ test("task-list checkboxes are kept, disabled, and state is preserved", () => {
   assert.ok(boxes.every((box) => box.disabled && box.getAttribute("type") === "checkbox"));
 });
 
+test("task offsets identify rendered markers with quotes and nested fences", () => {
+  const source = [
+    "# 📋 Tasks",
+    "",
+    "> ```text",
+    "> - [ ] In a code fence",
+    "> ```",
+    ">",
+    "> - [X] Quoted task",
+    ">   - [ ] Nested task",
+    "",
+    "- [ ] Ordinary task",
+  ].join("\r\n");
+  const fragment = render(source);
+  const boxes = findAll(fragment, "input");
+  assert.deepEqual(boxes.map(md.markdownTaskOffset), ["[X] Quoted", "[ ] Nested", "[ ] Ordinary"]
+    .map((marker) => source.indexOf(marker) + 1));
+  assert.ok(boxes.every((box) => box.disabled));
+  assert.doesNotMatch(serialize(fragment), /data-task-source-offset/);
+});
+
 test("tables are wrapped, alignments kept, header cells scoped", () => {
   const fragment = render("| A | B |\n|:--|--:|\n| 1 | 2 |\n");
   const [wrapper] = findAll(fragment, "div");

@@ -137,6 +137,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
 window.renderMarkdown = (() => {
   const blockOrigins = new WeakMap();
+  const taskOrigins = new WeakMap();
   const mermaidBlocks = new WeakSet();
   const renderer = window.marked.Renderer.prototype;
   const locatedTypes = ["blockquote", "code", "heading", "hr", "list", "paragraph", "table"];
@@ -159,6 +160,11 @@ window.renderMarkdown = (() => {
   let lastAnalysis;
   parser.use({ renderer: {
     ...locatedRenderer,
+    checkbox(token) {
+      const html = renderer.checkbox.call(this, token);
+      const offset = taskOrigins.get(token);
+      return offset === undefined ? html : html.replace(/^<input/, `<input data-task-source-offset="${offset}"`);
+    },
     html(token) {
       const literal = escapeMarkup(token.text);
       return token.block ? locateBlock(token, `<p>${literal}</p>\n`) : literal;
@@ -183,12 +189,30 @@ window.renderMarkdown = (() => {
       blockOrigins.set(token, heading.start);
     }
 
-    function collectChildHeadings(children, firstLine) {
+    function locateTask(item, line) {
+      const first = item.tokens[0];
+      const checkbox = first?.type === "checkbox" ? first : first?.tokens?.[0];
+      if (checkbox?.type !== "checkbox") return;
+      const raw = item.raw.split("\n", 1)[0].trim();
+      const marker = /^(?:[-+*]|\d{1,9}[.)])[ \t]+\[([ xX])\]/.exec(raw);
+      if (!marker) return;
+      const start = lineStarts[line];
+      if (start === undefined) return;
+      const original = source.slice(start, lineStarts[line + 1]).trimEnd();
+      const prefixLength = original.length - raw.length;
+      if (!original.endsWith(raw) || !/^(?:[ \t>]|(?:[-+*]|\d{1,9}[.)])(?=[ \t]))*$/.test(original.slice(0, prefixLength))) return;
+      taskOrigins.set(checkbox, start + prefixLength + marker[0].length - 2);
+    }
+
+    function collectChildLocations(children, firstLine) {
       let line = firstLine;
       for (const child of children) {
         if (child.type === "heading") collectHeading(child, line, lineStarts[line] ?? source.length);
-        else if (child.type === "list") collectChildHeadings(child.items, line);
-        else if (child.type === "list_item" || child.type === "blockquote") collectChildHeadings(child.tokens, line);
+        else if (child.type === "list") collectChildLocations(child.items, line);
+        else if (child.type === "list_item" || child.type === "blockquote") {
+          if (child.task) locateTask(child, line);
+          collectChildLocations(child.tokens, line);
+        }
 
         for (let newline = child.raw.indexOf('\n'); newline !== -1; newline = child.raw.indexOf('\n', newline + 1)) {
           line += 1;
@@ -213,8 +237,8 @@ window.renderMarkdown = (() => {
       if (token.type === "heading") collectHeading(token, startLine, start);
       else {
         blockOrigins.set(token, start);
-        if (token.type === "list") collectChildHeadings(token.items, startLine);
-        else if (token.type === "blockquote") collectChildHeadings(token.tokens, startLine);
+        if (token.type === "list") collectChildLocations(token.items, startLine);
+        else if (token.type === "blockquote") collectChildLocations(token.tokens, startLine);
       }
     }
 
@@ -409,7 +433,9 @@ window.renderMarkdown = (() => {
       }
       if (tag === "input" && node.getAttribute("type") === "checkbox") {
         const checked = node.hasAttribute("checked");
+        const offset = node.getAttribute("data-task-source-offset");
         stripAttributes(node);
+        if (offset !== null && /^\d+$/.test(offset)) taskOrigins.set(node, Number(offset));
         node.type = "checkbox";
         node.checked = checked;
         node.disabled = true;
@@ -488,6 +514,7 @@ window.renderMarkdown = (() => {
   }
 
   window.renderMarkdownOutline = (source) => renderTokens(analyzeSource(source).headingTokens);
+  window.markdownTaskOffset = (checkbox) => taskOrigins.get(checkbox);
   window.isMermaidCodeBlock = (block) => mermaidBlocks.has(block);
   return (source) => renderTokens(analyzeSource(source).tokens);
 })();

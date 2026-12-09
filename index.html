@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-pkDZwclf2GgVnx5hwXlDNJC43Y59DIEOxzx82ViaYh0=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-MX3fqEcDfjL+G+suIaXTNRByjNfaSDIA5ipSeEi6DA4=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-9fW22H6577eYRZHeQme81IzAGPG5At3nkMmLFFv/mMw=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-OKvBF4ijt3F6ttEZ60ZDknH51eb5CcImaXn8LjkNllQ=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-4IJvFHlT3wLK8tA0XGvwakOhQyjvR4mLSPMYudw4g1Q=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-h9GgiFHU3nOSiXyVw4tPikIR2NS4EC8eQP5Up9MQ54c=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-MX3fqEcDfjL+G+suIaXTNRByjNfaSDIA5ipSeEi6DA4=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-lvkwdJDQ0h5JEZ2mGdimLKZr4DReppLkjAr4OWDv8m4=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-OKvBF4ijt3F6ttEZ60ZDknH51eb5CcImaXn8LjkNllQ=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-4IJvFHlT3wLK8tA0XGvwakOhQyjvR4mLSPMYudw4g1Q=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#f4f3ee">
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>
@@ -545,6 +545,20 @@ button:disabled { cursor: default; }
   accent-color: #3d795c;
 }
 .markdown .task-list-item input:disabled { opacity: 1; }
+.markdown .task-list-item input:not(:disabled) { cursor: pointer; }
+.markdown .preview-editable:is(:hover, :focus-visible) { outline: 1px dashed var(--focus); outline-offset: 2px; }
+.preview-edit-field {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--focus);
+  border-radius: 6px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.markdown td .preview-edit-field, .markdown th .preview-edit-field { min-inline-size: 120px; }
 .markdown .markdown-image {
   display: inline-block;
   max-inline-size: 100%;
@@ -2683,6 +2697,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
 window.renderMarkdown = (() => {
   const blockOrigins = new WeakMap();
+  const taskOrigins = new WeakMap();
   const mermaidBlocks = new WeakSet();
   const renderer = window.marked.Renderer.prototype;
   const locatedTypes = ["blockquote", "code", "heading", "hr", "list", "paragraph", "table"];
@@ -2705,6 +2720,11 @@ window.renderMarkdown = (() => {
   let lastAnalysis;
   parser.use({ renderer: {
     ...locatedRenderer,
+    checkbox(token) {
+      const html = renderer.checkbox.call(this, token);
+      const offset = taskOrigins.get(token);
+      return offset === undefined ? html : html.replace(/^<input/, `<input data-task-source-offset="${offset}"`);
+    },
     html(token) {
       const literal = escapeMarkup(token.text);
       return token.block ? locateBlock(token, `<p>${literal}</p>\n`) : literal;
@@ -2729,12 +2749,30 @@ window.renderMarkdown = (() => {
       blockOrigins.set(token, heading.start);
     }
 
-    function collectChildHeadings(children, firstLine) {
+    function locateTask(item, line) {
+      const first = item.tokens[0];
+      const checkbox = first?.type === "checkbox" ? first : first?.tokens?.[0];
+      if (checkbox?.type !== "checkbox") return;
+      const raw = item.raw.split("\n", 1)[0].trim();
+      const marker = /^(?:[-+*]|\d{1,9}[.)])[ \t]+\[([ xX])\]/.exec(raw);
+      if (!marker) return;
+      const start = lineStarts[line];
+      if (start === undefined) return;
+      const original = source.slice(start, lineStarts[line + 1]).trimEnd();
+      const prefixLength = original.length - raw.length;
+      if (!original.endsWith(raw) || !/^(?:[ \t>]|(?:[-+*]|\d{1,9}[.)])(?=[ \t]))*$/.test(original.slice(0, prefixLength))) return;
+      taskOrigins.set(checkbox, start + prefixLength + marker[0].length - 2);
+    }
+
+    function collectChildLocations(children, firstLine) {
       let line = firstLine;
       for (const child of children) {
         if (child.type === "heading") collectHeading(child, line, lineStarts[line] ?? source.length);
-        else if (child.type === "list") collectChildHeadings(child.items, line);
-        else if (child.type === "list_item" || child.type === "blockquote") collectChildHeadings(child.tokens, line);
+        else if (child.type === "list") collectChildLocations(child.items, line);
+        else if (child.type === "list_item" || child.type === "blockquote") {
+          if (child.task) locateTask(child, line);
+          collectChildLocations(child.tokens, line);
+        }
 
         for (let newline = child.raw.indexOf('\n'); newline !== -1; newline = child.raw.indexOf('\n', newline + 1)) {
           line += 1;
@@ -2759,8 +2797,8 @@ window.renderMarkdown = (() => {
       if (token.type === "heading") collectHeading(token, startLine, start);
       else {
         blockOrigins.set(token, start);
-        if (token.type === "list") collectChildHeadings(token.items, startLine);
-        else if (token.type === "blockquote") collectChildHeadings(token.tokens, startLine);
+        if (token.type === "list") collectChildLocations(token.items, startLine);
+        else if (token.type === "blockquote") collectChildLocations(token.tokens, startLine);
       }
     }
 
@@ -2955,7 +2993,9 @@ window.renderMarkdown = (() => {
       }
       if (tag === "input" && node.getAttribute("type") === "checkbox") {
         const checked = node.hasAttribute("checked");
+        const offset = node.getAttribute("data-task-source-offset");
         stripAttributes(node);
+        if (offset !== null && /^\d+$/.test(offset)) taskOrigins.set(node, Number(offset));
         node.type = "checkbox";
         node.checked = checked;
         node.disabled = true;
@@ -3034,6 +3074,7 @@ window.renderMarkdown = (() => {
   }
 
   window.renderMarkdownOutline = (source) => renderTokens(analyzeSource(source).headingTokens);
+  window.markdownTaskOffset = (checkbox) => taskOrigins.get(checkbox);
   window.isMermaidCodeBlock = (block) => mermaidBlocks.has(block);
   return (source) => renderTokens(analyzeSource(source).tokens);
 })();
@@ -9771,7 +9812,8 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 (() => {
   'use strict';
 
-  const { source, editRange, showEditor, announce } = window.markdownEditor;
+  const editor = window.markdownEditor;
+  const { source, preview, workspace, editRange, showEditor, announce } = editor;
   const { text: t } = window.editorI18n;
   const launch = document.querySelector('#table-button');
   const dialog = document.querySelector('#table-dialog');
@@ -10031,6 +10073,204 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     if (dialog.open) renderGrid();
   });
   updateTableLabels();
+
+  const blockSelector = ':is(p,h1,h2,h3,h4,h5,h6)[data-source-offset]';
+  const tableSelector = '.table-scroll[data-source-offset]';
+  let previewSource;
+  let previewDocument;
+  let activeEdit;
+
+  function previewIsCurrent() {
+    return workspace.dataset.mode !== 'edit' && previewSource === source.value
+      && previewDocument === editor.activeDocumentId;
+  }
+
+  function localizePreviewControls() {
+    for (const control of preview.querySelectorAll('.preview-editable')) {
+      control.title = t('ダブルクリックまたは Enter で編集', 'Double-click or press Enter to edit');
+    }
+    for (const checkbox of preview.querySelectorAll('input[type="checkbox"]:enabled')) {
+      checkbox.title = t('原文のチェックを切り替える', 'Toggle this task in the source');
+    }
+  }
+
+  function wirePreview() {
+    previewSource = source.value;
+    previewDocument = editor.activeDocumentId;
+    if (activeEdit && !preview.contains(activeEdit)) activeEdit = null;
+    for (const checkbox of preview.querySelectorAll('input[type="checkbox"]')) {
+      checkbox.disabled = window.markdownTaskOffset(checkbox) === undefined;
+    }
+    const editable = preview.querySelectorAll(`:scope > ${blockSelector}, :scope > ${tableSelector} :is(th,td)`);
+    if (editable.length) {
+      const { blocks } = window.markdownSourceMap(previewSource);
+      const editableOffsets = new Set(blocks.filter(({ type }) => type === 'paragraph' || type === 'heading').map(({ start }) => start));
+      for (const element of editable) {
+        if (element.hasAttribute('data-source-offset') && !editableOffsets.has(Number(element.dataset.sourceOffset))) continue;
+        element.classList.add('preview-editable');
+        element.tabIndex = 0;
+      }
+    }
+    localizePreviewControls();
+  }
+
+  function tableCellRanges(row) {
+    const ranges = [];
+    let start = 0;
+    let escapes = 0;
+    for (let index = 0; index < row.length; index += 1) {
+      const char = row[index];
+      if (char === '|' && escapes % 2 === 0) {
+        ranges.push([start, index]);
+        start = index + 1;
+      }
+      escapes = char === '\\' ? escapes + 1 : 0;
+    }
+    ranges.push([start, row.length]);
+    if (ranges.length > 1 && !row.slice(...ranges[0]).trim()) ranges.shift();
+    if (ranges.length > 1 && !row.slice(...ranges.at(-1)).trim()) ranges.pop();
+    return ranges;
+  }
+
+  function tableCellEditRange(cell, block) {
+    const lineIndex = cell.localName === 'th' ? 0 : cell.parentElement.sectionRowIndex + 2;
+    const lines = previewSource.slice(block.start, block.end).split('\n');
+    const line = lines[lineIndex];
+    if (line === undefined) return null;
+    const lineStart = block.start + lines.slice(0, lineIndex).reduce((offset, text) => offset + text.length + 1, 0);
+    const ranges = tableCellRanges(line);
+    const bounds = ranges[cell.cellIndex];
+    if (!bounds) {
+      // GFM displays absent trailing cells as empty. Materialize only the
+      // missing cells up to the one being edited, preserving the rest of the row.
+      const end = line.trimEnd().length;
+      const trailingPipe = ranges.at(-1)[1] < end;
+      const missingColumns = cell.cellIndex - ranges.length;
+      return {
+        start: lineStart + end, end: lineStart + end,
+        replace: (text) => {
+          const value = cellMarkdown(text);
+          if (!value) return '';
+          const prefix = (trailingPipe ? '' : ' |') + '  |'.repeat(missingColumns);
+          return `${prefix} ${value}${trailingPipe ? ' |' : ''}`;
+        },
+      };
+    }
+
+    const [start, end] = bounds;
+    const raw = line.slice(start, end);
+    const empty = !raw.trim();
+    const from = start + (empty ? Math.floor(raw.length / 2) : raw.length - raw.trimStart().length);
+    const to = empty ? from : start + raw.trimEnd().length;
+    return {
+      start: lineStart + from, end: lineStart + to,
+      replace: (text) => {
+        const value = cellMarkdown(text);
+        const escapes = value.match(/\\+$/)?.[0].length ?? 0;
+        return to === end && line[end] === '|' && escapes % 2 ? value + ' ' : value;
+      },
+    };
+  }
+
+  function editPreview(element) {
+    if (activeEdit || !previewIsCurrent()) return;
+    const table = element.closest(tableSelector);
+    const blockStart = Number((table || element).dataset.sourceOffset);
+    const snapshot = previewSource;
+    const owner = previewDocument;
+    const { blocks } = window.markdownSourceMap(snapshot);
+    const block = blocks.find((entry) => entry.start === blockStart);
+    const type = table ? 'table' : element.localName === 'p' ? 'paragraph' : 'heading';
+    if (block?.type !== type) return;
+    const range = table ? tableCellEditRange(element, block) : {
+      start: block.start, end: blockContentEnd(snapshot, block), replace: (value) => value.replace(/\n+$/, ''),
+    };
+    if (!range) return;
+    const original = snapshot.slice(range.start, range.end);
+    const field = document.createElement('textarea');
+    field.className = 'preview-edit-field';
+    field.value = original;
+    field.rows = Math.min(12, original.split('\n').length + 1);
+    field.setAttribute('aria-label', table
+      ? t('表のセルの Markdown', 'Table cell Markdown') : t('本文の Markdown', 'Block Markdown'));
+    field.setAttribute('aria-description', t('Ctrl／⌘ + Enter で反映、Esc で取り消し', 'Ctrl/Command+Enter to apply, Esc to cancel'));
+    const saved = table ? [...element.childNodes] : [];
+    activeEdit = field;
+    if (table) element.replaceChildren(field);
+    else {
+      field.dataset.sourceOffset = blockStart;
+      element.replaceWith(field);
+    }
+    document.dispatchEvent(new Event('editor:preview-layout'));
+    field.focus();
+    field.select();
+
+    function finish(commit, restoreFocus = false) {
+      if (activeEdit !== field) return;
+      activeEdit = null;
+      if (!preview.contains(field)) return;
+      if (table) element.replaceChildren(...saved);
+      else field.replaceWith(element);
+      document.dispatchEvent(new Event('editor:preview-layout'));
+      if (restoreFocus) element.focus();
+      if (!commit || field.value === original) return;
+      if (source.value !== snapshot || editor.activeDocumentId !== owner) {
+        announce(t('文書が変更されたため、編集を中止しました。', 'The document changed, so the edit was cancelled.'));
+        return;
+      }
+      const replacement = range.replace(field.value);
+      if (replacement === original) return;
+      showEditor();
+      editRange(range.start, range.end, replacement, range.start + replacement.length);
+      announce(table ? t('表のセルを更新しました。', 'Updated the table cell.')
+        : t('プレビューから本文を更新しました。', 'Updated the document from the preview.'));
+    }
+
+    field.addEventListener('blur', () => finish(true));
+    field.addEventListener('keydown', (event) => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        finish(false, true);
+      } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        finish(true);
+      }
+    });
+  }
+
+  preview.addEventListener('change', (event) => {
+    if (!event.target.matches('input[type="checkbox"]')) return;
+    const checkbox = event.target;
+    const offset = window.markdownTaskOffset(checkbox);
+    if (offset === undefined) return;
+    const marker = previewSource[offset];
+    if (!previewIsCurrent() || ![' ', 'x', 'X'].includes(marker)) {
+      checkbox.checked = marker !== ' ';
+      return;
+    }
+    const checked = checkbox.checked;
+    // Keep this DOM in sync with the snapshot it represents. A quick Undo
+    // can restore that snapshot before the debounced preview redraws.
+    checkbox.checked = marker !== ' ';
+    showEditor();
+    editRange(offset, offset + 1, checked ? 'x' : ' ', offset + 1);
+    announce(checked ? t('タスクを完了にしました。', 'Marked the task as complete.')
+      : t('タスクを未完了に戻しました。', 'Marked the task as incomplete.'));
+  });
+  preview.addEventListener('dblclick', (event) => {
+    if (!(event.target instanceof Element) || event.target.closest('a,button,input,textarea')) return;
+    const element = event.target.closest('.preview-editable');
+    if (element) editPreview(element);
+  });
+  preview.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.key !== 'Enter' || !event.target.matches('.preview-editable')) return;
+    event.preventDefault();
+    editPreview(event.target);
+  });
+  document.addEventListener('editor:preview', wirePreview);
+  document.addEventListener('editor:language', localizePreviewControls);
+  wirePreview();
 })();
 
 (() => {
