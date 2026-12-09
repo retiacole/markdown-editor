@@ -988,8 +988,17 @@
     updateText();
   }
 
-  function wrapText(left, right, placeholder) {
-    const { selectionStart: start, selectionEnd: end, value } = source;
+  function wrapText(left, right, placeholder, { preserveWhitespace = false } = {}) {
+    let { selectionStart: start, selectionEnd: end } = source;
+    const { value } = source;
+    if (!preserveWhitespace && start < end) {
+      // Markdown emphasis delimiters must touch the text they enclose.
+      const selection = value.slice(start, end);
+      const text = selection.trim();
+      if (!text) return;
+      start += selection.length - selection.trimStart().length;
+      end = start + text.length;
+    }
     const selected = value.slice(start, end);
     const before = value.slice(0, start);
     const after = value.slice(end);
@@ -1056,7 +1065,7 @@
     }
     const fence = backtickFence(text, 1);
     const pad = text.startsWith('`') || text.endsWith('`') || (/^ .* $/.test(text) && /\S/.test(text));
-    wrapText(`${fence}${pad ? ' ' : ''}`, `${pad ? ' ' : ''}${fence}`, t('コード', 'code'));
+    wrapText(`${fence}${pad ? ' ' : ''}`, `${pad ? ' ' : ''}${fence}`, t('コード', 'code'), { preserveWhitespace: true });
   }
 
   function insertLink() {

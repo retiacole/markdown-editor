@@ -9,6 +9,8 @@
   const choices = document.querySelector('#lan-start');
   const createButton = document.querySelector('#lan-create');
   const joinButton = document.querySelector('#lan-join');
+  const testButton = document.querySelector('#lan-test');
+  const testStatus = document.querySelector('#lan-test-status');
   const localOption = document.querySelector('#lan-local-option');
   const openLocal = document.querySelector('#lan-open-local');
   const status = document.querySelector('#lan-status');
@@ -115,6 +117,8 @@
   let connectionState = 'idle';
   let problem;
   let copyState;
+  let connectionTest;
+  let testResult;
   const supported = typeof window.RTCPeerConnection === 'function';
   const localSupported = typeof window.MessageChannel === 'function' && typeof window.crypto?.getRandomValues === 'function';
 
@@ -130,6 +134,8 @@
     choices.hidden = role !== null;
     createButton.disabled = !supported;
     joinButton.disabled = !supported;
+    testButton.hidden = !supported;
+    testButton.disabled = Boolean(connectionTest);
     localOption.hidden = !localSupported;
     input.hidden = local || ready || (!awaitingResponse && !awaitingInvitation);
     output.hidden = local || ready || !hasCode;
@@ -183,6 +189,39 @@
       'コードを選択しました。コピー操作でメールに貼り付けてください。',
       'Code selected. Copy it and paste it into your email.',
     ) : '';
+    testStatus.textContent = connectionTest ? t('この端末内で通信を試しています…', 'Checking communication within this device…')
+      : testResult === 'passed' ? t(
+        'この端末内で通信できました。相手の端末との接続は、招待コードを交換して確認してください。',
+        'Communication worked within this device. Exchange invitation and reply codes to check the connection to the other device.',
+      ) : testResult ? t(
+        'この端末内の通信を確認できませんでした。ブラウザのローカルネットワーク設定を確認するか、同じブラウザの2画面で試してください。',
+        'The connection check within this device failed. Check your browser’s local network settings, or try two tabs in the same browser.',
+      ) : '';
+  }
+
+  function clearConnectionTest() {
+    connectionTest?.abort();
+    connectionTest = null;
+    testResult = undefined;
+  }
+
+  async function checkConnection() {
+    if (current || role !== null || connectionTest) return;
+    const test = new AbortController();
+    connectionTest = test;
+    testResult = undefined;
+    render();
+    let result;
+    try {
+      await window.checkLanConnection(test.signal);
+      result = 'passed';
+    } catch (error) {
+      result = error?.code || 'connection-failed';
+    }
+    if (connectionTest !== test) return;
+    connectionTest = null;
+    testResult = result;
+    render();
   }
 
   function release(session) {
@@ -264,6 +303,7 @@
   }
 
   async function invite(local) {
+    clearConnectionTest();
     const snapshot = editor.getDocumentSnapshot(editor.activeDocumentId);
     if (!snapshot) {
       problem = 'missing-document';
@@ -307,6 +347,7 @@
   }
 
   function join() {
+    clearConnectionTest();
     role = 'guest';
     problem = undefined;
     connectionState = 'idle';
@@ -395,6 +436,11 @@
   createButton.addEventListener('click', () => invite(false));
   openLocal.addEventListener('click', () => invite(true));
   joinButton.addEventListener('click', join);
+  testButton.addEventListener('click', checkConnection);
+  dialog.addEventListener('close', () => {
+    clearConnectionTest();
+    render();
+  });
   apply.addEventListener('click', applyCode);
   reset.addEventListener('click', () => stop(current, undefined, true));
   copy.addEventListener('click', copyCode);
@@ -405,7 +451,10 @@
     render();
   });
   document.addEventListener('editor:language', render);
-  window.addEventListener('pagehide', () => stop(current));
+  window.addEventListener('pagehide', () => {
+    clearConnectionTest();
+    stop(current);
+  });
   if (window.isLocalLanGuest) joinLocal();
   else render();
 })();

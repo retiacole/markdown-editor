@@ -399,4 +399,46 @@
 
     return { offer, answer, connect, send, close: () => closeTransport('closed', true) };
   };
+
+  window.checkLanConnection = async (signal) => {
+    let host;
+    let guest;
+    let timer;
+    let abort;
+    const sample = Uint8Array.of(1);
+
+    try {
+      await new Promise((resolve, reject) => {
+        abort = () => reject(transportError('closed'));
+        if (signal.aborted) {
+          abort();
+          return;
+        }
+        signal.addEventListener('abort', abort, { once: true });
+        timer = setTimeout(() => reject(transportError('connection-timeout')), 2 * gatherTimeout + connectionTimeout);
+        host = window.createLanPeer({
+          onOpen() {
+            try { host.send(sample); } catch (error) { reject(error); }
+          },
+          onMessage(data) {
+            if (data.length === sample.length && data[0] === sample[0]) resolve();
+            else reject(transportError('protocol-error'));
+          },
+          onError: reject,
+        });
+        guest = window.createLanPeer({
+          onMessage(data) {
+            try { guest.send(data); } catch (error) { reject(error); }
+          },
+          onError: reject,
+        });
+        host.offer().then(guest.answer).then(host.connect).catch(reject);
+      });
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      guest?.close();
+      host?.close();
+    }
+  };
 })();

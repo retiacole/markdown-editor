@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-v/KYlZ9cVlfv/uOaPXxVAHpGnaerRvhlqzqY0Q8yTlA=' 'sha256-ENIBgvfUGsLcHizFunT3WPevWJNC4UJikmUHkfTy4sY=' 'sha256-ECTuFAOzvJSAT3Cthmb4pO+MKo/H7rfPuVKQ4N4WKqA=' 'sha256-xMonQcke8ROAeyPB3DnddSpPqZcrZ5iKrHnNDrsMS3c=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-LEncFuccqJBzdGiLOnHodPCTsbj5lv+Sltc4wdVZc58=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-brhngvB/FH+9TxN+8Ee9ZDgDhcJUpwTb/JHjuTFR4AI=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-v/KYlZ9cVlfv/uOaPXxVAHpGnaerRvhlqzqY0Q8yTlA=' 'sha256-TJFgVcvwNqGol1jmvlAcIvBtU/mIdU29m9/9C9s6umk=' 'sha256-ECTuFAOzvJSAT3Cthmb4pO+MKo/H7rfPuVKQ4N4WKqA=' 'sha256-xMonQcke8ROAeyPB3DnddSpPqZcrZ5iKrHnNDrsMS3c=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-OKvBF4ijt3F6ttEZ60ZDknH51eb5CcImaXn8LjkNllQ=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-4IJvFHlT3wLK8tA0XGvwakOhQyjvR4mLSPMYudw4g1Q=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#f4f3ee">
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>
@@ -2197,11 +2197,13 @@ body.export-page {
     <div id="lan-start" class="lan-roles" role="group" aria-label="招待方法" data-en-aria-label="Invitation options">
       <button type="button" id="lan-create" class="tool-button primary-button" autofocus><span data-en="Create invitation code">招待コードを作成</span></button>
       <button type="button" id="lan-join" class="tool-button"><span data-en="Use invitation code">招待コードを入力</span></button>
+      <button type="button" id="lan-test" class="tool-button"><span data-en="Check this device">この端末の接続を診断</span></button>
       <div id="lan-local-option" class="lan-local-option">
         <button type="button" id="lan-open-local" class="tool-button" aria-describedby="lan-local-help"><span data-en="Try in two tabs">同じブラウザの2画面で試す</span></button>
         <p id="lan-local-help" class="lan-help" data-en="Opens a second tab in this browser and connects automatically.">このブラウザで2枚目を開いて、自動で接続します。</p>
       </div>
     </div>
+    <p id="lan-test-status" class="lan-status" role="status"></p>
 
     <div id="lan-output" class="lan-field" hidden>
       <div class="lan-field-heading">
@@ -3925,8 +3927,17 @@ window.renderMarkdown = (() => {
     updateText();
   }
 
-  function wrapText(left, right, placeholder) {
-    const { selectionStart: start, selectionEnd: end, value } = source;
+  function wrapText(left, right, placeholder, { preserveWhitespace = false } = {}) {
+    let { selectionStart: start, selectionEnd: end } = source;
+    const { value } = source;
+    if (!preserveWhitespace && start < end) {
+      // Markdown emphasis delimiters must touch the text they enclose.
+      const selection = value.slice(start, end);
+      const text = selection.trim();
+      if (!text) return;
+      start += selection.length - selection.trimStart().length;
+      end = start + text.length;
+    }
     const selected = value.slice(start, end);
     const before = value.slice(0, start);
     const after = value.slice(end);
@@ -3993,7 +4004,7 @@ window.renderMarkdown = (() => {
     }
     const fence = backtickFence(text, 1);
     const pad = text.startsWith('`') || text.endsWith('`') || (/^ .* $/.test(text) && /\S/.test(text));
-    wrapText(`${fence}${pad ? ' ' : ''}`, `${pad ? ' ' : ''}${fence}`, t('コード', 'code'));
+    wrapText(`${fence}${pad ? ' ' : ''}`, `${pad ? ' ' : ''}${fence}`, t('コード', 'code'), { preserveWhitespace: true });
   }
 
   function insertLink() {
@@ -6005,6 +6016,48 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
 
     return { offer, answer, connect, send, close: () => closeTransport('closed', true) };
   };
+
+  window.checkLanConnection = async (signal) => {
+    let host;
+    let guest;
+    let timer;
+    let abort;
+    const sample = Uint8Array.of(1);
+
+    try {
+      await new Promise((resolve, reject) => {
+        abort = () => reject(transportError('closed'));
+        if (signal.aborted) {
+          abort();
+          return;
+        }
+        signal.addEventListener('abort', abort, { once: true });
+        timer = setTimeout(() => reject(transportError('connection-timeout')), 2 * gatherTimeout + connectionTimeout);
+        host = window.createLanPeer({
+          onOpen() {
+            try { host.send(sample); } catch (error) { reject(error); }
+          },
+          onMessage(data) {
+            if (data.length === sample.length && data[0] === sample[0]) resolve();
+            else reject(transportError('protocol-error'));
+          },
+          onError: reject,
+        });
+        guest = window.createLanPeer({
+          onMessage(data) {
+            try { guest.send(data); } catch (error) { reject(error); }
+          },
+          onError: reject,
+        });
+        host.offer().then(guest.answer).then(host.connect).catch(reject);
+      });
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      guest?.close();
+      host?.close();
+    }
+  };
 })();
 </script>
   <script>
@@ -6351,6 +6404,8 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
   const choices = document.querySelector('#lan-start');
   const createButton = document.querySelector('#lan-create');
   const joinButton = document.querySelector('#lan-join');
+  const testButton = document.querySelector('#lan-test');
+  const testStatus = document.querySelector('#lan-test-status');
   const localOption = document.querySelector('#lan-local-option');
   const openLocal = document.querySelector('#lan-open-local');
   const status = document.querySelector('#lan-status');
@@ -6457,6 +6512,8 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
   let connectionState = 'idle';
   let problem;
   let copyState;
+  let connectionTest;
+  let testResult;
   const supported = typeof window.RTCPeerConnection === 'function';
   const localSupported = typeof window.MessageChannel === 'function' && typeof window.crypto?.getRandomValues === 'function';
 
@@ -6472,6 +6529,8 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
     choices.hidden = role !== null;
     createButton.disabled = !supported;
     joinButton.disabled = !supported;
+    testButton.hidden = !supported;
+    testButton.disabled = Boolean(connectionTest);
     localOption.hidden = !localSupported;
     input.hidden = local || ready || (!awaitingResponse && !awaitingInvitation);
     output.hidden = local || ready || !hasCode;
@@ -6525,6 +6584,39 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
       'コードを選択しました。コピー操作でメールに貼り付けてください。',
       'Code selected. Copy it and paste it into your email.',
     ) : '';
+    testStatus.textContent = connectionTest ? t('この端末内で通信を試しています…', 'Checking communication within this device…')
+      : testResult === 'passed' ? t(
+        'この端末内で通信できました。相手の端末との接続は、招待コードを交換して確認してください。',
+        'Communication worked within this device. Exchange invitation and reply codes to check the connection to the other device.',
+      ) : testResult ? t(
+        'この端末内の通信を確認できませんでした。ブラウザのローカルネットワーク設定を確認するか、同じブラウザの2画面で試してください。',
+        'The connection check within this device failed. Check your browser’s local network settings, or try two tabs in the same browser.',
+      ) : '';
+  }
+
+  function clearConnectionTest() {
+    connectionTest?.abort();
+    connectionTest = null;
+    testResult = undefined;
+  }
+
+  async function checkConnection() {
+    if (current || role !== null || connectionTest) return;
+    const test = new AbortController();
+    connectionTest = test;
+    testResult = undefined;
+    render();
+    let result;
+    try {
+      await window.checkLanConnection(test.signal);
+      result = 'passed';
+    } catch (error) {
+      result = error?.code || 'connection-failed';
+    }
+    if (connectionTest !== test) return;
+    connectionTest = null;
+    testResult = result;
+    render();
   }
 
   function release(session) {
@@ -6606,6 +6698,7 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
   }
 
   async function invite(local) {
+    clearConnectionTest();
     const snapshot = editor.getDocumentSnapshot(editor.activeDocumentId);
     if (!snapshot) {
       problem = 'missing-document';
@@ -6649,6 +6742,7 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
   }
 
   function join() {
+    clearConnectionTest();
     role = 'guest';
     problem = undefined;
     connectionState = 'idle';
@@ -6737,6 +6831,11 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
   createButton.addEventListener('click', () => invite(false));
   openLocal.addEventListener('click', () => invite(true));
   joinButton.addEventListener('click', join);
+  testButton.addEventListener('click', checkConnection);
+  dialog.addEventListener('close', () => {
+    clearConnectionTest();
+    render();
+  });
   apply.addEventListener('click', applyCode);
   reset.addEventListener('click', () => stop(current, undefined, true));
   copy.addEventListener('click', copyCode);
@@ -6747,7 +6846,10 @@ ${n.toString()}`)},Qn=class{constructor(t){this.patterns=[],this.$state=t}if(t,n
     render();
   });
   document.addEventListener('editor:language', render);
-  window.addEventListener('pagehide', () => stop(current));
+  window.addEventListener('pagehide', () => {
+    clearConnectionTest();
+    stop(current);
+  });
   if (window.isLocalLanGuest) joinLocal();
   else render();
 })();

@@ -15,11 +15,13 @@
     <div id="lan-start" class="lan-roles" role="group" aria-label="招待方法" data-en-aria-label="Invitation options">
       <button type="button" id="lan-create" class="tool-button primary-button" autofocus><span data-en="Create invitation code">招待コードを作成</span></button>
       <button type="button" id="lan-join" class="tool-button"><span data-en="Use invitation code">招待コードを入力</span></button>
+      <button type="button" id="lan-test" class="tool-button"><span data-en="Check this device">この端末の接続を診断</span></button>
       <div id="lan-local-option" class="lan-local-option">
         <button type="button" id="lan-open-local" class="tool-button" aria-describedby="lan-local-help"><span data-en="Try in two tabs">同じブラウザの2画面で試す</span></button>
         <p id="lan-local-help" class="lan-help" data-en="Opens a second tab in this browser and connects automatically.">このブラウザで2枚目を開いて、自動で接続します。</p>
       </div>
     </div>
+    <p id="lan-test-status" class="lan-status" role="status"></p>
 
     <div id="lan-output" class="lan-field" hidden>
       <div class="lan-field-heading">

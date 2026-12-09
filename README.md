@@ -16,6 +16,7 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 ### 共同編集と履歴検証
 
 - **共同編集 → 同じブラウザの2画面で試す** を選ぶと、2枚目のタブが開き、変更が両方に反映されます。別々の端末でのLAN共同編集は正常に機能しない可能性が高いです。
+- **この端末の接続を診断** は、現在のブラウザ内でLAN共同編集の通信を試します。相手の端末との接続は、招待コードと応答コードを交換して確認します。
 - **書き出し → 履歴付きHTML** では、現在の本文と保存されている各版を1つのHTMLにまとめます。**履歴付きHTMLを検証** で本文と履歴の整合性を確認できます。書き出し時のSHA-256照合値を別に保存しておくと、元のファイルとも照合できます。
 
 ## Getting started
@@ -30,6 +31,7 @@ The editor includes a live preview, find and replace, a heading outline, scroll 
 ### Collaboration and history verification
 
 - **Collaborate → Try in two tabs** opens a second tab in the same browser and syncs edits between them. LAN collaboration between separate devices is likely to fail.
+- **Check this device** tests the LAN collaboration connection within the current browser. Exchange invitation and reply codes to check the connection to another device.
 - **Export → HTML with history** saves the current document and its retained revisions in one HTML file. **Verify history export** checks the integrity of the document and its history. Keep the SHA-256 fingerprint from export separately to check whether a file matches the original.
 
 ## ビルド / Build
