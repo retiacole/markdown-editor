@@ -17,9 +17,19 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 上部の **ライト／ダーク** ボタンで配色を切り替えられます。配色はブラウザに保存されます。**履歴 → 比較** で以前の版と現在の本文の差分を確認できます。左上のバージョン番号から、機能ガイドとリリースノートを開けます。
 
+- **テンプレート** で議事録・調査メモ・週次レビューのひな形を使えます。白紙や編集中の文書から自作したひな形はブラウザ内に保存され、使うときはコピーが別タブに開きます。
+- **テキスト** からUTF-8の `.txt` メモを作れます。Markdown文書では、箇条書き・番号付きリスト・チェック項目の行末でEnterを押すと次の項目を作り、空の項目でEnterを押すとリストを抜けます。
+- **タブ横断検索** は開いているタブのファイル名と本文を探し、該当箇所に移動します。結果は先頭100件まで表示します。
+
 プレビューからタスクのチェックを切り替えられます。文書直下の段落・見出し・表のセルはダブルクリックか、フォーカスして Enter で開き、Markdown を編集できます。欄の外に移動するか Ctrl／⌘ + Enter で原文に反映します。Esc で取り消せます。
 
+引用の先頭行に `> [!NOTE]` や `> [!WARNING]` を書くと、プレビューで注記の囲みになります。HTML・PDF・履歴付きHTMLには通常の引用として出力されます。本文中の画像はプレースホルダーとして表示され、代替テキストがあれば併記します。
+
+編集とプレビューは端末内で動作し、下書きはブラウザ内に自動保存されます。自動保存できないときはファイル名の下に警告が出るので、**保存**で文書をファイルに残せます。外部リンクを開くとブラウザがリンク先に移動します。
+
 ブラウザが元のファイルへの参照と最後に確認した内容を保存でき、読み取りが許可されている場合は、下書きの復元時に元のファイルと照合します。ファイルが外部で変わっていたときは、どちらを残すか選べます。照合できていない文書には「未照合」と表示されます。
+
+履歴はタブごとに最大20版です。次回起動用に保存する履歴は、全タブの各版の本文とファイル名を合わせてUTF-16の80万コード単位までです。ブラウザの空き容量によっては、履歴を省いて開いている文書の下書きだけを保存します。差分比較は各版12,000行・UTF-16の80万コード単位までが対象です。差分が大きい場合は比較を打ち切ることがあり、結果の表示も最大1,500行までです。
 
 **記法を直す** では、本文の段落にある強調・取り消し線・リンクの空白の修正候補を確認できます。一行全体を選ぶと、見出し記号の後ろに空白を入れる候補も出ます。CommonMark では閉じ記号がなくても文書末尾でコードブロックが閉じます。閉じ記号を明示したい場合は、文書全体を確認して追加の候補を選べます。確認画面で選んだ修正が適用されます。
 
@@ -50,9 +60,19 @@ The editor includes a live preview, find and replace, a heading outline, scroll 
 
 Click **Light** or **Dark** at the top to change the color theme. Your browser saves your preference. Use **History → Compare** to see changes between an earlier draft and the current text. Click the version number in the upper left to open the feature guide and release notes.
 
+- Use **Templates** for meeting, research, and weekly review starters. You can create your own template from scratch or from the current document. The browser stores it locally and opens a copy in a separate tab when you use it.
+- **Text note** creates a UTF-8 `.txt` note. In Markdown documents, press Enter at the end of a bullet, numbered item, or task to start the next item. Press Enter on an empty item to leave the list.
+- **Search tabs** searches file names and text in open tabs and jumps to the match. It shows the first 100 results.
+
 Toggle task checkboxes directly in the preview. Double-click a top-level paragraph, heading, or table cell, or focus it and press Enter, to edit its Markdown. Move focus outside the field or press Ctrl/⌘ + Enter to apply the edit. Press Esc to cancel.
 
+Start a quote with `> [!NOTE]` or `> [!WARNING]` to show a callout in the preview. HTML, PDF, and HTML-with-history exports show these as ordinary quotes. Images appear as placeholders with any alternative text provided in the document.
+
+Editing and preview run on your device, and drafts autosave in your browser. If autosave fails, a warning appears below the file name. Use **Save** to save the document to a file. Opening an external link takes your browser to its destination.
+
 If the browser can store the file reference and last known contents, and allows read access, the editor checks a restored draft against its original file. You can choose which version to keep if the file changed outside the editor. Files awaiting a check are marked "Not checked against file".
+
+History keeps up to 20 revisions per tab. History saved for reopening shares a limit of 800,000 UTF-16 code units across all tabs, counting revision text and file names. If browser storage is tight, the editor may save just the current documents. Comparison supports up to 12,000 lines and 800,000 UTF-16 code units per revision. Large comparisons can stop early, and results show up to 1,500 rows.
 
 **Fix notation** suggests whitespace corrections for emphasis, strikethrough and links in plain paragraphs. Select an entire line to review a missing space after a heading marker. CommonMark closes a fenced code block at the end of the document, where a whole-document review can suggest adding an explicit closing fence. Choose which suggestions to apply.
 
