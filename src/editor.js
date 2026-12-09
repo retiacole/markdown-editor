@@ -23,6 +23,11 @@
   const historyDialog = document.querySelector('#history-dialog');
   const historyList = document.querySelector('#history-list');
   const historyEmpty = document.querySelector('#history-empty');
+  const reconcileDialog = document.querySelector('#reconcile-dialog');
+  const reconcileDescription = document.querySelector('#reconcile-description');
+  const reconcileFile = document.querySelector('#reconcile-file');
+  const reconcile = window.tsuzuriReconcile;
+  const { handleStore } = reconcile;
   const englishSample = document.querySelector('#sample-en');
   const samples = {
     ja: { text: source.defaultValue, name: fileName.defaultValue },
@@ -42,6 +47,7 @@
     new: ['新規', 'New document'],
     opened: ['開いたファイル', 'Opened file'],
     saved: ['保存済み', 'Saved'],
+    copied: ['コピーを保存', 'Copy saved'],
   };
   const historyLabels = {
     sample: ['サンプル', 'Sample'],
@@ -118,6 +124,8 @@
       previewTop: 0,
       history: [],
       file: null,
+      pendingFile: null,
+      fromFile: status === 'opened',
     };
     if (status === 'sample' || status === 'opened') recordHistory(doc, status);
     return doc;
@@ -125,6 +133,14 @@
 
   function isDirty(doc) {
     return doc.text !== doc.checkpoint.text || doc.name !== doc.checkpoint.name;
+  }
+
+  // A document is unverified when it claims a file on disk (opened from one,
+  // or saved to one) but its contents have not been checked against that
+  // file: it has no live handle, its handle has not been re-validated since
+  // restore, or the user kept a draft after the file moved on disk.
+  function isUnverified(doc) {
+    return doc.fromFile && !doc.file;
   }
 
   function capturePosition() {
@@ -247,9 +263,16 @@
       if (unsaved) window.addEventListener('beforeunload', beforeUnload);
       else window.removeEventListener('beforeunload', beforeUnload);
     }
-    documentState.textContent = dirty ? t('編集中', 'Editing') : t(...documentLabels[active.checkpoint.status]);
+    const stateText = dirty ? t('編集中', 'Editing') : t(...documentLabels[active.checkpoint.status]);
+    const unverified = isUnverified(active);
+    documentState.textContent = unverified
+      ? stateText + t(' · 未照合', ' · Not checked against file')
+      : stateText;
     documentState.dataset.state = dirty ? 'dirty' : active.checkpoint.status;
-    const currentFile = active.file && active.name === active.file.handle.name;
+    documentState.dataset.unverified = String(unverified);
+    const file = active.file || active.pendingFile;
+    const currentFile = file && active.name === file.handle.name;
+    saveButton.disabled = saveAsButton.disabled = Boolean(active.reconciling);
     saveButton.title = currentFile
       ? t('開いたファイルに上書き保存（Ctrl / ⌘ + S）', 'Save to the original file (Ctrl / ⌘ + S)')
       : t('Markdownを保存（Ctrl / ⌘ + S）', 'Save Markdown (Ctrl / ⌘ + S)');
@@ -321,6 +344,8 @@
       return {
         id, text, name, selection, sourceTop, sourceLeft, previewTop, lineEnding, hasBom, history, exportLanguage,
         starterEdited: doc.starterEdited || undefined,
+        fromFile: doc.fromFile || undefined,
+        fileKey: doc.fileKey,
         checkpoint: { ...checkpoint, text: checkpoint.text === text ? undefined : checkpoint.text },
       };
     });
@@ -337,6 +362,27 @@
     } catch {
       // File URLs can have restricted storage. The open tabs remain in memory.
     }
+  }
+
+  function attachFile(doc, handle, expected) {
+    const previous = doc.file || doc.pendingFile;
+    if (doc.fileKey && (previous?.handle !== handle || previous?.expected !== expected)) forgetFile(doc);
+    doc.file = { handle, expected };
+    doc.pendingFile = null;
+    doc.fromFile = true;
+    if (!doc.fileKey && typeof window.crypto?.getRandomValues === 'function') {
+      // Windows share IndexedDB, and old drafts may still point to a previous
+      // baseline. Give each association and each new baseline its own key.
+      doc.fileKey = Array.from(window.crypto.getRandomValues(new Uint8Array(16)),
+        (byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
+    if (doc.fileKey) handleStore.put(doc.fileKey, doc.file);
+  }
+
+  function forgetFile(doc) {
+    if (doc.fileKey) handleStore.remove(doc.fileKey);
+    delete doc.fileKey;
+    doc.file = doc.pendingFile = null;
   }
 
   function queueDraft() {
@@ -364,6 +410,9 @@
     if (!checkpoint) return null;
     const doc = createDocument(draft.text, draft.name, 'new', validLineEnding(draft.lineEnding), draft.hasBom === true);
     doc.checkpoint = checkpoint;
+    if (typeof draft.fileKey === 'string' && /^[a-f0-9]{32}$/.test(draft.fileKey)) doc.fileKey = draft.fileKey;
+    doc.fromFile = Boolean(doc.fileKey) || draft.fromFile === true || ['opened', 'saved'].includes(checkpoint.status);
+    doc.reconciling = Boolean(doc.fileKey);
     doc.starterEdited = draft.starterEdited === true;
     doc.exportLanguage = typeof draft.exportLanguage === 'string' ? draft.exportLanguage : undefined;
     if (Array.isArray(draft.selection)) {
@@ -414,6 +463,107 @@
     } catch {
       return null;
     }
+  }
+
+  async function reconcileRestoredDocuments() {
+    for (const doc of documents.filter((entry) => entry.reconciling)) {
+      if (!documents.includes(doc)) continue;
+      try {
+        await reconcileDocument(doc);
+      } catch {
+        // The draft stays open and unverified if the original cannot be checked.
+      } finally {
+        doc.reconciling = false;
+        updateStatus();
+      }
+    }
+  }
+
+  async function reconcileDocument(doc) {
+    const file = await handleStore.get(doc.fileKey);
+    if (!file?.handle || typeof file.expected !== 'string' || !documents.includes(doc)) return;
+    const { handle, expected } = file;
+    const permission = await reconcile.queryHandlePermission(handle);
+    let diskFile;
+    let diskContents;
+    if (permission === 'granted') {
+      try {
+        diskFile = await handle.getFile();
+        diskContents = await decodeFile(diskFile);
+      } catch { /* The original can be missing, unreadable, or no longer UTF-8. */ }
+    }
+    if (!documents.includes(doc)) return;
+    // Opening a file normalizes mixed line endings for editing. An unchanged
+    // draft still represents the exact file read previously, including its BOM.
+    const encodedDraft = encodeDocument(doc);
+    const draft = encodedDraft === encodeDocument(parseFileContents(expected)) ? expected : encodedDraft;
+    const verdict = reconcile.compareDraftToDisk({ checkpoint: expected, draft, disk: diskContents });
+    const plan = reconcile.planReconciliation({ hasHandle: true, permission, verdict });
+    if (plan === 'attach') {
+      doc.file = file;
+      if (verdict === 'converged') {
+        attachFile(doc, handle, diskContents);
+        doc.checkpoint.text = doc.text;
+        writeDraft();
+      }
+    } else if (plan === 'ask') {
+      const choice = await requestReconcileChoice(doc, verdict);
+      applyReconcileChoice(doc, choice, handle, diskFile, diskContents, verdict);
+      writeDraft();
+    } else {
+      // A later Save can request permission on a user gesture and compare
+      // against the exact original before attempting to write.
+      doc.pendingFile = file;
+    }
+  }
+
+  function requestReconcileChoice(doc, verdict) {
+    reconcileFile.textContent = doc.name;
+    reconcileDescription.textContent = verdict === 'conflict'
+      ? t(
+        '元のファイルと下書きの両方に変更があります。残す内容を選んでください。',
+        'The original file and the draft both have changes. Choose which version to keep.',
+      )
+      : t('エディタの外で元のファイルが変更されました。', 'The original file changed outside the editor.');
+    reconcileDialog.returnValue = '';
+    return new Promise((resolve) => {
+      reconcileDialog.addEventListener('close', () => resolve(reconcileDialog.returnValue), { once: true });
+      reconcileDialog.showModal();
+    });
+  }
+
+  function applyReconcileChoice(doc, choice, handle, diskFile, diskContents, verdict) {
+    if (!documents.includes(doc)) return;
+    if (choice === 'both') {
+      forgetFile(doc);
+      const diskDoc = createOpenedDocument(diskFile, diskContents, handle);
+      addDocuments([diskDoc], 'open');
+      announce(t('元のファイルを別のタブで開きました。下書きも残っています。',
+        'Opened the original file in a new tab. The draft is still available.'));
+      return;
+    }
+    if (choice === 'disk') {
+      const hasDraftChanges = verdict === 'conflict' || isDirty(doc);
+      if (!hasDraftChanges || window.confirm(t(
+        '下書きの編集を破棄して、元のファイルを開きますか？',
+        'Discard your draft edits and open the version on disk?',
+      ))) {
+        recordHistory(doc, 'before');
+        Object.assign(doc, parseFileContents(diskContents));
+        doc.name = diskFile.name;
+        doc.checkpoint = { text: doc.text, name: doc.name, status: 'opened' };
+        attachFile(doc, handle, diskContents);
+        doc.selection = [0, 0, 'none'];
+        doc.sourceTop = doc.sourceLeft = doc.previewTop = 0;
+        recordHistory(doc, 'opened');
+        if (doc === active) activateDocument(doc, 'restore');
+        announce(t('元のファイルを開きました。', 'Opened the version on disk.'));
+        return;
+      }
+    }
+    // Keeping the draft or dismissing the dialog leaves the original alone.
+    // Subsequent ordinary saves download a copy until the user opens or saves to a file.
+    forgetFile(doc);
   }
 
   function renderPreview() {
@@ -626,6 +776,7 @@
     ))) return;
     const index = documents.indexOf(doc);
     documents.splice(index, 1);
+    forgetFile(doc);
     if (documents.length === 0) documents.push(createDocument('', untitledFileName(), 'new'));
     if (active === doc) {
       activateDocument(documents[Math.min(index, documents.length - 1)], 'close', { preservePrevious: false });
@@ -706,20 +857,26 @@
     return file.arrayBuffer().then((data) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(data));
   }
 
+  function parseFileContents(contents) {
+    const hasBom = contents.startsWith('\uFEFF');
+    const body = hasBom ? contents.slice(1) : contents;
+    const lineEnding = body.match(/\r\n|\r|\n/)?.[0] || '\n';
+    return { text: body.replace(/\r\n?/g, '\n'), lineEnding, hasBom };
+  }
+
   function createOpenedDocument(file, contents, handle) {
-    const bom = contents.startsWith('\uFEFF');
-    const body = bom ? contents.slice(1) : contents;
-    const newline = body.match(/\r\n|\r|\n/)?.[0] || '\n';
-    const doc = createDocument(body.replace(/\r\n?/g, '\n'), file.name, 'opened', newline, bom);
-    if (handle) doc.file = { handle, expected: contents };
+    const { text, lineEnding, hasBom } = parseFileContents(contents);
+    const doc = createDocument(text, file.name, 'opened', lineEnding, hasBom);
+    if (handle) attachFile(doc, handle, contents);
     return doc;
   }
 
   async function matchingDocument(handle, except) {
     if (typeof handle.isSameEntry !== 'function') return null;
-    const candidates = documents.filter((doc) => doc !== except && doc.file);
+    const candidates = documents.filter((doc) => doc !== except && (doc.file || doc.pendingFile));
     for (const doc of candidates) {
-      if (await handle.isSameEntry(doc.file.handle)) return doc;
+      const file = doc.file || doc.pendingFile;
+      if (file && await handle.isSameEntry(file.handle) && documents.includes(doc)) return doc;
     }
     return null;
   }
@@ -799,12 +956,12 @@
     return (hasBom ? '\uFEFF' : '') + text.replace(/\n/g, lineEnding);
   }
 
-  function finishSave(doc, snapshot, name) {
+  function finishSave(doc, snapshot, name, status = 'saved') {
     if (doc.name === snapshot.name) {
       doc.name = name;
       if (doc === active) fileName.value = name;
     }
-    doc.checkpoint = { text: snapshot.text, name, status: 'saved' };
+    doc.checkpoint = { text: snapshot.text, name, status };
     recordHistory(doc, 'saved', { ...snapshot, name });
     updateStatus();
     writeDraft();
@@ -822,7 +979,9 @@
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 15_000);
-    finishSave(doc, snapshot, name);
+    // A download writes a new file; the original (if any) is untouched, so
+    // the checkpoint must not claim the same state as an overwrite.
+    finishSave(doc, snapshot, name, 'copied');
     announce(t('「' + name + '」のダウンロードを開始しました。', 'Downloading “' + name + '”.'));
   }
 
@@ -836,6 +995,9 @@
         contents = null;
       }
       if (contents !== expected) {
+        doc.pendingFile = { handle, expected };
+        doc.file = null;
+        updateStatus();
         announce(t(
           '元のファイルが外部で変更されました。「別名で保存」を選んでください。',
           'The original file changed outside this editor. Choose Save As to save a copy.',
@@ -853,18 +1015,18 @@
       try { await writable.abort(); } catch { /* The stream may already be closed. */ }
       throw error;
     }
-    doc.file = { handle, expected: contents };
+    attachFile(doc, handle, contents);
     finishSave(doc, snapshot, handle.name);
     announce(t('「' + handle.name + '」に保存しました。', 'Saved to “' + handle.name + '”.'));
   }
 
   async function saveFile(saveAs = false) {
     const doc = active;
-    if (saving.has(doc)) return;
+    if (saving.has(doc) || doc.reconciling) return;
     captureActive();
     const { text, name, lineEnding, hasBom } = doc;
     const snapshot = { text, name, lineEnding, hasBom };
-    const file = doc.file;
+    const file = doc.file || doc.pendingFile;
     saving.add(doc);
     try {
       if (!saveAs && file && name === file.handle.name) {
@@ -1214,4 +1376,5 @@
   if (restored && documents.some(isDirty)) {
     announce(t('ブラウザに保存された下書きを復元しました。', 'Restored drafts saved in this browser.'));
   }
+  reconcileRestoredDocuments();
 })();

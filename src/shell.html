@@ -252,6 +252,18 @@ __TABLE_DIALOG__
 __REFERENCE_DIALOG__
 __LAN_DIALOG__
 __HISTORY_DIALOGS__
+  <dialog class="editor-dialog reconcile-dialog" id="reconcile-dialog" aria-labelledby="reconcile-title" aria-describedby="reconcile-description">
+    <div class="dialog-header">
+      <h2 id="reconcile-title" data-en="The original file has changed">元のファイルが変更されています</h2>
+    </div>
+    <p class="dialog-description" id="reconcile-description"></p>
+    <p class="reconcile-file" id="reconcile-file"></p>
+    <form method="dialog" class="dialog-actions reconcile-actions">
+      <button type="submit" value="keep" class="tool-button" data-en="Keep editing the draft">下書きを残す</button>
+      <button type="submit" value="disk" class="tool-button" data-en="Open the version on disk">元のファイルを開く</button>
+      <button type="submit" value="both" class="tool-button primary-button" data-en="Keep both" autofocus>両方残す</button>
+    </form>
+  </dialog>
   <template id="sample-en" data-filename="First notes.md"><pre>
 # Getting started with Markdown
 
@@ -277,6 +289,7 @@ The preview updates as you type.
   <script>__I18N__</script>
   <script>__MARKDOWN__</script>
 __LAN_LOCAL_SCRIPT__
+  <script>__RECONCILE__</script>
   <script>__EDITOR__</script>
   <script>__NAVIGATION__</script>
   <script>__EDIT_TOOLS__</script>

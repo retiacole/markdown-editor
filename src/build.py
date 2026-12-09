@@ -56,6 +56,7 @@ export_styles = "\n" + read("export.css")
 scripts = {
     "__I18N__": "\n" + read("i18n.js"),
     "__MARKDOWN__": "\n" + read("markdown.js"),
+    "__RECONCILE__": "\n" + read("reconcile.js"),
     "__EDITOR__": "\n" + read("editor.js"),
     "__NAVIGATION__": "\n" + read("navigation.js"),
     "__EDIT_TOOLS__": "\n" + read("edit-tools.js"),
