@@ -227,6 +227,92 @@ window.renderMarkdown = (() => {
     return { blocks, headings };
   };
 
+  function notationTextRanges(token) {
+    const ranges = [];
+    let start = 0;
+    let offset = 0;
+    for (const part of token.tokens) {
+      if (!token.raw.startsWith(part.raw, offset)) return [];
+      // Include bare auto-linked addresses so a broken link can straddle
+      // the address token, while leaving explicit links and code alone.
+      const bareLink = part.type === "link" && part.raw === part.text && part.raw === part.href;
+      if (part.type !== "text" && !bareLink) {
+        if (start < offset) ranges.push([start, offset]);
+        start = offset + part.raw.length;
+      }
+      offset += part.raw.length;
+    }
+    if (start < offset) ranges.push([start, offset]);
+    return ranges;
+  }
+
+  window.findMarkdownNotationFixes = (source, selectionStart, selectionEnd, limit = Infinity) => {
+    const hasSelection = selectionStart < selectionEnd;
+    const scopeStart = hasSelection ? selectionStart : 0;
+    const scopeEnd = hasSelection ? selectionEnd : source.length;
+    const fixes = [];
+    const emphasisType = { "*": "em", "**": "strong", "~~": "del" };
+    for (const { start, end, token } of analyzeSource(source).blocks) {
+      if (fixes.length >= limit || start >= scopeEnd) break;
+      if (!hasSelection && end === source.length && token.type === "code" && source.slice(start, end) === token.raw) {
+        const opening = /^( {0,3})(\x60{3,}|~{3,})[^\n]*(?:\n|$)/.exec(token.raw);
+        if (opening) {
+          const [, indent, marker] = opening;
+          const lastLine = token.raw.slice(opening[0].length).split("\n").findLast((line) => line.trim()) ?? "";
+          const closing = /^ {0,3}(\x60{3,}|~{3,})[ \t]*$/.exec(lastLine);
+          if (!closing || closing[1][0] !== marker[0] || closing[1].length < marker.length) {
+            const replacement = (source.endsWith("\n") ? "" : "\n") + indent + marker;
+            fixes.push({ from: end, to: end, replacement, kind: "closing-fence" });
+          }
+        }
+        continue;
+      }
+      if (end <= scopeStart || token.type !== "paragraph" || source.slice(start, end) !== token.raw) continue;
+
+      // A missing heading space is ambiguous with a literal hashtag. Only
+      // suggest it when the user expressly selects that standalone line.
+      const heading = /^( {0,3}#{1,6})(?![#\s])(\S[^\n]*)\n?$/.exec(token.raw);
+      if (heading && selectionStart === start && selectionEnd === start + heading[1].length + heading[2].length) {
+        fixes.push({ from: start, to: selectionEnd, replacement: heading[1] + " " + heading[2] });
+        continue;
+      }
+
+      for (const [from, to] of notationTextRanges(token)) {
+        const content = token.raw.slice(from, to);
+        const candidates = [];
+        const record = (match, replacement, markedText, type) => {
+          const position = from + match.index;
+          const last = position + match[0].length;
+          if (start + position < scopeStart || start + last > scopeEnd) return;
+          const context = token.raw.slice(Math.max(0, position - 1), position)
+            + replacement + token.raw.slice(last, last + 1);
+          const tokens = window.marked.Lexer.lexInline(context, { gfm: true });
+          if (tokens.some((part) => part.type === type && part.raw === markedText)) {
+            candidates.push({ from: start + position, to: start + last, replacement });
+          }
+        };
+        for (const match of content.matchAll(/(?<![\\*~])(\*\*|\*|~~)(?![*~])([^\n*~]{1,160})\1(?![*~])/g)) {
+          const [, marker, inner] = match;
+          const core = inner.trim();
+          if (!core || core === inner) continue;
+          const lead = inner.slice(0, inner.length - inner.trimStart().length);
+          const trail = inner.slice(inner.trimEnd().length);
+          const markedText = marker + core + marker;
+          record(match, lead + markedText + trail, markedText, emphasisType[marker]);
+        }
+        for (const match of content.matchAll(/(?<![!\\])\[([^\[\]\\\n]{1,160})\][ \t]+\(([^()<>\s]{1,500})\)/g)) {
+          const replacement = "[" + match[1] + "](" + match[2] + ")";
+          record(match, replacement, replacement, "link");
+        }
+        for (const candidate of candidates.sort((a, b) => a.from - b.from)) {
+          if (fixes.length >= limit) return fixes;
+          if (!fixes.length || candidate.from >= fixes.at(-1).to) fixes.push(candidate);
+        }
+      }
+    }
+    return fixes;
+  };
+
   const htmlNamespace = "http://www.w3.org/1999/xhtml";
   const allowedTags = new Set([
     "a", "blockquote", "br", "code", "del", "em",

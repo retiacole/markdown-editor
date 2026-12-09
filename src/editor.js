@@ -1125,10 +1125,14 @@
     historyEmpty.hidden = entries.length > 0;
   }
 
+  function captureDraftHistory() {
+    captureActive();
+    if (isDirty(active)) recordHistory(active, 'draft');
+  }
+
   function openHistory() {
     const doc = active;
-    captureActive();
-    if (isDirty(doc)) recordHistory(doc, 'draft');
+    captureDraftHistory();
     writeDraft();
     renderHistory(doc);
     historyDialog.showModal();
@@ -1358,7 +1362,7 @@
     writeDraft();
   });
   window.markdownEditor = {
-    source, preview, workspace, editRange, showEditor, announce,
+    source, preview, workspace, editRange, showEditor, announce, captureDraftHistory,
     get activeDocumentId() { return active.id; },
     getDocumentSnapshot, getHistoryForExport, openSharedDocument, bindSharedDocument, applySharedText,
     get exportLanguage() { return active.exportLanguage || 'auto'; },

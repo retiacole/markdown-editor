@@ -447,3 +447,109 @@
   });
   updateTableLabels();
 })();
+
+(() => {
+  'use strict';
+
+  const editor = window.markdownEditor;
+  const { source, editRange, showEditor, announce, captureDraftHistory } = editor;
+  const { text: t } = window.editorI18n;
+  const button = document.querySelector('#fixup-button');
+  const dialog = document.querySelector('#notation-dialog');
+  const options = document.querySelector('#notation-options');
+  const description = document.querySelector('#notation-description');
+  const more = document.querySelector('#notation-more');
+  const apply = document.querySelector('#notation-apply');
+  const reviewLimit = 100;
+  let review;
+
+  function buildChoice(value, fix, line) {
+    const item = document.createElement('li');
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    const samples = document.createElement('span');
+    const position = document.createElement('span');
+    position.className = 'notation-line';
+    const closingFence = fix.kind === 'closing-fence';
+    position.textContent = closingFence ? t('文書の末尾にコードブロックの閉じ記号を追加',
+      'Add an explicit closing fence at the end of the document') : t(line + '行目', 'Line ' + line);
+    const sample = (prefix, text) => {
+      const caption = document.createElement('span');
+      caption.className = 'sr-only';
+      caption.textContent = prefix;
+      const code = document.createElement('code');
+      code.textContent = text;
+      return [caption, code];
+    };
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = ' → ';
+    samples.append(position);
+    if (!closingFence) samples.append(...sample(t('修正前 ', 'Before '), value.slice(fix.from, fix.to)), arrow);
+    samples.append(...sample(t('修正後 ', 'After '), closingFence ? fix.replacement.trim() : fix.replacement));
+    label.append(checkbox, samples);
+    item.append(label);
+    options.append(item);
+    return { fix, checkbox };
+  }
+
+  button.addEventListener('click', () => {
+    const { value, selectionStart, selectionEnd } = source;
+    const fixes = window.findMarkdownNotationFixes(value, selectionStart, selectionEnd, reviewLimit + 1);
+    if (!fixes.length) {
+      announce(t('修正候補はありませんでした。', 'No notation fixes found.'));
+      return;
+    }
+    description.textContent = selectionStart < selectionEnd
+      ? t('選択範囲の修正候補です。適用するものを選んでください。', 'Choose which suggestions to apply to the selected text.')
+      : t('文書の修正候補です。適用するものを選んでください。', 'Choose which suggestions to apply to the document.');
+    more.hidden = fixes.length <= reviewLimit;
+    apply.disabled = true;
+    options.replaceChildren();
+    let line = 1;
+    let nextBreak = value.indexOf('\n');
+    const choices = fixes.slice(0, reviewLimit).map((fix) => {
+      while (nextBreak !== -1 && nextBreak < fix.from) {
+        line += 1;
+        nextBreak = value.indexOf('\n', nextBreak + 1);
+      }
+      return buildChoice(value, fix, line);
+    });
+    review = { value, documentId: editor.activeDocumentId, choices };
+    dialog.returnValue = '';
+    dialog.showModal();
+  });
+
+  options.addEventListener('change', () => {
+    apply.disabled = !options.querySelector('input:checked');
+  });
+
+  dialog.addEventListener('close', () => {
+    const accepted = dialog.returnValue === 'apply';
+    dialog.returnValue = '';
+    const currentReview = review;
+    review = undefined;
+    if (!accepted || !currentReview) return;
+    const { value, documentId, choices } = currentReview;
+    if (editor.activeDocumentId !== documentId || source.value !== value) {
+      announce(t('文書が変わりました。修正候補を開き直してください。', 'The document changed. Review the suggestions again.'));
+      return;
+    }
+    const selected = choices.filter(({ checkbox }) => checkbox.checked).map(({ fix }) => fix);
+    if (!selected.length) return;
+    const from = selected[0].from;
+    let last = from;
+    const parts = [];
+    for (const fix of selected) {
+      parts.push(value.slice(last, fix.from), fix.replacement);
+      last = fix.to;
+    }
+    const replacement = parts.join('');
+    showEditor();
+    captureDraftHistory();
+    editRange(from, last, replacement, from, from + replacement.length);
+    const count = new Intl.NumberFormat(window.editorI18n.language).format(selected.length);
+    announce(t(count + '件を修正しました。', 'Applied ' + count + (selected.length === 1 ? ' fix.' : ' fixes.')));
+  });
+})();

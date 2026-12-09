@@ -1030,6 +1030,24 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
   margin-block-start: 15px;
 }
 .dialog-actions .tool-button { padding-inline: 12px; }
+.notation-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.notation-options {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.notation-options li { border-block-start: 1px solid var(--border); }
+.notation-options label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 8px;
+  min-block-size: var(--target-size);
+  cursor: pointer;
+}
+.notation-options input { accent-color: var(--green); }
+.notation-options code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.notation-line { display: block; color: var(--muted); font-size: 12px; }
 .reconcile-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .reconcile-file {
   margin: 0 0 4px;

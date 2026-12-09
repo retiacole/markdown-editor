@@ -15,6 +15,8 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 ブラウザが元のファイルへの参照と最後に確認した内容を保存でき、読み取りが許可されている場合は、下書きの復元時に元のファイルと照合します。ファイルが外部で変わっていたときは、どちらを残すか選べます。照合できていない文書には「未照合」と表示されます。
 
+**記法を直す** では、本文の段落にある強調・取り消し線・リンクの空白の修正候補を確認できます。一行全体を選ぶと、見出し記号の後ろに空白を入れる候補も出ます。CommonMark では閉じ記号がなくても文書末尾でコードブロックが閉じます。閉じ記号を明示したい場合は、文書全体を確認して追加の候補を選べます。確認画面で選んだ修正が適用されます。
+
 ### Mermaid のプレビュー
 
 言語名に `mermaid` を指定したコードブロックは、プレビューに図として表示されます。描画に失敗した場合は、確認のため元の記述を表示します。図の描画はオフラインで動作します。HTML・PDF・履歴付きHTMLには Mermaid の記述がコードとして出力されます。
@@ -43,6 +45,8 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 The editor includes a live preview, find and replace, a heading outline, scroll sync, draft history, a table editor, and a Markdown reference. Saving back to the original file requires browser write permission. A Markdown download displays "Copy saved".
 
 If the browser can store the file reference and last known contents, and allows read access, the editor checks a restored draft against its original file. You can choose which version to keep if the file changed outside the editor. Files awaiting a check are marked "Not checked against file".
+
+**Fix notation** suggests whitespace corrections for emphasis, strikethrough and links in plain paragraphs. Select an entire line to review a missing space after a heading marker. CommonMark closes a fenced code block at the end of the document, where a whole-document review can suggest adding an explicit closing fence. Choose which suggestions to apply.
 
 ### Mermaid previews
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-hu/IpcGI7b2wVksjX2CBcSBwhzPvPUsQtZREWaUjPRU=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-OF9GqIXbMT2rGEriuX9fnPkrLSwSwuaCOa34YwK/hdY=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-xMonQcke8ROAeyPB3DnddSpPqZcrZ5iKrHnNDrsMS3c=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-OKvBF4ijt3F6ttEZ60ZDknH51eb5CcImaXn8LjkNllQ=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-4IJvFHlT3wLK8tA0XGvwakOhQyjvR4mLSPMYudw4g1Q=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a8rVTQbEY1lzTTbgXz3O4/LVE9+u1ybe/3mKhU91PZ8=' 'sha256-pkDZwclf2GgVnx5hwXlDNJC43Y59DIEOxzx82ViaYh0=' 'sha256-Xb8er/qRQp4VsX1cVh8znhsEZf+Us/IcCafVmOUlNkI=' 'sha256-GMm30rvfIiucgBe8JSB6h1DmkXvn63wptmak6wGs7pg=' 'sha256-21n8k6zd+lOPCwG1SfIZ94evwbNX7gs3+0WPtxRJdYg=' 'sha256-MX3fqEcDfjL+G+suIaXTNRByjNfaSDIA5ipSeEi6DA4=' 'sha256-IQakw9FI7XiRz1h0bvjVnKqUHCwwDvqbaaG5pgLAQPQ=' 'sha256-9fW22H6577eYRZHeQme81IzAGPG5At3nkMmLFFv/mMw=' 'sha256-ujUt3luI/OEpTwviQGTJmM/Mez5mGxy1quMMXskNDWM=' 'sha256-eAFpeDY9m9ddJTa5hGE2f+EKe0H8B5MuwmxPk6A6HIU=' 'sha256-v4ISn5mEJC350Wk0KaqIq86X+zqUTwttLlgXCnqR2Y4=' 'sha256-cUv4ZmdLSgbp8gElzROd91ZkDks1hCQfiHfoefWyM0s=' 'sha256-fH+/VZcs/g3Lm98EGkn84ZjCfN/hFGrguc36lAnv9OU=' 'sha256-OKvBF4ijt3F6ttEZ60ZDknH51eb5CcImaXn8LjkNllQ=' 'sha256-T+VVRTMU6v4lGeBOG86NfUn2oM96Um5F3P4fcNA2Als=' 'sha256-4IJvFHlT3wLK8tA0XGvwakOhQyjvR4mLSPMYudw4g1Q=' 'sha256-xqttTvYqvdI90CWmIywrEfEDtKpsd4xWHv2kD4XeUz0=' 'sha256-uETPoOWsbHlKrJRqiLHuW/g0WQntKrMptcZIisDyOMc=' 'sha256-BTi0XP8fN9WNGB4VABfof5Cm4Vj2q61xjuL1g/aR2yc=' 'sha256-g+MPwsOhlmSk9wENRZT5m3FnIDgQpBeG75jJCbZf2gQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#f4f3ee">
   <title data-en="綴 · Markdown Editor">綴 · Markdown エディタ</title>
   <style>
@@ -1040,6 +1040,24 @@ body.focus-mode .editor-frame { border: 0; border-radius: 0; box-shadow: none; }
   margin-block-start: 15px;
 }
 .dialog-actions .tool-button { padding-inline: 12px; }
+.notation-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.notation-options {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.notation-options li { border-block-start: 1px solid var(--border); }
+.notation-options label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 8px;
+  min-block-size: var(--target-size);
+  cursor: pointer;
+}
+.notation-options input { accent-color: var(--green); }
+.notation-options code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.notation-line { display: block; color: var(--muted); font-size: 12px; }
 .reconcile-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .reconcile-file {
   margin: 0 0 4px;
@@ -1960,6 +1978,7 @@ body.export-page {
     <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.7 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.7-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v3m17 0V5A1.5 1.5 0 0 0 19 3.5h-3m4.5 12.5v3A1.5 1.5 0 0 1 19 20.5h-3M3.5 16v3A1.5 1.5 0 0 0 5 20.5h3"/></symbol>
     <symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M9.5 3.5v3a1.5 1.5 0 0 1-1.5 1.5H5m14 0h-3a1.5 1.5 0 0 1-1.5-1.5v-3m0 17v-3A1.5 1.5 0 0 1 16 16h3M5 16h3a1.5 1.5 0 0 1 1.5 1.5v3"/></symbol>
+    <symbol id="icon-fix" viewBox="0 0 24 24"><path d="m5.5 18.5 9-9M14.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2zM19 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5zM5.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5L5 4.8l.5-1.3z"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -2074,6 +2093,9 @@ body.export-page {
           </button>
           <button class="workspace-tool" type="button" id="table-button" aria-haspopup="dialog" aria-controls="table-dialog" title="Markdownの表を作成・編集" data-en-title="Insert or edit a Markdown table">
             <svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg><span data-en="Table">表</span>
+          </button>
+          <button class="workspace-tool" type="button" id="fixup-button" aria-haspopup="dialog" aria-controls="notation-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-fix"></use></svg><span data-en="Fix notation">記法を直す</span>
           </button>
           <button class="workspace-tool" type="button" id="focus-mode-button" aria-pressed="false" title="集中表示を開く" data-en-title="Enter focus mode">
             <svg class="icon" aria-hidden="true"><use href="#icon-expand"></use></svg><span data-en="Focus">集中表示</span>
@@ -2412,6 +2434,20 @@ body.export-page {
     </div>
   </dialog>
 
+  <dialog class="editor-dialog notation-dialog" id="notation-dialog" aria-labelledby="notation-title" aria-describedby="notation-description">
+    <div class="dialog-header">
+      <h2 id="notation-title" data-en="Fix notation">記法を直す</h2>
+    </div>
+    <p class="dialog-description" id="notation-description"></p>
+    <form method="dialog">
+      <ul id="notation-options" class="notation-options"></ul>
+      <p class="dialog-description" id="notation-more" data-en="Showing the first 100 suggestions. Select a smaller section to review other matches." hidden>先頭の100件を表示しています。残りを確認するには、範囲を選び直してください。</p>
+      <div class="dialog-actions">
+        <button class="tool-button" value="cancel" data-en="Cancel" autofocus>キャンセル</button>
+        <button class="tool-button primary-button" id="notation-apply" value="apply" data-en="Apply selected fixes" disabled>選んだ修正を適用</button>
+      </div>
+    </form>
+  </dialog>
   <dialog class="editor-dialog reconcile-dialog" id="reconcile-dialog" aria-labelledby="reconcile-title" aria-describedby="reconcile-description">
     <div class="dialog-header">
       <h2 id="reconcile-title" data-en="The original file has changed">元のファイルが変更されています</h2>
@@ -2735,6 +2771,92 @@ window.renderMarkdown = (() => {
   window.markdownSourceMap = (source) => {
     const { blocks, headings } = analyzeSource(source);
     return { blocks, headings };
+  };
+
+  function notationTextRanges(token) {
+    const ranges = [];
+    let start = 0;
+    let offset = 0;
+    for (const part of token.tokens) {
+      if (!token.raw.startsWith(part.raw, offset)) return [];
+      // Include bare auto-linked addresses so a broken link can straddle
+      // the address token, while leaving explicit links and code alone.
+      const bareLink = part.type === "link" && part.raw === part.text && part.raw === part.href;
+      if (part.type !== "text" && !bareLink) {
+        if (start < offset) ranges.push([start, offset]);
+        start = offset + part.raw.length;
+      }
+      offset += part.raw.length;
+    }
+    if (start < offset) ranges.push([start, offset]);
+    return ranges;
+  }
+
+  window.findMarkdownNotationFixes = (source, selectionStart, selectionEnd, limit = Infinity) => {
+    const hasSelection = selectionStart < selectionEnd;
+    const scopeStart = hasSelection ? selectionStart : 0;
+    const scopeEnd = hasSelection ? selectionEnd : source.length;
+    const fixes = [];
+    const emphasisType = { "*": "em", "**": "strong", "~~": "del" };
+    for (const { start, end, token } of analyzeSource(source).blocks) {
+      if (fixes.length >= limit || start >= scopeEnd) break;
+      if (!hasSelection && end === source.length && token.type === "code" && source.slice(start, end) === token.raw) {
+        const opening = /^( {0,3})(\x60{3,}|~{3,})[^\n]*(?:\n|$)/.exec(token.raw);
+        if (opening) {
+          const [, indent, marker] = opening;
+          const lastLine = token.raw.slice(opening[0].length).split("\n").findLast((line) => line.trim()) ?? "";
+          const closing = /^ {0,3}(\x60{3,}|~{3,})[ \t]*$/.exec(lastLine);
+          if (!closing || closing[1][0] !== marker[0] || closing[1].length < marker.length) {
+            const replacement = (source.endsWith("\n") ? "" : "\n") + indent + marker;
+            fixes.push({ from: end, to: end, replacement, kind: "closing-fence" });
+          }
+        }
+        continue;
+      }
+      if (end <= scopeStart || token.type !== "paragraph" || source.slice(start, end) !== token.raw) continue;
+
+      // A missing heading space is ambiguous with a literal hashtag. Only
+      // suggest it when the user expressly selects that standalone line.
+      const heading = /^( {0,3}#{1,6})(?![#\s])(\S[^\n]*)\n?$/.exec(token.raw);
+      if (heading && selectionStart === start && selectionEnd === start + heading[1].length + heading[2].length) {
+        fixes.push({ from: start, to: selectionEnd, replacement: heading[1] + " " + heading[2] });
+        continue;
+      }
+
+      for (const [from, to] of notationTextRanges(token)) {
+        const content = token.raw.slice(from, to);
+        const candidates = [];
+        const record = (match, replacement, markedText, type) => {
+          const position = from + match.index;
+          const last = position + match[0].length;
+          if (start + position < scopeStart || start + last > scopeEnd) return;
+          const context = token.raw.slice(Math.max(0, position - 1), position)
+            + replacement + token.raw.slice(last, last + 1);
+          const tokens = window.marked.Lexer.lexInline(context, { gfm: true });
+          if (tokens.some((part) => part.type === type && part.raw === markedText)) {
+            candidates.push({ from: start + position, to: start + last, replacement });
+          }
+        };
+        for (const match of content.matchAll(/(?<![\\*~])(\*\*|\*|~~)(?![*~])([^\n*~]{1,160})\1(?![*~])/g)) {
+          const [, marker, inner] = match;
+          const core = inner.trim();
+          if (!core || core === inner) continue;
+          const lead = inner.slice(0, inner.length - inner.trimStart().length);
+          const trail = inner.slice(inner.trimEnd().length);
+          const markedText = marker + core + marker;
+          record(match, lead + markedText + trail, markedText, emphasisType[marker]);
+        }
+        for (const match of content.matchAll(/(?<![!\\])\[([^\[\]\\\n]{1,160})\][ \t]+\(([^()<>\s]{1,500})\)/g)) {
+          const replacement = "[" + match[1] + "](" + match[2] + ")";
+          record(match, replacement, replacement, "link");
+        }
+        for (const candidate of candidates.sort((a, b) => a.from - b.from)) {
+          if (fixes.length >= limit) return fixes;
+          if (!fixes.length || candidate.from >= fixes.at(-1).to) fixes.push(candidate);
+        }
+      }
+    }
+    return fixes;
   };
 
   const htmlNamespace = "http://www.w3.org/1999/xhtml";
@@ -8791,10 +8913,14 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     historyEmpty.hidden = entries.length > 0;
   }
 
+  function captureDraftHistory() {
+    captureActive();
+    if (isDirty(active)) recordHistory(active, 'draft');
+  }
+
   function openHistory() {
     const doc = active;
-    captureActive();
-    if (isDirty(doc)) recordHistory(doc, 'draft');
+    captureDraftHistory();
     writeDraft();
     renderHistory(doc);
     historyDialog.showModal();
@@ -9024,7 +9150,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     writeDraft();
   });
   window.markdownEditor = {
-    source, preview, workspace, editRange, showEditor, announce,
+    source, preview, workspace, editRange, showEditor, announce, captureDraftHistory,
     get activeDocumentId() { return active.id; },
     getDocumentSnapshot, getHistoryForExport, openSharedDocument, bindSharedDocument, applySharedText,
     get exportLanguage() { return active.exportLanguage || 'auto'; },
@@ -9905,6 +10031,112 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     if (dialog.open) renderGrid();
   });
   updateTableLabels();
+})();
+
+(() => {
+  'use strict';
+
+  const editor = window.markdownEditor;
+  const { source, editRange, showEditor, announce, captureDraftHistory } = editor;
+  const { text: t } = window.editorI18n;
+  const button = document.querySelector('#fixup-button');
+  const dialog = document.querySelector('#notation-dialog');
+  const options = document.querySelector('#notation-options');
+  const description = document.querySelector('#notation-description');
+  const more = document.querySelector('#notation-more');
+  const apply = document.querySelector('#notation-apply');
+  const reviewLimit = 100;
+  let review;
+
+  function buildChoice(value, fix, line) {
+    const item = document.createElement('li');
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    const samples = document.createElement('span');
+    const position = document.createElement('span');
+    position.className = 'notation-line';
+    const closingFence = fix.kind === 'closing-fence';
+    position.textContent = closingFence ? t('文書の末尾にコードブロックの閉じ記号を追加',
+      'Add an explicit closing fence at the end of the document') : t(line + '行目', 'Line ' + line);
+    const sample = (prefix, text) => {
+      const caption = document.createElement('span');
+      caption.className = 'sr-only';
+      caption.textContent = prefix;
+      const code = document.createElement('code');
+      code.textContent = text;
+      return [caption, code];
+    };
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = ' → ';
+    samples.append(position);
+    if (!closingFence) samples.append(...sample(t('修正前 ', 'Before '), value.slice(fix.from, fix.to)), arrow);
+    samples.append(...sample(t('修正後 ', 'After '), closingFence ? fix.replacement.trim() : fix.replacement));
+    label.append(checkbox, samples);
+    item.append(label);
+    options.append(item);
+    return { fix, checkbox };
+  }
+
+  button.addEventListener('click', () => {
+    const { value, selectionStart, selectionEnd } = source;
+    const fixes = window.findMarkdownNotationFixes(value, selectionStart, selectionEnd, reviewLimit + 1);
+    if (!fixes.length) {
+      announce(t('修正候補はありませんでした。', 'No notation fixes found.'));
+      return;
+    }
+    description.textContent = selectionStart < selectionEnd
+      ? t('選択範囲の修正候補です。適用するものを選んでください。', 'Choose which suggestions to apply to the selected text.')
+      : t('文書の修正候補です。適用するものを選んでください。', 'Choose which suggestions to apply to the document.');
+    more.hidden = fixes.length <= reviewLimit;
+    apply.disabled = true;
+    options.replaceChildren();
+    let line = 1;
+    let nextBreak = value.indexOf('\n');
+    const choices = fixes.slice(0, reviewLimit).map((fix) => {
+      while (nextBreak !== -1 && nextBreak < fix.from) {
+        line += 1;
+        nextBreak = value.indexOf('\n', nextBreak + 1);
+      }
+      return buildChoice(value, fix, line);
+    });
+    review = { value, documentId: editor.activeDocumentId, choices };
+    dialog.returnValue = '';
+    dialog.showModal();
+  });
+
+  options.addEventListener('change', () => {
+    apply.disabled = !options.querySelector('input:checked');
+  });
+
+  dialog.addEventListener('close', () => {
+    const accepted = dialog.returnValue === 'apply';
+    dialog.returnValue = '';
+    const currentReview = review;
+    review = undefined;
+    if (!accepted || !currentReview) return;
+    const { value, documentId, choices } = currentReview;
+    if (editor.activeDocumentId !== documentId || source.value !== value) {
+      announce(t('文書が変わりました。修正候補を開き直してください。', 'The document changed. Review the suggestions again.'));
+      return;
+    }
+    const selected = choices.filter(({ checkbox }) => checkbox.checked).map(({ fix }) => fix);
+    if (!selected.length) return;
+    const from = selected[0].from;
+    let last = from;
+    const parts = [];
+    for (const fix of selected) {
+      parts.push(value.slice(last, fix.from), fix.replacement);
+      last = fix.to;
+    }
+    const replacement = parts.join('');
+    showEditor();
+    captureDraftHistory();
+    editRange(from, last, replacement, from, from + replacement.length);
+    const count = new Intl.NumberFormat(window.editorI18n.language).format(selected.length);
+    announce(t(count + '件を修正しました。', 'Applied ' + count + (selected.length === 1 ? ' fix.' : ' fixes.')));
+  });
 })();
 </script>
   <script>
