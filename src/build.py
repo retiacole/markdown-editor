@@ -77,20 +77,6 @@ fragments = {
     "__REFERENCE_DIALOG__": read("reference.html"),
 }
 
-lan_scripts = [
-    "\n" + read(filename)
-    for filename in ("lan-yjs.js", "lan-peer.js", "lan-sync.js", "lan-ui.js")
-]
-lan_styles = "\n" + read("lan.css")
-lan_local = "\n" + read("lan-local.js")
-fragments.update({
-    "__LAN_BUTTON__": read("lan-button.html"),
-    "__LAN_DIALOG__": read("lan-dialog.html"),
-    "__LAN_STYLE_ELEMENT__": f"  <style>{lan_styles}</style>",
-    "__LAN_LOCAL_SCRIPT__": f"  <script>{lan_local}</script>",
-    "__LAN_SCRIPT_ELEMENTS__": "\n".join(f"  <script>{source}</script>" for source in lan_scripts),
-})
-
 history_integrity = "\n" + read("history-integrity.js")
 history_self = "\n" + read("history-self.js")
 history_export = "\n" + read("history-export.js")
@@ -112,11 +98,11 @@ fragments.update({
     )),
 })
 
-sources = [*scripts.values(), *lan_scripts, history_integrity, history_export, history_ui, lan_local]
+sources = [*scripts.values(), history_integrity, history_export, history_ui]
 for source in [*sources, history_self]:
     if re.search(r"</script|<!--", source, re.IGNORECASE):
         fail("a script source contains '</script' or '<!--', which cannot be inlined safely")
-if any("</style" in style.lower() for style in (styles, export_styles, lan_styles, history_styles, history_export_styles)):
+if any("</style" in style.lower() for style in (styles, export_styles, history_styles, history_export_styles)):
     fail("a style source contains '</style', which cannot be inlined safely")
 
 hashes = " ".join(script_hash(source) for source in sources)

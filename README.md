@@ -27,10 +27,8 @@ A Japanese and English Markdown editor that runs in your browser. Download the H
 
 編集ツールの **集中表示** で、ファイル操作や表示切り替えを使いながら編集領域を広げられます。対応するブラウザーでは **全画面** からブラウザーの全画面表示にも切り替えられます。**集中表示を終了** または `Esc` で通常の表示に戻せます。
 
-### 共同編集と履歴検証
+### 履歴検証
 
-- **共同編集 → 同じブラウザの2画面で試す** を選ぶと、2枚目のタブが開き、変更が両方に反映されます。別々の端末でのLAN共同編集は正常に機能しない可能性が高いです。
-- **この端末の接続を診断** は、現在のブラウザ内でLAN共同編集の通信を試します。相手の端末との接続は、招待コードと応答コードを交換して確認します。
 - **書き出し → 履歴付きHTML** では、現在の本文と保存されている各版を1つのHTMLにまとめます。**履歴付きHTMLを検証** で本文と履歴の整合性を確認できます。書き出し時のSHA-256照合値を別に保存しておくと、元のファイルとも照合できます。
 
 ### 言葉遊び
@@ -60,10 +58,8 @@ Fenced code blocks labeled `mermaid` appear as diagrams in the preview. If rende
 
 Choose **Focus** in the editing toolbar to expand the editor while keeping file actions and view selection available. On supported browsers, choose **Fullscreen** to use the browser’s fullscreen mode. To return to the regular layout, choose **Exit focus** or press `Esc`.
 
-### Collaboration and history verification
+### History verification
 
-- **Collaborate → Try in two tabs** opens a second tab in the same browser and syncs edits between them. LAN collaboration between separate devices is likely to fail.
-- **Check this device** tests the LAN collaboration connection within the current browser. Exchange invitation and reply codes to check the connection to another device.
 - **Export → HTML with history** saves the current document and its retained revisions in one HTML file. **Verify history export** checks the integrity of the document and its history. Keep the SHA-256 fingerprint from export separately to check whether a file matches the original.
 
 ### Wordplay
@@ -94,6 +90,6 @@ Tests live in [tests/](tests/) and run with only Node and Python 3, no dependenc
 node --test tests/*.test.mjs
 ```
 
-マージ前にテストが通ることを確認し、`index.html` は上のビルドコマンドで再生成します。不具合修正では、再現できる場合は修正前に失敗するテストを追加します。機能の利用条件は機能の説明に添え、未検証の挙動はプルリクエストに記載します。別端末間の共同編集の確認には、実機での検証が必要です。
+マージ前にテストが通ることを確認し、`index.html` は上のビルドコマンドで再生成します。不具合修正では、再現できる場合は修正前に失敗するテストを追加します。機能の利用条件は機能の説明に添え、未検証の挙動はプルリクエストに記載します。
 
-Before merging, run the tests and regenerate `index.html` with the build command above. When a bug can be reproduced, add a test that fails before the fix. Document usage limits alongside the feature and list any unverified behavior in the pull request. Verifying collaboration between separate devices requires testing on those devices.
+Before merging, run the tests and regenerate `index.html` with the build command above. When a bug can be reproduced, add a test that fails before the fix. Document usage limits alongside the feature and list any unverified behavior in the pull request.

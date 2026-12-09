@@ -34,8 +34,6 @@
     en: { text: englishSample.content.textContent, name: englishSample.dataset.filename },
   };
   const { text: t } = window.editorI18n;
-  // A test window has its own drafts so its shared copy cannot replace the main window's tabs.
-  const independentDrafts = window.isLocalLanPage === true;
   const v1DraftKey = 'tsuzuri-markdown-draft-v1';
   const draftKey = 'tsuzuri-markdown-draft-v2';
   const untitledNames = ['無題.md', 'Untitled.md'];
@@ -72,6 +70,7 @@
   let documents = [];
   let active = null;
   let hasUnsavedTabs = false;
+  let draftStorage;
   let draftTimer;
   let previewTimer;
   let announcementTimer;
@@ -164,7 +163,6 @@
     active.text = text;
     active.name = name;
     if (position) capturePosition();
-    if (changed) active.collaboration?.onEdit(text);
   }
 
   function selectTab(doc) {
@@ -240,14 +238,11 @@
       const changed = isDirty(doc);
       const title = doc.name || untitledFileName();
       if (tab.name.textContent !== title) tab.name.textContent = title;
-      const savedTitle = changed ? t(title + '（未保存）', title + ' (unsaved)') : title;
-      tab.button.title = doc.collaboration ? savedTitle + t('（共同編集）', ' (shared)') : savedTitle;
+      tab.button.title = changed ? t(title + '（未保存）', title + ' (unsaved)') : title;
       tab.button.tabIndex = current ? 0 : -1;
       tab.button.setAttribute('aria-selected', String(current));
       tab.button.setAttribute('aria-label', tab.button.title);
       tab.group.dataset.active = String(current);
-      if (doc.collaboration) tab.group.dataset.shared = 'true';
-      else delete tab.group.dataset.shared;
       tab.dirty.hidden = !changed;
       tab.close.title = t(title + 'を閉じる', 'Close ' + title);
       tab.close.setAttribute('aria-label', tab.close.title);
@@ -289,7 +284,7 @@
     const isBlankStarter = status === 'new' && doc.text === '' && untitledNames.includes(doc.name);
     if (status !== 'sample' && !isBlankStarter) return false;
     // Saved drafts from earlier versions may not have an edit flag, but retain their baseline and history.
-    if (doc.starterEdited || doc.file || doc.collaboration || saving.has(doc) || isDirty(doc)
+    if (doc.starterEdited || doc.file || saving.has(doc) || isDirty(doc)
       || doc.history.some((entry) => !sameVersion(entry, doc))) return false;
 
     const localized = isBlankStarter
@@ -351,7 +346,7 @@
     });
     const session = { order: documents.map(({ id }) => id), active: active.id, mode: workspace.dataset.mode, drafts };
     try {
-      const storage = independentDrafts ? window.sessionStorage : window.localStorage;
+      const storage = draftStorage ?? window.localStorage;
       try {
         storage.setItem(draftKey, JSON.stringify(session));
       } catch {
@@ -437,25 +432,26 @@
   }
 
   function restoreDraft() {
-    try {
-      const storage = independentDrafts ? window.sessionStorage : window.localStorage;
-      const draft = JSON.parse(storage.getItem(draftKey) || 'null');
-      if (draft && Array.isArray(draft.drafts) && Array.isArray(draft.order)) {
+    // Existing tab-specific drafts keep their separate storage. New drafts use localStorage.
+    for (const storageName of ['sessionStorage', 'localStorage']) {
+      try {
+        const storage = window[storageName];
+        const draft = JSON.parse(storage.getItem(draftKey) || 'null');
+        if (!draft || !Array.isArray(draft.drafts) || !Array.isArray(draft.order)) continue;
         const byId = new Map(draft.drafts.map((entry) => [entry?.id, entry]));
         const restored = new Map();
         for (const id of new Set(draft.order)) {
           const doc = storedDocument(byId.get(id));
           if (doc) restored.set(id, doc);
         }
-        if (restored.size) {
-          return { documents: [...restored.values()], active: restored.get(draft.active), mode: draft.mode };
-        }
+        if (!restored.size) continue;
+        draftStorage = storage;
+        return { documents: [...restored.values()], active: restored.get(draft.active), mode: draft.mode };
+      } catch {
+        // An unavailable store or damaged draft does not prevent recovery from another store.
       }
-    } catch {
-      // A damaged current record does not prevent recovering a previous draft.
     }
 
-    if (independentDrafts) return null;
     try {
       const legacy = JSON.parse(window.localStorage.getItem(v1DraftKey) || 'null');
       const doc = storedDocument(legacy);
@@ -753,7 +749,7 @@
   }
 
   function addDocuments(opened, reason) {
-    if (documents.length === 1 && !active.collaboration && !isDirty(active) && active.checkpoint.status === 'sample'
+    if (documents.length === 1 && !isDirty(active) && active.checkpoint.status === 'sample'
       && active.history.length === 1) documents.length = 0;
     documents.push(...opened);
     activateDocument(opened[0], reason, { focusEditor: true });
@@ -786,12 +782,6 @@
     }
     tabs.get(active.id).button.focus({ preventScroll: true });
     writeDraft();
-    doc.collaboration?.onClose();
-  }
-
-  function getDocumentSnapshot(id) {
-    const doc = documents.find((entry) => entry.id === id);
-    return doc ? { id: doc.id, text: doc.text, name: doc.name } : null;
   }
 
   function getHistoryForExport() {
@@ -806,52 +796,6 @@
       revisions.push({ ...current, at: Date.now(), reason: 'exported' });
     }
     return { name: current.name, text, revisions };
-  }
-
-  function openSharedDocument(name, text) {
-    const doc = createDocument(text, downloadName(name), 'new');
-    doc.checkpoint.text = '';
-    doc.starterEdited = true;
-    documents.push(doc);
-    activateDocument(doc, 'shared', { focusEditor: true });
-    tabs.get(doc.id).button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    writeDraft();
-    return doc.id;
-  }
-
-  function bindSharedDocument(id, binding) {
-    const doc = documents.find((entry) => entry.id === id);
-    if (!doc || doc.collaboration) throw new Error('Cannot bind a missing or already shared document.');
-    doc.collaboration = binding;
-    updateStatus();
-    return () => {
-      if (doc.collaboration !== binding) return;
-      delete doc.collaboration;
-      updateStatus();
-      writeDraft();
-    };
-  }
-
-  function applySharedText(id, text, mapOffset) {
-    const doc = documents.find((entry) => entry.id === id);
-    if (!doc || doc.text === text) return;
-    if (doc === active) capturePosition();
-    const [start, end, direction] = doc.selection;
-    doc.selection = [mapOffset(start), mapOffset(end), direction];
-    doc.text = text;
-    doc.starterEdited = true;
-    if (doc !== active) {
-      updateStatus();
-      queueDraft();
-      return;
-    }
-    source.value = doc.text;
-    source.setSelectionRange(...doc.selection);
-    if (workspace.dataset.mode !== 'preview') {
-      source.scrollTop = doc.sourceTop;
-      source.scrollLeft = doc.sourceLeft;
-    }
-    source.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   function decodeFile(file) {
@@ -1088,7 +1032,6 @@
     recordHistory(doc, 'restored');
     historyDialog.close();
     activateDocument(doc, 'restore', { focusEditor: true });
-    doc.collaboration?.onEdit(doc.text);
     writeDraft();
     announce(t(
       '履歴から復元しました。復元前の内容も履歴に残っています。',
@@ -1364,7 +1307,7 @@
   window.markdownEditor = {
     source, preview, workspace, editRange, showEditor, announce, captureDraftHistory,
     get activeDocumentId() { return active.id; },
-    getDocumentSnapshot, getHistoryForExport, openSharedDocument, bindSharedDocument, applySharedText,
+    getHistoryForExport,
     get exportLanguage() { return active.exportLanguage || 'auto'; },
     set exportLanguage(value) {
       active.exportLanguage = value === 'auto' ? undefined : value;
